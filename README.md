@@ -5,38 +5,43 @@
 # Farol — Your daily briefing, with provenance, context and voice
 
 > **A free, open-source, privacy-first daily news briefing app** for iOS,
-> Android, macOS and Windows. Real RSS stories, provenance at a glance,
-> explainable trust signals, on-device text-to-speech and a calm interface —
-> with no account, ads or tracking.
+> Android, macOS, Windows and the web. Real RSS stories, provenance at a
+> glance, explainable trust signals, on-device text-to-speech and a calm
+> interface — with no account, ads or tracking. Interface in **PT, EN, FR,
+> ES, DE and LB**.
 
 [![CI](https://github.com/rooneypinto/farol/actions/workflows/ci.yml/badge.svg)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
-[![Release v0.2.1](https://img.shields.io/badge/Release-v0.2.1-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
+[![Release v0.3.0](https://img.shields.io/badge/Release-v0.3.0-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
 [![Website](https://img.shields.io/badge/Website-Interactive%20showcase-8b5cf6?logo=githubpages&logoColor=white)](https://rooneypinto.github.io/farol/)
 [![Platforms](https://img.shields.io/badge/Platforms-iOS%20%7C%20Android%20%7C%20macOS%20%7C%20Windows-5eead4.svg)](#quick-start)
+[![Languages](https://img.shields.io/badge/Languages-PT%20%7C%20EN%20%7C%20FR%20%7C%20ES%20%7C%20DE%20%7C%20LB-a78bfa.svg)](#languages)
 [![Flutter](https://img.shields.io/badge/Built%20with-Flutter-0D5C55?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Privacy: local-first](https://img.shields.io/badge/Privacy-local--first-34d399.svg)](docs/PRIVACY.md)
-[![Tests: 34](https://img.shields.io/badge/Tests-20%20Flutter%20%2B%2014%20API-0D5C55)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
+[![Tests: 41](https://img.shields.io/badge/Tests-26%20Flutter%20%2B%2015%20API-0D5C55)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
 [![Stars](https://img.shields.io/github/stars/rooneypinto/farol?style=social)](https://github.com/rooneypinto/farol/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Website & interactive showcase:** [`https://rooneypinto.github.io/farol/`](https://rooneypinto.github.io/farol/) · **Source:** [`docs/index.html`](./docs/index.html) · **Português:** [`README.pt.md`](./README.pt.md) · **Documentation:** [Product](docs/PRODUCT.md) · [Architecture](docs/ARCHITECTURE.md) · [Trust model](docs/TRUST_MODEL.md) · [Language guide](docs/LANGUAGE_GUIDE.md) · [Roadmap](ROADMAP.md)
+**Install the app:** [`https://rooneypinto.github.io/farol/app/`](https://rooneypinto.github.io/farol/app/) · **Website:** [`https://rooneypinto.github.io/farol/`](https://rooneypinto.github.io/farol/) · **Source:** [`docs/index.html`](./docs/index.html) · **Português:** [`README.pt.md`](./README.pt.md) · **Documentation:** [Install guide](docs/INSTALL.md) · [Product](docs/PRODUCT.md) · [Architecture](docs/ARCHITECTURE.md) · [Trust model](docs/TRUST_MODEL.md) · [Language guide](docs/LANGUAGE_GUIDE.md) · [Roadmap](ROADMAP.md)
 
 Farol is an open-source daily news briefing app: it selects a calm, personal
 briefing for the day, shows where each story comes from, explains the evidence
 behind a risk signal instead of pretending to issue truth verdicts, and reads
 the briefing aloud with the device's native voice.
 
-One Flutter codebase targets **iOS, Android, macOS and Windows**.
+One Flutter codebase targets **iOS, Android, macOS, Windows and the web**.
 
 > [!IMPORTANT]
-> **Honest status.** The repository now ships two things: a polished Flutter
-> client (M0) and a **reference RSS ingestion + briefing API** (M1). The app
-> runs on bundled fictional demo content, or on real stories when built with
-> `--dart-define=FAROL_API_BASE_URL=http://127.0.0.1:8000`. Live stories are
+> **Honest status.** The repository ships a polished Flutter client (M0), a
+> **reference RSS ingestion + briefing API** (M1), an **installable web app
+> (PWA)** on GitHub Pages, and unsigned Android, Windows and macOS builds
+> produced by GitHub Actions. The app runs on bundled fictional demo content,
+> or on real stories when built with
+> `--dart-define=FAROL_API_BASE_URL=http://127.0.0.1:8000`. The hosted PWA
+> reads a static M1 snapshot refreshed every three hours. Live stories are
 > explicitly labelled **"Não avaliado"**: the trust pipeline (fact-check
-> matching, calibrated risk) is still M2. There is no production deployment
-> yet. Every demo source, story and fact-check is fictional and uses reserved
-> `.example` domains. See the [roadmap](ROADMAP.md).
+> matching, calibrated risk) is still M2. There is no hosted API or signed
+> store release yet. Every demo source, story and fact-check is fictional and
+> uses reserved `.example` domains. See the [roadmap](ROADMAP.md).
 
 ## App views
 
@@ -45,6 +50,29 @@ One Flutter codebase targets **iOS, Android, macOS and Windows**.
 <p align="center">
   <img src="docs/assets/screenshots/mobile-live.png" width="360" alt="Farol on a phone with live RSS stories" />
 </p>
+
+## Install in seconds
+
+The **installable web app (PWA)** is the fastest route: open
+<https://rooneypinto.github.io/farol/app/> and choose **Install app** (Chrome
+or Edge), **Add to Dock** (Safari on macOS), **Install app** from the browser
+menu (Android) or **Share → Add to Home Screen** (iPhone/iPad). It also works
+on desktop Linux. No build tools, account or store are needed.
+
+| Platform | One-step download | Notes |
+|---|---|---|
+| **Web / PWA** | [Open the web app](https://rooneypinto.github.io/farol/app/) | Works on iOS, Android, macOS, Windows, Linux |
+| **Android** | [Farol-android.apk](https://github.com/rooneypinto/farol/releases/latest/download/Farol-android.apk) | Open the APK; allow installation from unknown apps if asked |
+| **Windows x64** | [Farol-windows-x64.zip](https://github.com/rooneypinto/farol/releases/latest/download/Farol-windows-x64.zip) | Extract the ZIP and run `Farol.exe` |
+| **macOS universal** | [Farol-macos-universal.zip](https://github.com/rooneypinto/farol/releases/latest/download/Farol-macos-universal.zip) | Apple Silicon + Intel; choose **Open** if macOS warns |
+| **iPhone / iPad** | [Open the web app](https://rooneypinto.github.io/farol/app/) → Share → Add to Home Screen | Native App Store release is on the roadmap |
+
+The native builds are generated from source by GitHub Actions on each release
+and are **unsigned**: Android may ask for permission and macOS may show a
+Gatekeeper warning. Verify them against the
+[`SHA256SUMS.txt`](https://github.com/rooneypinto/farol/releases/latest/download/SHA256SUMS.txt)
+published with the release. Step-by-step instructions for every platform are
+in [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Why Farol?
 
@@ -73,16 +101,19 @@ opaque score. Farol takes a different route:
 | Daily briefing with ranked stories and a summary hero | ✅ |
 | Provenance: source, domain, recency, reading time, source link | ✅ |
 | Explainable trust panel: status, risk level, evidence, method warning | ✅ |
-| Preferences: topics, muted sources, voice speed, light/dark/system theme | ✅ (stored locally) |
+| Preferences: topics, muted sources, voice speed, language, light/dark/system theme | ✅ (stored locally) |
+| Six interface languages: PT, EN, FR, ES, DE, LB — system detection and in-app switch | ✅ (demo content translated too) |
 | On-device text-to-speech: briefing, article playback, pause/resume/stop | ✅ (`flutter_tts`) |
 | Bundled demo stories, outlets and fact-checks, clearly marked as fictional | ✅ |
 | Live RSS ingestion from 5 public pt-PT feeds, canonical-URL dedupe and lexical story clusters | ✅ reference API |
-| FastAPI service: ranked briefing, story detail, sources, source health, `unassessed` trust metadata | ✅ 14 API tests |
+| FastAPI service: ranked briefing, story detail, sources, source health, `unassessed` trust metadata | ✅ 15 API tests |
 | Flutter HTTP repository with automatic fallback to labelled demo content | ✅ (`--dart-define=FAROL_API_BASE_URL=…`) |
-| Automated Flutter tests (domain, state, API parsing, mobile + desktop widget tests) | ✅ 20 tests |
+| Automated Flutter tests (domain, state, API parsing, localization parity, mobile + desktop widget tests) | ✅ 26 tests |
+| Installable web app (PWA) on GitHub Pages; static M1 briefing refreshed every 3 hours | ✅ [Open app](https://rooneypinto.github.io/farol/app/) |
+| Unsigned direct downloads: Android APK, Windows x64 ZIP, macOS universal ZIP, SHA256SUMS | ✅ [Latest release](https://github.com/rooneypinto/farol/releases/latest) |
 | Branding: original icon, editorial typography, light/dark themes | ✅ |
 | Real trust pipeline (fact-check matching, calibrated risk), accounts, notifications | ⏳ [Roadmap](ROADMAP.md) |
-| Store/installer releases | ⏳ [Roadmap](ROADMAP.md) |
+| Signed App Store / Play Store releases and notarized installers | ⏳ [Roadmap](ROADMAP.md) |
 
 ## Quick start
 
@@ -148,6 +179,45 @@ ruff format --check .
 python -m pytest
 ```
 
+### Web build
+
+The same Flutter code builds the PWA served at `/farol/app/`:
+
+```bash
+cd app
+flutter run -d chrome
+flutter build web --release --no-web-resources-cdn --base-href=/farol/app/ \
+  --dart-define=FAROL_API_BASE_URL=http://127.0.0.1:8000
+```
+
+Point the base URL at a local API while developing; the Pages workflow refreshes
+a static briefing JSON into the deployed app every three hours. See
+[docs/INSTALL.md](docs/INSTALL.md) for the installation routes.
+
+## Languages
+
+Farol speaks the same six languages as the rest of the project family:
+
+| Code | Language | Interface | Demo data | Voice |
+|---|---|---|---|---|
+| `pt` | Português (pt-PT) | ✅ | ✅ | `pt-PT`, with `pt-BR` fallback |
+| `en` | English (en-GB) | ✅ | ✅ | `en-GB`, with `en-US` fallback |
+| `fr` | Français | ✅ | ✅ | `fr-FR`, with `fr-CA` fallback |
+| `es` | Español | ✅ | ✅ | `es-ES`, with `es-MX` fallback |
+| `de` | Deutsch | ✅ | ✅ | `de-DE`, with `de-AT` fallback |
+| `lb` | Lëtzebuergesch | ✅ | ✅ | `lb-LU`, with `de-DE` fallback |
+
+The language follows the device when it is one of the six, and European
+Portuguese otherwise. You can switch at any time in **Preferences → Language**;
+the choice is stored locally. Navigation, trust labels, dates, relative times,
+preferences, the demo stories and their fact-check evidence are all translated,
+and the text-to-speech voice and briefing script follow the selected language.
+Real RSS headlines and summaries stay in the publisher's language. Flutter
+does not bundle Luxembourgish framework strings, so the rare system Material
+labels use the English fallback while Farol's own copy is in Lëtzebuergesch.
+The six maps are checked for key and placeholder parity in
+`app/test/l10n_test.dart`. See [docs/LANGUAGE_GUIDE.md](docs/LANGUAGE_GUIDE.md).
+
 ## Architecture at a glance
 
 ```
@@ -180,20 +250,22 @@ including the proposed production API contract.
 farol/
 ├── app/                      Flutter application (all four platforms)
 │   ├── lib/
-│   │   ├── core/             theme, labels and dates
+│   │   ├── core/             theme and compatible Material imports
 │   │   ├── data/             API + demo repositories, preferences store
 │   │   ├── domain/           models, ranking, preferences, repository ports
+│   │   ├── l10n/             six-language string tables + delegates
 │   │   ├── services/         native TTS service
 │   │   ├── state/            application state and use cases
 │   │   └── ui/               briefing, article, preferences, widgets
 │   ├── assets/               fonts (OFL), brand icons
+│   ├── web/                  PWA shell, manifest and icons
 │   └── test/                 unit + widget tests
 ├── assets/                   README hero, logo and social preview
 ├── docs/                     product, architecture, trust model, privacy, website
 ├── services/api/             reference RSS ingestion + FastAPI service (M1)
 ├── tools/                    brand/social image generators and language checks
 ├── ROADMAP.md                milestones, acceptance criteria and non-goals
-└── .github/                  CI, issue and PR templates
+└── .github/                  CI, Pages, release workflows, issue/PR templates
 ```
 
 ## The trust model in one minute
@@ -220,15 +292,16 @@ and ethics in [docs/TRUST_MODEL.md](docs/TRUST_MODEL.md).
   provenance, trust panel, preferences, TTS, tests, CI and documentation.
 - **M1 — Real feeds and reference API** 🟡: public RSS ingestion from 5 pt-PT
   sources, normalisation, canonical-URL deduplication, lexical story clusters,
-  ranking, source health, Flutter HTTP repository with fallback, 14 API tests.
+  ranking, source health, Flutter HTTP repository with fallback, 15 API tests.
   Remaining: Postgres/pgvector adapter, licensed news API, health dashboard UI
   and production hardening.
 - **M2 — Trust layer**: fact-check matching, corroboration, reputation lists,
   human review and published methodology.
 - **M3 — Audio & briefing**: daily push notification, audio briefing queue,
   offline saved stories, cloud voice option with cached audio.
-- **M4 — Release**: store packaging, desktop installers, accessibility audit,
-  privacy review.
+- **M4 — Release**: signed store packaging and notarized installers,
+  accessibility audit, privacy review. (Installable PWA and unsigned Android,
+  Windows and macOS builds are available now.)
 
 Details, acceptance criteria and non-goals are in
 [ROADMAP.md](ROADMAP.md).

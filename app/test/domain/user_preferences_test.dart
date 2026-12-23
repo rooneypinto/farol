@@ -9,6 +9,7 @@ void main() {
       mutedSourceIds: {'viral'},
       speechRate: 0.6,
       themeMode: ThemeMode.dark,
+      languageCode: 'fr',
     );
 
     final decoded = UserPreferences.fromJson(preferences.toJson());
@@ -17,6 +18,7 @@ void main() {
     expect(decoded.mutedSourceIds, preferences.mutedSourceIds);
     expect(decoded.speechRate, preferences.speechRate);
     expect(decoded.themeMode, preferences.themeMode);
+    expect(decoded.languageCode, 'fr');
   });
 
   test('falls back to defaults for malformed data', () {

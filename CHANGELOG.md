@@ -5,6 +5,54 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-23
+
+### Added
+
+- Six interface languages: **Português (pt-PT), English (en-GB), Français,
+  Español, Deutsch and Lëtzebuergesch (lb)**. The app follows a supported
+  system language, falls back to European Portuguese, and remembers an
+  explicit choice in **Preferences → Language**.
+- Complete translations for navigation, trust labels and evidence, dates and
+  relative times, preferences, voice scripts and every fictional demo story
+  with its fact-check evidence. UI keys, placeholders and demo keys are
+  checked for parity across all six languages.
+- Speech follows the selected language (`pt-PT`, `en-GB`, `fr-FR`, `es-ES`,
+  `de-DE`, `lb-LU`) with regional and German fallbacks. A note in the privacy
+  and language docs explains the on-device voice behaviour.
+- A small custom service worker (`app/web/sw.js`) with a fetch handler and
+  network-first cache fallback, registered from `web/index.html`. A custom
+  `web/flutter_bootstrap.js` avoids Flutter's deprecated self-unregistering
+  worker.
+- Installable **web app (PWA)** at
+  <https://rooneypinto.github.io/farol/app/>: branded manifest, maskable
+  icons, self-hosted assets and standalone launch. A GitHub Pages workflow
+  builds the Flutter web app, refreshes a static M1 briefing every three hours
+  and deploys the showcase plus the app together.
+- Direct-install native artifacts attached to releases by GitHub Actions:
+  `Farol-android.apk`, `Farol-windows-x64.zip`, `Farol-macos-universal.zip`
+  and `SHA256SUMS.txt`. These builds are unsigned and are not store releases.
+- `farol-export-static` CLI (`farol_api.static_export`) that writes the
+  `/v1/briefings/today` payload for the hosted PWA, with an API test.
+- `docs/INSTALL.md` with one-step routes for Web/PWA, Android, Windows, macOS
+  and iPhone/iPad, plus installation help on the project website and in both
+  READMEs.
+
+### Changed
+
+- The Windows desktop executable is now named `Farol.exe`.
+- The website now leads with **Abrir app**, has an installation section,
+  platform download links, a language highlight and a link to the web app.
+- App version advanced to `0.3.0+4`; the test badge now reads 26 Flutter +
+  15 API tests (41 total), including a widget test that switches language
+  through the Preferences chips.
+
+### Fixed
+
+- Added Material, Widgets and Cupertino localization delegates, including
+  English framework-string fallbacks for Luxembourgish where Flutter does not
+  ship a framework translation.
+
 ## [0.2.1] - 2026-12-23
 
 ### Changed

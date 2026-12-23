@@ -364,6 +364,41 @@
     .step h3 { font-family: 'Inter', sans-serif; font-size: 14.5px; font-weight: 700; margin: 0 0 7px; }
     .step p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
 
+    /* Installation */
+    .install-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .install-card {
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 22px;
+      padding: 22px; display: flex; flex-direction: column; box-shadow: var(--shadow-card);
+    }
+    .install-card.recommended { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal), var(--shadow-card); }
+    .install-badge {
+      align-self: flex-start; background: var(--teal); color: var(--on-teal);
+      border-radius: 999px; padding: 4px 8px; margin-bottom: 10px;
+      font-size: 9.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .install-icon {
+      width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
+      background: var(--teal-soft); color: var(--teal); margin-bottom: 14px;
+    }
+    .install-icon svg { width: 21px; height: 21px; }
+    .install-card h3 { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; margin: 0 0 8px; }
+    .install-card p { flex: 1; margin: 0 0 18px; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+    .install-card .btn { width: 100%; }
+    .install-note {
+      display: flex; align-items: flex-start; gap: 10px; margin: 18px 0 0;
+      color: var(--muted); font-size: 12px; line-height: 1.6;
+    }
+    .install-note a { color: var(--teal); font-weight: 600; text-decoration: none; }
+    .install-note a:hover { text-decoration: underline; }
+    details.install-help {
+      margin-top: 16px; background: var(--surface); border: 1px solid var(--border-soft);
+      border-radius: 18px; padding: 16px 20px; box-shadow: var(--shadow-card);
+    }
+    details.install-help summary { cursor: pointer; font-weight: 600; font-size: 13.5px; }
+    details.install-help ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+    details.install-help li { margin-bottom: 4px; }
+    details.install-help strong { color: var(--ink); }
+
     /* Architecture */
     .arch { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 12px; align-items: stretch; }
     .arch-node { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 20px; padding: 22px; box-shadow: var(--shadow-card); }
@@ -429,6 +464,7 @@
       .demo-grid { grid-template-columns: 1fr; gap: 28px; }
       .demo-panel { min-height: 0; }
       .steps { grid-template-columns: repeat(2, 1fr); }
+      .install-grid { grid-template-columns: repeat(2, 1fr); }
       .arch { grid-template-columns: 1fr; }
       .arch-arrow { transform: rotate(90deg); height: 18px; }
       .roadmap { grid-template-columns: repeat(2, 1fr); }
@@ -459,6 +495,7 @@
       .stat:nth-last-child(-n+2) { border-bottom: 0; }
       .feature-grid { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr; }
+      .install-grid { grid-template-columns: 1fr; }
       .roadmap { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; gap: 24px; }
       .demo-shell { padding: 28px 18px; border-radius: 24px; }
@@ -486,6 +523,7 @@
         <a href="#ecras">Ecrãs</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#arquitetura">Arquitetura</a>
+        <a href="#instalar">Instalar</a>
         <a href="#comecar">Começar</a>
       </nav>
       <div class="nav-actions">
@@ -513,14 +551,15 @@
           <h1>O seu briefing diário, com <span class="accent">procedência</span>, contexto e voz.</h1>
           <p class="lede">Notícias reais de feeds RSS públicos, deduplicadas e escolhidas para os seus temas. Cada história mostra a fonte, o que se sabe e o que ainda não foi verificado — e pode ser ouvida no próprio dispositivo.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://github.com/rooneypinto/farol" target="_blank" rel="noopener">Ver no GitHub</a>
+            <a class="btn btn-primary" href="https://rooneypinto.github.io/farol/app/" target="_blank" rel="noopener">Abrir app</a>
+            <a class="btn btn-ghost" href="https://github.com/rooneypinto/farol" target="_blank" rel="noopener">Ver no GitHub</a>
             <a class="btn btn-ghost" href="#confianca">Experimentar a confiança explicável</a>
-            <a class="btn btn-ghost" href="#comecar">Correr localmente</a>
           </div>
           <div class="pill-row" aria-label="Plataformas e princípios">
             <span class="pill"><span class="dot"></span>iOS · Android · macOS · Windows</span>
             <span class="pill"><span class="dot amber"></span>Sem conta · sem rastreio</span>
             <span class="pill"><span class="dot"></span>Voz nativa offline</span>
+            <span class="pill"><span class="dot amber"></span>6 línguas: PT · EN · FR · ES · DE · LB</span>
           </div>
         </div>
         <div class="hero-visual">
@@ -542,9 +581,9 @@
     <!-- Stats -->
     <section aria-label="Farol em números">
       <div class="container stats">
-        <div class="stat"><strong>4</strong><span>plataformas com um código Flutter</span></div>
+        <div class="stat"><strong>4</strong><span>plataformas nativas + PWA · 6 línguas</span></div>
         <div class="stat"><strong>5</strong><span>feeds RSS públicos integrados (M1)</span></div>
-        <div class="stat"><strong>34</strong><span>testes automatizados (20 Flutter + 14 API)</span></div>
+        <div class="stat"><strong>41</strong><span>testes automatizados (26 Flutter + 15 API)</span></div>
         <div class="stat"><strong>0</strong><span>rastreio, anúncios ou conta obrigatória</span></div>
       </div>
     </section>
@@ -581,7 +620,7 @@
           <article class="card">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg></div>
             <h3>Preferências locais</h3>
-            <p>Temas, fontes a excluir, velocidade da voz e tema claro/escuro. Tudo guardado no dispositivo — sem conta e sem sincronização obrigatória.</p>
+            <p>Temas, fontes a excluir, velocidade da voz, idioma e tema claro/escuro. Interface em seis línguas (PT, EN, FR, ES, DE e LB), tudo guardado no dispositivo — sem conta e sem sincronização obrigatória.</p>
           </article>
           <article class="card">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 16 0M7 15a5 5 0 0 1 10 0M12 19h.01"/></svg></div>
@@ -757,7 +796,7 @@
           <article class="milestone">
             <div class="phase">M0</div>
             <span class="status-tag status-done">✓ Protótipo de código aberto</span>
-            <p>App nas quatro plataformas, identidade, briefing, painel de confiança, TTS, preferências, testes, CI e documentação.</p>
+            <p>App nas quatro plataformas e web, seis línguas, briefing, painel de confiança, TTS, preferências, testes, CI e documentação.</p>
           </article>
           <article class="milestone">
             <div class="phase">M1</div>
@@ -772,9 +811,57 @@
           <article class="milestone">
             <div class="phase">M3+</div>
             <span class="status-tag status-next">○ Planeado</span>
-            <p>Notificações diárias, reprodução em segundo plano, offline, vozes na nuvem opcionais e internacionalização.</p>
+            <p>Notificações diárias, reprodução em segundo plano, offline e vozes na nuvem opcionais. A PWA já está instalável e as compilações nativas estão disponíveis.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section class="section" id="instalar">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Instalação simples</p>
+          <h2>Instale em segundos. <em>Em qualquer dispositivo.</em></h2>
+          <p>A forma mais rápida é a app web instalável: abra no navegador, escolha “Instalar app” e fique com o Farol no ecrã principal. Também há binários prontos para Android, Windows e macOS.</p>
+        </div>
+        <div class="install-grid">
+          <article class="install-card recommended">
+            <span class="install-badge">Mais fácil</span>
+            <div class="install-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+            <h3>Web app (PWA)</h3>
+            <p>Funciona em iPhone, iPad, Android, macOS, Windows e Linux. Não precisa de compilação nem de loja de aplicações.</p>
+            <a class="btn btn-primary" href="https://rooneypinto.github.io/farol/app/" target="_blank" rel="noopener">Abrir app</a>
+          </article>
+          <article class="install-card">
+            <div class="install-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+            <h3>Android</h3>
+            <p>Descarregue o APK e abra-o. Se o Android pedir, permita a instalação de aplicações desconhecidas.</p>
+            <a class="btn btn-beacon" href="https://github.com/rooneypinto/farol/releases/latest/download/Farol-android.apk">Descarregar APK</a>
+          </article>
+          <article class="install-card">
+            <div class="install-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+            <h3>Windows</h3>
+            <p>Descarregue o ZIP, extraia e execute <strong>Farol.exe</strong>. Não precisa de instalação nem de Flutter.</p>
+            <a class="btn btn-beacon" href="https://github.com/rooneypinto/farol/releases/latest/download/Farol-windows-x64.zip">Descarregar Windows</a>
+          </article>
+          <article class="install-card">
+            <div class="install-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg></div>
+            <h3>macOS</h3>
+            <p>Descarregue o ZIP universal (Apple Silicon e Intel), extraia e abra <strong>Farol.app</strong>. Se o macOS avisar, escolha “Abrir mesmo assim”.</p>
+            <a class="btn btn-beacon" href="https://github.com/rooneypinto/farol/releases/latest/download/Farol-macos-universal.zip">Descarregar macOS</a>
+          </article>
+        </div>
+        <details class="install-help">
+          <summary>Como instalar a app web no meu dispositivo?</summary>
+          <ul>
+            <li><strong>iPhone / iPad (Safari):</strong> toque em Partilhar e escolha “Adicionar ao ecrã principal”.</li>
+            <li><strong>Android (Chrome):</strong> abra o menu e escolha “Instalar app” ou “Adicionar ao ecrã principal”.</li>
+            <li><strong>macOS (Safari):</strong> escolha Ficheiro → “Adicionar ao Dock”.</li>
+            <li><strong>Windows / Linux (Chrome ou Edge):</strong> escolha “Instalar app” no menu ou na barra de endereço.</li>
+          </ul>
+        </details>
+        <p class="install-note"><span aria-hidden="true">ⓘ</span><span>Os binários nativos são gerados automaticamente pelo GitHub Actions a partir do código-fonte. São compilações não assinadas: o Android pode pedir autorização e o macOS pode mostrar um aviso. Confirme os ficheiros com o <a href="https://github.com/rooneypinto/farol/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a> da release. Em iPhone e iPad, use a app web instalável; a publicação na App Store está no roteiro.</span></p>
       </div>
     </section>
 
@@ -828,6 +915,8 @@ uvicorn farol_api.main:create_app --factory --host 127.0.0.1 --port 8000</pre>
         </div>
         <div class="footer-col">
           <h4>Projeto</h4>
+          <a href="https://rooneypinto.github.io/farol/app/" target="_blank" rel="noopener">Abrir app web</a>
+          <a href="#instalar">Instalar</a>
           <a href="https://github.com/rooneypinto/farol" target="_blank" rel="noopener">GitHub</a>
           <a href="https://github.com/rooneypinto/farol/blob/main/README.md" target="_blank" rel="noopener">README (EN)</a>
           <a href="https://github.com/rooneypinto/farol/blob/main/README.pt.md" target="_blank" rel="noopener">README (PT)</a>
@@ -835,6 +924,7 @@ uvicorn farol_api.main:create_app --factory --host 127.0.0.1 --port 8000</pre>
         </div>
         <div class="footer-col">
           <h4>Documentação</h4>
+          <a href="https://github.com/rooneypinto/farol/blob/main/docs/INSTALL.md" target="_blank" rel="noopener">Guia de instalação</a>
           <a href="https://github.com/rooneypinto/farol/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Arquitetura</a>
           <a href="https://github.com/rooneypinto/farol/blob/main/docs/TRUST_MODEL.md" target="_blank" rel="noopener">Modelo de confiança</a>
           <a href="https://github.com/rooneypinto/farol/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">Privacidade</a>

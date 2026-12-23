@@ -21,6 +21,7 @@ dev = [
 
 [project.scripts]
 farol-ingest = "farol_api.ingest:main"
+farol-export-static = "farol_api.static_export:main"
 
 [build-system]
 requires = ["setuptools>=68"]

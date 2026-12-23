@@ -81,7 +81,11 @@ python tools/check_language.py
 Read the [language and style guide](docs/LANGUAGE_GUIDE.md) before changing
 user-facing text. In short:
 
-- product, website and demo copy uses **European Portuguese (pt-PT)**;
+- the source product copy, website and demo copy use **European Portuguese
+  (pt-PT)**; the app additionally ships the same six languages as the sibling
+  projects — **pt, en, fr, es, de and lb**. New app copy must be added to all
+  six tables in `app/lib/l10n/`; `app/test/l10n_test.dart` checks keys and
+  placeholders;
 - technical docs use **en-GB** spelling;
 - never ship a trust label without its evidence, and keep the **Demo Data
   Notice** visible wherever fictional demo content appears;
@@ -103,7 +107,8 @@ docs: clarify trust label status
 |---|---|
 | Flutter app | `app/lib/` |
 | Tests | `app/test/` |
-| Themes and labels | `app/lib/core/` |
+| Theme | `app/lib/core/` |
+| Six-language tables | `app/lib/l10n/` |
 | Demo data | `app/lib/data/demo_briefing_repository.dart` |
 | Ranking rules | `app/lib/domain/briefing_rank.dart` |
 | TTS service | `app/lib/services/speech_service.dart` |
@@ -111,6 +116,8 @@ docs: clarify trust label status
 | API tests | `services/api/tests/` |
 | Product/architecture docs | `docs/` |
 | CI | `.github/workflows/ci.yml` |
+| Pages / PWA | `.github/workflows/pages.yml`, `app/web/` |
+| Native releases | `.github/workflows/release.yml` |
 
 ## Adding a news source
 

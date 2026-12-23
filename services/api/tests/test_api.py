@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime, timedelta
 
 from fastapi.testclient import TestClient
@@ -8,6 +9,7 @@ from farol_api.db import Database
 from farol_api.ingest import FeedItem, store_items
 from farol_api.main import create_app
 from farol_api.sources import SOURCE_BY_ID
+from farol_api.static_export import export_briefing
 
 
 def _item(
@@ -163,3 +165,19 @@ def test_sources_and_health_endpoints(settings) -> None:
         assert source_health.status_code == 200
         statuses = {row["sourceId"]: row["lastStatus"] for row in source_health.json()}
         assert statuses["observador"] == "never"
+
+
+def test_static_export_writes_briefing_json_for_the_pwa(settings, tmp_path) -> None:
+    now = _seed(settings)
+    output = tmp_path / "app" / "v1" / "briefings" / "today"
+    count = export_briefing(
+        Database(settings.database_path),
+        output,
+        window_hours=72,
+        now=now,
+    )
+    assert count == 2
+    payload = json.loads(output.read_text(encoding="utf-8"))
+    assert payload["isDemo"] is False
+    assert len(payload["stories"]) == 2
+    assert payload["stories"][0]["verification"]["risk"] == "unassessed"

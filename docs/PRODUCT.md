@@ -26,8 +26,13 @@ calm layer between the reader and the day's reporting.
 3. **The newsroom nerd** — wants to understand how a story was selected and
    which evidence supports or contradicts it.
 
-The interface is in European Portuguese (pt-PT) for the first release. The
-data model is language-agnostic and additional locales are welcome.
+The interface is available in the same six languages as the sibling apps:
+**Português (pt-PT), English (en-GB), Français, Español, Deutsch and
+Lëtzebuergesch**. It follows a supported device language, defaults to European
+Portuguese, and remembers an explicit choice in Preferences. Interface copy,
+dates, trust labels, demo content and voice scripts are translated; live RSS
+headlines and summaries stay in the publisher's language. The website and
+README.pt remain Portuguese; technical documentation is en-GB.
 
 ## Product principles
 

@@ -25,7 +25,7 @@ class ApiBriefingRepository implements BriefingRepository {
   final http.Client _client;
 
   @override
-  Future<BriefingSnapshot> fetchToday() async {
+  Future<BriefingSnapshot> fetchToday(String languageCode) async {
     final uri = _base
         .resolve('v1/briefings/today')
         .replace(queryParameters: const {'limit': '100'});
@@ -33,7 +33,13 @@ class ApiBriefingRepository implements BriefingRepository {
     late http.Response response;
     try {
       response = await _client
-          .get(uri, headers: const {'Accept': 'application/json'})
+          .get(
+            uri,
+            headers: {
+              'Accept': 'application/json',
+              'Accept-Language': languageCode,
+            },
+          )
           .timeout(const Duration(seconds: 12));
     } on Exception catch (error) {
       throw BriefingApiException('Falha de rede: $error');
@@ -85,11 +91,11 @@ class FallbackBriefingRepository implements BriefingRepository {
   final BriefingRepository fallback;
 
   @override
-  Future<BriefingSnapshot> fetchToday() async {
+  Future<BriefingSnapshot> fetchToday(String languageCode) async {
     try {
-      return await primary.fetchToday();
+      return await primary.fetchToday(languageCode);
     } catch (_) {
-      return fallback.fetchToday();
+      return await fallback.fetchToday(languageCode);
     }
   }
 }

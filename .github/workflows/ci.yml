@@ -41,6 +41,9 @@ jobs:
       - name: Test
         run: flutter test
 
+      - name: Build installable web app
+        run: flutter build web --release --no-web-resources-cdn --base-href=/farol/app/
+
   api:
     name: Lint and test reference API
     runs-on: ubuntu-latest

@@ -1,5 +1,6 @@
 import 'package:farol/data/demo_briefing_repository.dart';
 import 'package:farol/data/preferences_store.dart';
+import 'package:farol/domain/user_preferences.dart';
 import 'package:farol/state/app_state.dart';
 import 'package:farol/core/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,7 +10,9 @@ import '../support/fakes.dart';
 Future<FarolAppState> _createState(FakeSpeechService speech) async {
   final state = FarolAppState(
     repository: DemoBriefingRepository(),
-    store: MemoryPreferencesStore(),
+    store: MemoryPreferencesStore(
+      UserPreferences.defaults().copyWith(languageCode: 'pt'),
+    ),
     speech: speech,
   );
   await state.init();
@@ -99,5 +102,26 @@ void main() {
 
     expect(await state.openExternal('javascript:alert(1)'), isFalse);
     expect(await state.openExternal('file:///etc/passwd'), isFalse);
+  });
+
+  test('changing language localizes demo data and speech', () async {
+    final speech = FakeSpeechService();
+    final state = await _createState(speech);
+    addTearDown(state.dispose);
+
+    await state.setLanguage('en');
+
+    expect(state.languageCode, 'en');
+    expect(
+      state.stories.any(
+        (story) =>
+            story.title ==
+            'Europe agrees deal to accelerate clean energy by 2040',
+      ),
+      isTrue,
+    );
+    await state.readBriefing();
+    expect(speech.lastLanguageCode, 'en');
+    expect(speech.lastText, contains('This is your Farol briefing'));
   });
 }

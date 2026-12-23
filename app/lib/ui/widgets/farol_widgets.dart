@@ -1,7 +1,7 @@
-import '../../core/labels.dart';
 import '../../core/material.dart';
 import '../../core/theme.dart';
 import '../../domain/models.dart';
+import '../../l10n/farol_strings.dart';
 
 /// Wordmark: editorial serif with a beacon dot.
 class BrandWordmark extends StatelessWidget {
@@ -182,8 +182,8 @@ class TrustBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = trustPalette(context, risk);
     final label = isOpinion || status == FactCheckStatus.opinion
-        ? 'Opinião'
-        : Labels.risk(risk);
+        ? context.l10n.t('opinion')
+        : context.l10n.riskLabel(risk);
     final IconData icon = isOpinion || status == FactCheckStatus.opinion
         ? Icons.forum_outlined
         : switch (risk) {

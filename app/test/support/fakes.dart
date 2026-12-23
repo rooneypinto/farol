@@ -4,6 +4,7 @@ class FakeSpeechService implements SpeechService {
   void Function()? _onComplete;
   String? lastText;
   double? lastRate;
+  String? lastLanguageCode;
   bool stopped = false;
   int pauses = 0;
   int resumes = 0;
@@ -14,9 +15,14 @@ class FakeSpeechService implements SpeechService {
   }
 
   @override
-  Future<void> speak(String text, {required double rate}) async {
+  Future<void> speak(
+    String text, {
+    required double rate,
+    required String languageCode,
+  }) async {
     lastText = text;
     lastRate = rate;
+    lastLanguageCode = languageCode;
   }
 
   @override

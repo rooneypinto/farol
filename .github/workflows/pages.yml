@@ -1,0 +1,75 @@
+name: Deploy website and web app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Refresh the static web briefing every three hours (UTC).
+    - cron: "17 */3 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Flutter dependencies
+        working-directory: app
+        run: flutter pub get
+
+      - name: Build installable web app (PWA)
+        working-directory: app
+        run: >
+          flutter build web --release --no-web-resources-cdn
+          --base-href=/farol/app/
+          --dart-define=FAROL_API_BASE_URL=https://rooneypinto.github.io/farol/app/
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install reference API
+        run: pip install -e ./services/api
+
+      - name: Refresh public RSS stories
+        run: python -m farol_api.ingest
+
+      - name: Assemble GitHub Pages site
+        run: |
+          mkdir -p _site/app
+          cp -R docs/. _site/
+          cp -R app/build/web/. _site/app/
+          python -m farol_api.static_export --output _site/app/v1/briefings/today
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

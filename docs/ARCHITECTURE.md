@@ -45,13 +45,34 @@ FarolAppState  (ChangeNotifier)
     fails, and the UI shows the `DEMO` label again;
   - `SharedPreferencesStore` serialises preferences as JSON under
     `farol.preferences.v1`; `MemoryPreferencesStore` is used in tests.
-- **Services**: `DeviceSpeechService` wraps `flutter_tts` and falls back from
-  `pt-PT` to `pt-BR` when the language probe fails. The original text is kept
-  so `resume()` can restart the current utterance (the plugin has no native
-  resume on all platforms).
+- **Localization**: `lib/l10n/` holds six-language UI maps
+  (`translations.dart`), translated fictional demo content
+  (`demo_translations.dart`), the `FarolStrings` lookup/formatting helpers and
+  the Material/Widgets/Cupertino delegates. `UserPreferences.languageCode`
+  stores an explicit choice; a null value follows the device among the six
+  supported codes and defaults to pt-PT. The language switch lives in
+  Preferences and re-fetches demo content in the new language. Flutter has no
+  Luxembourgish framework strings, so the delegates load English framework
+  copy for `lb`; Farol's own copy comes from the six maps.
+- **Services**: `DeviceSpeechService` wraps `flutter_tts` and applies the
+  selected language (`pt-PT`, `en-GB`, `fr-FR`, `es-ES`, `de-DE`, `lb-LU`),
+  then a regional or German fallback when a voice is missing. The original
+  text is kept so `resume()` can restart the current utterance (the plugin has
+  no native resume on all platforms).
 - **Platform networking**: Android has the `INTERNET` permission and allows
   local cleartext only in debug; macOS has the network-client entitlement;
   iOS allows local networking with ATS left enabled for the internet.
+- **Web/PWA**: `app/web/` holds the PWA shell, manifest, maskable icons and
+  web bootstrap. The same client builds for the web and reads the same
+  camelCase API contract. On GitHub Pages the base URL points at
+  `/farol/app/`, where `farol-export-static` writes the same briefing JSON as
+  the reference API, keeping the hosted app usable without a server. The
+  Pages workflow refreshes that snapshot every three hours. Flutter's legacy
+  auto-generated service worker is deprecated and unregisters itself, so the
+  shell registers the small custom `web/sw.js` (fetch handler, network-first
+  cache fallback, core-shell pre-cache) through a custom
+  `web/flutter_bootstrap.js`. App assets are self-hosted, including
+  CanvasKit, rather than fetched from a CDN.
 
 ### Reference API (`services/api`)
 
@@ -193,17 +214,22 @@ sources. Respect publisher licensing: metadata only, always link to originals.
 
 ## Testing strategy
 
-- **Flutter**: 20 tests — domain ranking, preferences JSON, app state, API
-  repository parsing/fallback, mobile reading path (feed → detail → TTS), live
-  API data hiding demo labels, and the desktop two-pane layout.
-- **API**: 14 pytest tests — URL canonicalisation, HTML cleaning, topic
+- **Flutter**: 26 tests — domain ranking, preferences JSON, app state,
+  language switch and localized demo/TTS, six-language key/placeholder
+  parity, API repository parsing/fallback, mobile reading path (feed → detail
+  → TTS), live API data hiding demo labels, and the desktop two-pane layout.
+- **API**: 15 pytest tests — URL canonicalisation, HTML cleaning, topic
   classification, date handling, clustering, ETag/304 idempotency, source
-  failure isolation, ranking, response shape, source health and 404s. Network
-  calls are mocked with `httpx.MockTransport`; the maintainer also ran a real
+  failure isolation, ranking, response shape, source health, 404s and static
+  briefing export. Network calls are mocked with `httpx.MockTransport`; the
+  maintainer also ran a real
   ingestion against the five public feeds.
 - **CI**: three jobs (Flutter, Python/API and language consistency) run
   formatting, lint/analyze, tests and `tools/check_language.py` on every
-  push/PR.
+  push/PR. The Pages workflow additionally builds the PWA, ingests the current
+  public RSS feeds and deploys the site; the Release workflow builds the
+  Android APK, Windows x64 ZIP and macOS universal ZIP and attaches them with
+  `SHA256SUMS.txt` on tags.
 - **Manual verification**: the demo was visually checked in a 430×932 mobile
   viewport and a 1280×800 desktop viewport via a temporary web build
   (screenshots in `docs/assets/`).
@@ -213,11 +239,16 @@ sources. Respect publisher licensing: metadata only, always link to originals.
 - Source of truth: this repository. The Flutter app lives in `app/`; the
   reference API lives in `services/api/`.
 - Documentation is in English with a Portuguese README. User-facing app copy is
-  in European Portuguese (pt-PT) and lives in `lib/core/labels.dart`, the demo
-  repository and the API's trust copy. Internationalisation is a roadmap item.
+  in six languages and lives in `lib/l10n/`; the translated demo repository
+  reads those maps. Live M1 trust copy is localized from structured fields in
+  the client; real RSS text stays with the publisher. The website remains
+  Portuguese.
 - Spelling, terminology and mandatory Demo Data Notice rules are documented in
   `docs/LANGUAGE_GUIDE.md` and guarded by `tools/check_language.py`.
 - Design tokens live in `lib/core/theme.dart`; brand icons are generated by
   `tools/generate_brand_icons.py` and consumed by `flutter_launcher_icons`.
-- The public showcase website lives in `docs/index.html` and is deployed from
-  `main` / `docs` with GitHub Pages.
+- The public showcase website lives in `docs/index.html`, with the
+  installation guide in `docs/INSTALL.md`. GitHub Pages deploys from the
+  Actions workflow: `docs/` is the site root and the built PWA is served under
+  `/farol/app/`. The workflow runs on pushes, manual dispatch and a
+  three-hourly schedule that refreshes the static briefing snapshot.

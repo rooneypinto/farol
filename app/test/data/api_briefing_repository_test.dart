@@ -52,6 +52,7 @@ void main() {
       final client = MockClient((request) async {
         expect(request.url.path, '/v1/briefings/today');
         expect(request.url.queryParameters['limit'], '100');
+        expect(request.headers['accept-language'], 'en');
         return http.Response.bytes(
           utf8.encode(jsonEncode(_briefingJson())),
           200,
@@ -63,7 +64,7 @@ void main() {
         client: client,
       );
 
-      final snapshot = await repository.fetchToday();
+      final snapshot = await repository.fetchToday('en');
 
       expect(snapshot.isDemo, isFalse);
       expect(snapshot.stories, hasLength(1));
@@ -87,7 +88,7 @@ void main() {
     );
 
     await expectLater(
-      repository.fetchToday(),
+      repository.fetchToday('en'),
       throwsA(isA<BriefingApiException>()),
     );
   });
@@ -99,7 +100,7 @@ void main() {
     );
 
     await expectLater(
-      repository.fetchToday(),
+      repository.fetchToday('en'),
       throwsA(isA<BriefingApiException>()),
     );
   });
@@ -113,7 +114,7 @@ void main() {
       fallback: DemoBriefingRepository(now: DateTime(2026, 12, 23, 9)),
     );
 
-    final snapshot = await repository.fetchToday();
+    final snapshot = await repository.fetchToday('en');
 
     expect(snapshot.isDemo, isTrue);
     expect(snapshot.stories, isNotEmpty);
