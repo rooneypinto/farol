@@ -324,3 +324,25 @@ class LanguageMenuButton extends StatelessWidget {
     );
   }
 }
+
+/// Shared app footer with licence, local-first reminder and AI attribution.
+class FarolFooter extends StatelessWidget {
+  const FarolFooter({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 22, bottom: 8),
+      child: Text(
+        context.l10n.t('app_footer'),
+        textAlign: TextAlign.center,
+        style: theme.textTheme.bodySmall?.copyWith(
+          fontSize: 10.5,
+          height: 1.5,
+          color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
+        ),
+      ),
+    );
+  }
+}

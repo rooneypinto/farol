@@ -3,10 +3,10 @@
 Farol's app speaks **six languages** — the same set as its sibling projects:
 **Português (pt-PT), English (en-GB), Français (fr), Español (es), Deutsch (de)
 and Lëtzebuergesch (lb)**. European Portuguese remains the source language
-for product copy, the website and the Portuguese README; English (en-GB)
-remains the language of technical documentation. Good language is part of the
-product quality — labels about trust and news must be precise, calm and easy
-to understand in every language.
+for product copy, the website source strings and the Portuguese README;
+English (en-GB) remains the language of technical documentation. Good
+language is part of the product quality — labels about trust and news must be
+precise, calm and easy to understand in every language.
 
 ## Language matrix
 
@@ -15,7 +15,7 @@ to understand in every language.
 | App interface, demo data and voice scripts | pt-PT, en-GB, fr, es, de, lb | Source of truth: `app/lib/l10n/translations.dart`, `demo_translations.dart`, `farol_strings.dart` |
 | Primary README and technical docs | English (en-GB) | `README.md`, `docs/*.md`, `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md` |
 | Portuguese README | European Portuguese (pt-PT) | `README.pt.md` — full translation, not a summary |
-| Project website | European Portuguese (pt-PT) | `docs/index.html`; technical terms stay recognisable |
+| Project website | pt (source) + en, fr, es, de, lb | `docs/index.html` holds the Portuguese source copy; `docs/i18n.js` holds the five translations and language selector labels |
 | Code, identifiers, comments | English | Keep API field names in camelCase |
 | App language list | PT, EN, FR, ES, DE, LB | Same order as the sibling apps; do not add or rename one silently |
 
@@ -36,7 +36,7 @@ appear in Portuguese prose when they are literal values (for example
 
 Rules for translators and reviewers:
 
-- Only translate the app's own copy. Real RSS titles, summaries and source
+- Only translate the app's or website's own copy. Real RSS titles, summaries and source
   names stay in the publisher's language; never pretend they were translated.
 - The English map is the fallback when a key is missing. Every key, value and
   `{placeholder}` must exist in all six maps; `app/test/l10n_test.dart`
@@ -50,13 +50,19 @@ Rules for translators and reviewers:
   UI builds the unassessed summary and evidence locally from the structured
   fields using the selected language; do not display the Portuguese API copy
   to a non-Portuguese reader.
-- Dates, relative time, themes and voice-speed decimals are formatted per
-  language by `FarolStrings` (for example `0,5` in Portuguese/French/Spanish/
-  German/Luxembourgish and `0.5` in English).
+- Dates, relative time, topics and voice-speed decimals are formatted per
+  language by `FarolStrings` and the website i18n bundle (for example `1,25×` in
+  Portuguese/French/Spanish/German/Luxembourgish and `1.25×` in English).
+- The 17 canonical topics are shared by all six languages. Add a label for
+  every language and keep the backend `CANONICAL_TOPICS` list in the same
+  order as `app/lib/domain/topics.dart`; never build a language-specific list
+  from whichever stories happen to be loaded.
 - The speech service asks for `pt-PT`, `en-GB`, `fr-FR`, `es-ES`, `de-DE` and
-  `lb-LU` in that order, then regional/German fallbacks. Note the fallback in
-  translations of the voice note when relevant; never claim a Luxembourgish
-  voice exists on a device that does not provide one.
+  `lb-LU` in that order, then regional/German fallbacks. It prefers local
+  voices, ranks quality when the platform exposes it (premium/enhanced/high),
+  and lets the user choose another local voice and remember it. The voice note
+  must stay accurate: never claim a Luxembourgish voice exists on a device
+  that does not provide one.
 - The web build uses `WebSpeechService` and the browser SpeechSynthesis API
   rather than the flutter_tts web adapter. Pause/stop/resume must always be
   reviewed in a real browser; the briefing hero and article dock both expose
@@ -69,12 +75,17 @@ Rules for translators and reviewers:
   Luxembourgish. `lib/l10n/localization_delegates.dart` therefore loads the
   English Material/Widgets/Cupertino strings for `lb`; Farol's own copy is
   fully Luxembourgish. Do not describe this as a missing translation.
-- The website is currently Portuguese only; the **app** is multilingual. A
-  translated website would be a separate task, not a reason to omit app copy.
+- The **website** is multilingual too: `docs/index.html` is the Portuguese
+  source and `docs/i18n.js` supplies the other five languages. Adding or
+  changing a visible string requires an entry in all six states (Portuguese
+  source plus five dictionaries), and the language picker must stay in the
+  header. The website auto-detects the browser language, persists the choice,
+  and sets `<html lang>` and the document title.
 - `tools/check_language.py` checks Portuguese-facing files and en-GB spelling
   in English Markdown; its Portuguese globs intentionally exclude the
-  multilingual string tables. Rely on the parity test and review for other
-  languages.
+  multilingual string tables. It also verifies that the website's i18n bundle
+  has the same keys for all five translated languages. Rely on the parity
+  test and review for the quality of the other languages.
 
 ## European Portuguese (pt-PT)
 

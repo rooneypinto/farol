@@ -35,7 +35,9 @@ class FarolAppState extends ChangeNotifier {
   bool isDemoMode = true;
   bool isLoading = true;
   bool isSwitchingLanguage = false;
+  bool isLoadingVoices = false;
   String? errorMessage;
+  List<SpeechVoice> availableVoices = const [];
 
   /// Story id (or [briefingVoiceId]) currently being read aloud.
   String? speakingId;
@@ -84,6 +86,7 @@ class FarolAppState extends ChangeNotifier {
       isLoading = false;
       _notify();
     }
+    await _loadVoices();
   }
 
   Future<void> retry() async {
@@ -123,16 +126,6 @@ class FarolAppState extends ChangeNotifier {
     return list;
   }
 
-  /// Canonical topics shown in the preferences screen.
-  List<String> get allTopics {
-    final topics = <String>{};
-    for (final story in allStories) {
-      topics.addAll(story.topics);
-    }
-    final list = topics.toList()..sort();
-    return list;
-  }
-
   bool get isReadingBriefing => speakingId == briefingVoiceId;
 
   bool isSpeakingStory(String storyId) => speakingId == storyId;
@@ -158,6 +151,17 @@ class FarolAppState extends ChangeNotifier {
     await _persist();
   }
 
+  Future<void> setVoice(SpeechVoice? voice) async {
+    _updatePreferences(
+      preferences.copyWith(
+        voiceName: voice?.name,
+        voiceLocale: voice?.locale,
+        clearVoice: voice == null,
+      ),
+    );
+    await _persist();
+  }
+
   Future<void> setThemeMode(ThemeMode mode) async {
     _updatePreferences(preferences.copyWith(themeMode: mode));
     await _persist();
@@ -168,6 +172,7 @@ class FarolAppState extends ChangeNotifier {
     if (preferences.languageCode == code) return;
     await stopSpeech();
     isSwitchingLanguage = true;
+    availableVoices = const [];
     _updatePreferences(preferences.copyWith(languageCode: code));
     await _persist();
     try {
@@ -184,6 +189,36 @@ class FarolAppState extends ChangeNotifier {
       if (preferences.languageCode == code) isSwitchingLanguage = false;
     }
     _notify();
+    await _loadVoices();
+  }
+
+  Future<void> _loadVoices() async {
+    final code = languageCode;
+    isLoadingVoices = true;
+    _notify();
+    try {
+      final voices = await speech.getVoices(code);
+      if (languageCode != code) return;
+      availableVoices = voices;
+    } catch (_) {
+      if (languageCode == code) availableVoices = const [];
+    } finally {
+      if (languageCode == code) isLoadingVoices = false;
+      _notify();
+    }
+  }
+
+  SpeechVoice? _preferredVoiceFor(String code) {
+    final name = preferences.voiceName;
+    final locale = preferences.voiceLocale;
+    if (name == null || locale == null) return null;
+    for (final voice in availableVoices) {
+      if (voice.name == name && voice.locale == locale) return voice;
+    }
+    if (locale.toLowerCase().startsWith('${code.toLowerCase()}-')) {
+      return SpeechVoice(name: name, locale: locale);
+    }
+    return null;
   }
 
   void _updatePreferences(UserPreferences next) {
@@ -258,6 +293,7 @@ class FarolAppState extends ChangeNotifier {
         text,
         rate: preferences.speechRate,
         languageCode: languageCode,
+        voice: _preferredVoiceFor(languageCode),
       );
     } catch (_) {
       speakingId = null;

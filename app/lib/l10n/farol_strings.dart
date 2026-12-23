@@ -61,10 +61,17 @@ class FarolStrings {
       'Política': 'topic_politica',
       'Economia': 'topic_economia',
       'Tecnologia': 'topic_tecnologia',
+      'Inteligência Artificial': 'topic_inteligencia_artificial',
       'Ciência': 'topic_ciencia',
       'Saúde': 'topic_saude',
+      'Saúde Mental': 'topic_saude_mental',
       'Ambiente': 'topic_ambiente',
       'Cultura': 'topic_cultura',
+      'Música': 'topic_musica',
+      'Entretenimento': 'topic_entretenimento',
+      'Jogos': 'topic_jogos',
+      'História': 'topic_historia',
+      'LGBTQ': 'topic_lgbtq',
       'Sociedade': 'topic_sociedade',
       'Desporto': 'topic_desporto',
     };
@@ -88,9 +95,9 @@ class FarolStrings {
 
   String readTime(int minutes) => t('read_time', {'minutes': '$minutes'});
 
-  String formatRate(double rate) {
-    final raw = rate.toStringAsFixed(1);
-    return languageCode == 'en' ? raw : raw.replaceAll('.', ',');
+  String formatSpeed(double rate) {
+    final raw = rate.toStringAsFixed(2);
+    return '${languageCode == 'en' ? raw : raw.replaceAll('.', ',')}×';
   }
 
   String greeting(DateTime now) {

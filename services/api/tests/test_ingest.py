@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 import httpx
 
 from farol_api.ingest import (
+    CANONICAL_TOPICS,
     FeedItem,
     canonicalize_url,
     classify_topics,
@@ -59,10 +60,12 @@ def test_parse_feed_cleans_html_dedupes_and_skips_old_items(fixture_bytes) -> No
     assert first.canonical_url == "https://alpha.example/energia?id=7"
     assert "<" not in first.summary
     assert "governo aprovou" in first.summary
-    assert first.topics == ("Política", "Economia") or set(first.topics) == {
-        "Economia",
-        "Política",
-    }
+    # The richer content:encoded excerpt is preferred over the short teaser.
+    assert len(first.summary) > 400
+    assert len(first.summary) <= 700
+    assert "parlamento" in first.summary
+    assert {"Economia", "Política"} <= set(first.topics)
+    assert len(first.topics) <= 4
     assert first.published_at == datetime(2026, 12, 23, 14, 0, tzinfo=UTC)
     assert items[1].topics == ("Ciência",)
     assert all(item.reading_minutes >= 1 for item in items)
@@ -72,6 +75,49 @@ def test_parse_feed_uses_now_when_date_is_missing(fixture_bytes) -> None:
     items = parse_feed(fixture_bytes("feed_legacy.xml"), _source("legacy"), NOW)
     assert len(items) == 1
     assert items[0].published_at == NOW
+
+
+def test_shared_topic_taxonomy_has_seventeen_entries() -> None:
+    assert len(CANONICAL_TOPICS) == 17
+    assert {
+        "Inteligência Artificial",
+        "Saúde Mental",
+        "Música",
+        "Entretenimento",
+        "Jogos",
+        "História",
+        "LGBTQ",
+    } <= set(CANONICAL_TOPICS)
+
+
+def test_classification_recognises_new_topics_in_other_languages() -> None:
+    english = classify_topics(
+        "Artificial intelligence and machine learning reshape work",
+        "A new study looks at mental health and burnout.",
+        "",
+        (),
+        _source("english", language="en-US"),
+    )
+    assert "Inteligência Artificial" in english
+    assert "Saúde Mental" in english
+
+    french = classify_topics(
+        "Un nouveau jeu vidéo bat des records",
+        "Le jeu vidéo le plus attendu de l'année sort cette semaine.",
+        "",
+        (),
+        _source("french", language="fr-FR"),
+    )
+    assert "Jogos" in french
+
+    german = classify_topics(
+        "Neue Musik und Konzerte im Sommer",
+        "Die Band spielt ein Album und geht auf Tournee.",
+        "",
+        (),
+        _source("german", language="de-DE"),
+    )
+    assert "Música" in german
 
 
 def test_classification_ignores_late_wordpress_tags() -> None:

@@ -2,19 +2,22 @@
 """Lightweight language consistency check for Farol.
 
 Catches common pt-BR/anglicism regressions in Portuguese-facing copy, checks
-British spelling in English Markdown, and makes sure the mandatory Demo Data
-Notice markers stay visible. It is intentionally small and dependency-free so
+British spelling in English Markdown, makes sure the mandatory Demo Data
+Notice markers stay visible and verifies the website's five translated
+dictionaries are parallel. It is intentionally small and dependency-free so
 it can run in CI.
 """
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LANGUAGE_GUIDE = ROOT / "docs" / "LANGUAGE_GUIDE.md"
+SITE_I18N = ROOT / "docs" / "i18n.js"
 
 # Markers that must remain present so fictional content is never mistaken for
 # real news, and so users always see the M1 "unassessed" trust label.
@@ -128,6 +131,46 @@ def _scan(
     return issues
 
 
+def _check_site_i18n() -> list[str]:
+    """The website ships the same six languages as the app.
+
+    Portuguese is the source copy in index.html; the other five dictionaries
+    must stay complete and parallel so switching language never leaves an
+    untranslated interface simply because a key was forgotten.
+    """
+    issues: list[str] = []
+    if not SITE_I18N.exists():
+        return ["missing required file: docs/i18n.js"]
+    text = SITE_I18N.read_text(encoding="utf-8")
+    try:
+        payload = text.split("window.FAROL_SITE_I18N = ", 1)[1].split(
+            ";\nwindow.FAROL_SITE_LANG_TAGS", 1
+        )[0]
+        data = json.loads(payload)
+    except (IndexError, ValueError) as error:
+        return [f"docs/i18n.js: invalid translations bundle ({error})"]
+    expected = {"en", "fr", "es", "de", "lb"}
+    if set(data) != expected:
+        issues.append(
+            "docs/i18n.js: expected the five translated language maps "
+            f"{sorted(expected)}, got {sorted(data)}"
+        )
+        return issues
+    keys = set(data["en"])
+    for language, dictionary in data.items():
+        if set(dictionary) != keys:
+            missing = sorted(keys - set(dictionary))[:5]
+            extra = sorted(set(dictionary) - keys)[:5]
+            issues.append(
+                f"docs/i18n.js: {language} dictionary differs from en "
+                f"(missing {missing}, extra {extra})"
+            )
+        for source, value in dictionary.items():
+            if not isinstance(value, str) or not value.strip():
+                issues.append(f"docs/i18n.js: {language}: empty value for {source!r}")
+    return issues
+
+
 def main() -> int:
     issues: list[str] = []
 
@@ -154,6 +197,8 @@ def main() -> int:
     for path in _iter_english_markdown():
         issues.extend(_scan(path, BANNED_ENGLISH, "en-GB"))
 
+    issues.extend(_check_site_i18n())
+
     if issues:
         print("Language checks failed:\n")
         for issue in issues:
@@ -161,7 +206,10 @@ def main() -> int:
         print(f"\n{len(issues)} issue(s) found. See docs/LANGUAGE_GUIDE.md.")
         return 1
 
-    print("Language checks passed: pt-PT terms, en-GB spelling and Demo Data Notice markers.")
+    print(
+        "Language checks passed: pt-PT terms, en-GB spelling, Demo Data Notice "
+        "markers and six-language site dictionaries."
+    )
     return 0
 
 

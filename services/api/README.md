@@ -4,7 +4,8 @@ Reference ingestion and briefing API for Farol. It turns **public publisher
 RSS feeds** into the JSON consumed by the Flutter app:
 
 - fetches public feeds with conditional requests (ETag / Last-Modified);
-- normalises title, short summary, canonical URL, date, language and topics;
+- normalises title, feed excerpt (up to 700 characters), canonical URL, date,
+  language and 17 shared topics;
 - deduplicates by canonical URL and clusters similar headlines;
 - ranks stories with the same explainable rules as the app;
 - exposes `unassessed` / `unverified` trust metadata — **no fake-news verdicts
@@ -16,25 +17,25 @@ the root [roadmap](../../ROADMAP.md) for what comes next.
 
 ## Sources
 
-The reviewed catalog contains **28 curated public feeds across six languages**.
+The reviewed catalog contains **60 curated public feeds across six languages**.
 The full list, selection principles and licence notes are in
 [`docs/SOURCES.md`](../../docs/SOURCES.md); the code is
 [`farol_api/sources.py`](farol_api/sources.py).
 
 | Code | Publications |
 |---|---|
-| `pt` | Público, Expresso, Observador, RTP Notícias, ECO, Jornal de Negócios |
-| `en` | The Guardian, BBC News, Financial Times, The Economist, The New York Times |
-| `fr` | Le Monde, Le Figaro, Le Point, France 24, Euronews France, RFI |
-| `es` | El País, El Mundo, La Vanguardia, elDiario.es |
-| `de` | DER SPIEGEL, DIE ZEIT, FAZ, Süddeutsche Zeitung, tagesschau |
-| `lb` | RTL Lëtzebuerg · National and International |
+| `pt` | Público, Expresso, Observador, RTP Notícias, ECO, Jornal de Negócios, BBC Brasil, SIC Notícias, Estadão, G1 (Globo), Folha de S.Paulo, CNN Brasil |
+| `en` | The Guardian, BBC News, Financial Times, The Economist, The New York Times, The Washington Post, Politico, The Atlantic, WIRED, Nature, NPR, Al Jazeera English, CNBC |
+| `fr` | Le Monde, Le Figaro, Le Point, France 24, Euronews France, RFI, L'Express, Mediapart, Courrier international, L'essentiel |
+| `es` | El País, El Mundo, La Vanguardia, elDiario.es, ABC, El Confidencial, El Español, infoLibre |
+| `de` | DER SPIEGEL, DIE ZEIT, FAZ, Süddeutsche Zeitung, tagesschau, WELT, n-tv, STERN, Frankfurter Rundschau, heise online, Tageblatt, Luxemburger Wort, Reporter.lu |
+| `lb` | RTL Lëtzebuerg · National, International, Headlines and Sport |
 
 The list replaced the original Pplware and Dinheiro Vivo feeds. Source
 selection is human curation and is not a truth score; the M1 trust signal
 stays `unassessed`.
 
-Only public feeds are used. The service stores title, short summary, canonical
+Only public feeds are used. The service stores title, feed excerpt, canonical
 link and metadata; **full article bodies are never stored**. The article
 remains on the publisher's site. Adding a source is a reviewed change: include
 the feed URL, language, terms/licence notes and a test or manual evidence that
@@ -193,12 +194,12 @@ ruff format --check .
 python -m pytest
 ```
 
-18 tests cover link canonicalisation, HTML cleaning, topic classification,
+20 tests cover link canonicalisation, HTML cleaning, topic classification,
 date handling, same-language clustering, ETag/304 idempotency, source
 failures, ranking, language filters, the source catalogue, API response shape,
 source health, 404s and the static briefing export. Live
 network calls are mocked in CI; the maintainer also ran a real ingestion
-against all 28 curated feeds during development.
+against all 60 curated feeds during development.
 
 ## Known limitations (M1)
 

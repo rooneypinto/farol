@@ -13,12 +13,13 @@ this is an open-source project and priorities are discussed in issues.
 - Daily briefing UI using clearly fictional demo data.
 - Story detail with provenance, trust panel, evidence, original-source link
   and on-device TTS.
-- Preferences (topics, muted sources, voice rate, appearance) stored locally.
+- Preferences (17 shared topics, muted sources, voice speed, local voice choice,
+  appearance) stored locally.
 - Six-language interface and translated demo content (pt-PT, en-GB, fr, es,
   de, lb), language preference and matching on-device voice scripts.
 - Responsive mobile and desktop layouts.
 - Installable PWA shell with manifest, icons and service worker.
-- Unit, state and widget tests plus CI and documentation (28 Flutter tests
+- Unit, state and widget tests plus CI and documentation (32 Flutter tests
   after the M1 integration).
 
 **Acceptance**: `flutter analyze` clean, `flutter test` green, app runs on a
@@ -30,16 +31,15 @@ supported local target and shows the demo end to end.
 
 - Reference API in `services/api` (FastAPI + SQLite + httpx + feedparser) with
   an idempotent CLI worker and scheduled-run documentation.
-- Ingestion of 28 curated public RSS feeds across PT, EN, FR, ES, DE and LB
-  (Público, Expresso, Observador, RTP Notícias, ECO, Jornal de Negócios; The
-  Guardian, BBC News, Financial Times, The Economist, The New York Times; Le
-  Monde, Le Figaro, Le Point, France 24, Euronews France, RFI; El País, El
-  Mundo, La Vanguardia, elDiario.es; DER SPIEGEL, DIE ZEIT, FAZ, Süddeutsche
-  Zeitung, tagesschau; RTL Lëtzebuerg National/International). The reviewed
-  list and selection principles are in `docs/SOURCES.md`; licence notes are
-  recorded per source in `farol_api/sources.py`.
-- Normalisation into the `Story` model: title, short summary, canonical URL,
-  dates, language, topics and estimated reading minutes.
+- Ingestion of 60 curated public RSS feeds across PT, EN, FR, ES, DE and LB
+  (12 PT, 13 EN, 10 FR, 8 ES, 13 DE, 4 LB). The source set includes Brazilian
+  Portuguese publications and Luxembourg’s French- and German-language
+  outlets. The reviewed list and selection principles are in
+  `docs/SOURCES.md`; licence notes are recorded per source in
+  `farol_api/sources.py`.
+- Normalisation into the `Story` model: title, feed-provided excerpt (up to
+  700 characters, preferring the fuller content), canonical URL, dates,
+  language, 17 shared topics and estimated reading minutes.
 - Dedupe by canonical URL and lexical title-similarity clustering within the
   same language (72 h window, earliest-publication cluster lead,
   distinct-source corroboration).
@@ -51,11 +51,13 @@ supported local target and shows the demo end to end.
   "Não avaliado".
 - Source health state (last status/error/items/new, ETag/Last-Modified
   conditional requests) and per-source failure isolation.
-- 18 API tests plus expanded Flutter tests; CI now has Flutter and Python
-  jobs.
+- 20 API tests plus 32 Flutter tests; CI has Flutter, Python and language
+  jobs. The website is available in the same six languages.
 - Static M1 briefing export (`farol-export-static --language`) consumed by
   the hosted PWA and native release builds; GitHub Pages workflow refreshes
   one snapshot per language every hour.
+- Six-language marketing site with auto-detection, persisted language and
+  theme controls, and translations of the interactive trust demo.
 
 **Remaining for production**
 

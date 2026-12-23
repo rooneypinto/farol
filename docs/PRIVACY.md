@@ -3,16 +3,17 @@
 ## Current app and reference API (M0 + M1)
 
 - **No account, no analytics, no ads, no tracking.**
-- Preferences (topics, muted sources, speech rate, theme and interface
-  language) are stored locally with `shared_preferences` under the key
-  `farol.preferences.v1`.
+- Preferences (topics, muted sources, speech speed, saved local voice name and
+  locale, theme and interface language) are stored locally with
+  `shared_preferences` under the key `farol.preferences.v1`.
 - Text-to-speech runs through the platform engine on native builds and the
   browser SpeechSynthesis API on the web. Farol does not send audio to a
-  server. Some browser/OS voices may themselves be cloud-backed under the
-  browser provider's terms; the app only passes text and the selected language
-  to the browser API. The voice is chosen for the selected interface language
-  (`pt-PT`, `en-GB`, `fr-FR`, `es-ES`, `de-DE`, then `lb-LU` with regional or
-  German fallbacks); no language choice is sent anywhere by the speech layer.
+  server. It lists local system/browser voices, prefers the best local quality
+  for the selected interface language (`pt-PT`, `en-GB`, `fr-FR`, `es-ES`,
+  `de-DE`, then `lb-LU` with regional or German fallbacks) and lets the user
+  choose another local voice. Some browsers might use a provider cloud voice
+  only as a system fallback when no local voice exists; the app itself passes
+  text only to the browser speech API and never records or uploads audio.
 - The installable web app (PWA) is served as static files from GitHub Pages.
   Preferences are stored in browser local storage through
   `shared_preferences`. A small first-party service worker (`sw.js`) caches
@@ -34,7 +35,7 @@ remove the preferences key via a developer build.
 
 ## Reference API (M1) and future production backend
 
-The M1 reference service stores public story metadata (title, short summary,
+The M1 reference service stores public story metadata (title, feed-provided excerpt,
 canonical URL, dates, language, topics, estimated reading minutes), cluster
 ids, ids of distinct source outlets per cluster and source-health rows
 (HTTP status, ETag/Last-Modified, error text, item counts). It stores **no
@@ -51,7 +52,7 @@ Data map:
 
 | Data | Why | Where | Retention |
 |---|---|---|---|
-| Preferences (topics, muted sources, language, audio speed) | Personalised briefing | Device first; optionally synced to account | Until deleted |
+| Preferences (topics, muted sources, language, audio speed, local voice) | Personalised briefing | Device first; optionally synced to account | Until deleted |
 | Reading/listening history | Optional continuity and recommendations | Only if analytics/account enabled | Configurable, default off |
 | Device push token | Daily briefing notification | Server if notifications enabled | Until disabled |
 | Feedback reports | Corrections and quality | Server | 24 months, content may include a story id only |

@@ -94,7 +94,10 @@ build and App Store distribution are on the roadmap.
 The [project website](https://rooneypinto.github.io/farol/) is an interactive
 showcase. The **app** lives at
 <https://rooneypinto.github.io/farol/app/> and is the installable PWA. The
-website has an **Abrir app** button for it.
+website has an **Abrir app** button for it. Like the app, the website is
+available in PT, EN, FR, ES, DE and LB; the header picker detects your browser
+language and remembers your choice. The header also offers light, dark and
+system themes.
 
 ## Verify a download
 
