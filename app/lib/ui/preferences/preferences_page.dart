@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import '../../core/material.dart';
 import '../../state/app_state.dart';
 import '../widgets/farol_widgets.dart';
 

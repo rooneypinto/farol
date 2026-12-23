@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import '../core/material.dart';
 import '../state/app_state.dart';
 import 'briefing/briefing_page.dart';
 import 'preferences/preferences_page.dart';

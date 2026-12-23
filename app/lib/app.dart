@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import 'core/material.dart';
 import 'core/theme.dart';
 import 'state/app_state.dart';
 import 'ui/home_shell.dart';

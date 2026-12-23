@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'material.dart';
 
 /// Brand palette: paper, ink, deep teal and a warm beacon.
 class FarolColors {

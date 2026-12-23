@@ -1,5 +1,5 @@
 import 'package:farol/domain/user_preferences.dart';
-import 'package:flutter/material.dart';
+import 'package:farol/core/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

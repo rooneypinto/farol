@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../core/material.dart';
 import '../data/preferences_store.dart';
 import '../domain/briefing_rank.dart';
 import '../domain/briefing_repository.dart';

@@ -1,7 +1,7 @@
 import 'package:farol/data/demo_briefing_repository.dart';
 import 'package:farol/data/preferences_store.dart';
 import 'package:farol/state/app_state.dart';
-import 'package:flutter/material.dart';
+import 'package:farol/core/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fakes.dart';

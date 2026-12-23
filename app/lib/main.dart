@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import 'core/material.dart';
 import 'app.dart';
 import 'data/demo_briefing_repository.dart';
 import 'data/preferences_store.dart';
