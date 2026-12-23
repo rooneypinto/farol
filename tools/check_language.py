@@ -39,7 +39,6 @@ NOTICE_MARKERS: dict[str, tuple[str, ...]] = {
 PORTUGUESE_GLOBS = (
     "README.pt.md",
     "docs/index.html",
-    "app/lib/core/labels.dart",
     "app/lib/data/demo_briefing_repository.dart",
     "app/lib/ui/**/*.dart",
     "services/api/farol_api/briefing.py",
