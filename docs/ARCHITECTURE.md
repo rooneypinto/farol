@@ -240,9 +240,9 @@ sources. Respect publisher licensing: metadata only, always link to originals.
 
 ## Testing strategy
 
-- **Flutter**: 32 tests — domain ranking, preferences JSON and migrations,
+- **Flutter**: 33 tests — domain ranking, preferences JSON and migrations,
   app state, language switch and localized demo/TTS, six-language
-  key/placeholder parity, shared 17-topic labels, voice selection, API
+  key/placeholder parity, shared 17-topic labels, voice selection and the inline article voice/speed picker, API
   repository parsing/fallback, mobile reading path (feed → detail → TTS),
   briefing pause/stop, direct language menu, live API data hiding demo labels,
   and the desktop two-pane layout.

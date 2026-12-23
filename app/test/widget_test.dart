@@ -6,6 +6,7 @@ import 'package:farol/data/api_briefing_repository.dart';
 import 'package:farol/data/demo_briefing_repository.dart';
 import 'package:farol/data/preferences_store.dart';
 import 'package:farol/domain/user_preferences.dart';
+import 'package:farol/services/speech_service.dart';
 import 'package:farol/state/app_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -281,4 +282,50 @@ void main() {
       );
     },
   );
+
+  testWidgets('article audio dock opens the voice and speed picker', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1290, 2796);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final speech = FakeSpeechService()
+      ..voices = const [
+        SpeechVoice(name: 'Voz de teste', locale: 'pt-PT', quality: 'premium'),
+      ];
+    final state = FarolAppState(
+      repository: DemoBriefingRepository(),
+      store: _ptStore(),
+      speech: speech,
+    );
+
+    await tester.pumpWidget(FarolApp(state: state));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(state.stories.first.title));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Voz e velocidade · 1,00×'), findsOneWidget);
+    await tester.tap(find.text('Voz e velocidade · 1,00×'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Voz e velocidade'), findsOneWidget);
+    expect(find.text('Velocidade da voz'), findsOneWidget);
+
+    await tester.tap(find.text('1,25×'));
+    await tester.pumpAndSettle();
+    expect(state.preferences.speechRate, 1.25);
+
+    await tester.tap(find.text('Automática (melhor voz local)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Voz de teste'));
+    await tester.pumpAndSettle();
+    expect(state.preferences.voiceName, 'Voz de teste');
+
+    await tester.tap(find.text('Fechar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Fechar'), findsNothing);
+    expect(find.text('Voz e velocidade · 1,25×'), findsOneWidget);
+  });
 }

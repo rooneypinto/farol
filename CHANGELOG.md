@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] - 2026-12-24
+
+### Added
+
+- **Inline “Voz e velocidade” picker in the article audio dock.** The
+  “Ouça este artigo” card’s current voice/rate line now opens a compact bottom
+  sheet with the same speed choices (0.75×–2.00×) and local-voice dropdown as
+  Preferences. Choices update immediately and persist; the full Preferences
+  card remains unchanged. Both screens now share the `VoiceSpeedControls`
+  widget so the two surfaces cannot drift.
+- Six-language labels for the new inline picker, its current-rate summary and
+  its close button.
+
+### Changed
+
+- The article dock subtitle now reads “Voz e velocidade · 1,00×” (localized)
+  and carries a tune icon and tooltip to make the quick picker discoverable.
+- App version is `0.5.1+7`; API version is `0.5.1`; tests now total
+  **53: 33 Flutter + 20 API**. The new widget test covers opening the sheet,
+  changing speed, selecting a voice, closing it and seeing the updated dock
+  summary.
+
 ## [0.5.0] - 2026-12-23
 
 ### Added

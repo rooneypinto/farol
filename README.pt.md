@@ -11,13 +11,13 @@
 > FR, ES, DE e LB**.
 
 [![CI](https://github.com/rooneypinto/farol/actions/workflows/ci.yml/badge.svg)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
-[![Release v0.5.0](https://img.shields.io/badge/Release-v0.5.0-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
+[![Release v0.5.1](https://img.shields.io/badge/Release-v0.5.1-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
 [![Site](https://img.shields.io/badge/Site-Demonstra%C3%A7%C3%A3o%20interativa-8b5cf6?logo=githubpages&logoColor=white)](https://rooneypinto.github.io/farol/)
 [![Plataformas](https://img.shields.io/badge/Plataformas-iOS%20%7C%20Android%20%7C%20macOS%20%7C%20Windows-5eead4.svg)](#arranque-r%C3%A1pido)
 [![Línguas](https://img.shields.io/badge/L%C3%ADnguas-PT%20%7C%20EN%20%7C%20FR%20%7C%20ES%20%7C%20DE%20%7C%20LB-a78bfa.svg)](#l%C3%ADnguas)
 [![Flutter](https://img.shields.io/badge/Feito%20com-Flutter-0D5C55?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Privacidade: dados locais](https://img.shields.io/badge/Privacidade-dados%20locais-34d399.svg)](docs/PRIVACY.md)
-[![Testes: 52](https://img.shields.io/badge/Testes-32%20Flutter%20%2B%2020%20API-0D5C55)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
+[![Testes: 53](https://img.shields.io/badge/Testes-33%20Flutter%20%2B%2020%20API-0D5C55)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
 [![Stars](https://img.shields.io/github/stars/rooneypinto/farol?style=social)](https://github.com/rooneypinto/farol/stargazers)
 [![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue.svg)](LICENSE)
 
@@ -111,13 +111,13 @@ uma pontuação opaca. O Farol segue outro caminho:
 | Seis idiomas: PT, EN, FR, ES, DE, LB — deteção do sistema e seleção na app | ✅ (conteúdo de demonstração também traduzido) |
 | 17 temas partilhados em todas as línguas, incluindo IA, saúde mental, música, entretenimento e TV, gaming, história e LGBTQ+ | ✅ lista fixa/canónica |
 | Site nas mesmas seis línguas: deteção automática, escolha guardada, demonstração e documentação traduzidas, tema claro/escuro/sistema | ✅ |
-| Síntese de voz: briefing, artigos, pausa/retomar/parar, velocidade e escolha da melhor voz local | ✅ `flutter_tts` nativo + Web SpeechSynthesis na web |
+| Síntese de voz: briefing, artigos, pausa/retomar/parar, velocidade e escolha da melhor voz local; o leitor do artigo abre **Voz e velocidade** diretamente | ✅ `flutter_tts` nativo + Web SpeechSynthesis na web |
 | Conteúdo de demonstração claramente fictício | ✅ |
 | Fontes de qualidade curadas: 60 feeds públicos em PT, EN, FR, ES, DE e LB; conjuntos por língua | ✅ [lista de fontes](docs/SOURCES.md) |
 | Recolha RSS real, clusters lexicais por língua e deduplicação por URL canónica | ✅ API de referência |
 | Serviço FastAPI: briefing com ranking, rotas por língua, fontes, estado das fontes, confiança `unassessed` | ✅ 20 testes de API |
 | Repositório HTTP Flutter com recurso automático à demonstração sinalizada | ✅ (`--dart-define=FAROL_API_BASE_URL=…`) |
-| Testes Flutter (domínio, estado, leitura de respostas da API, paridade das traduções, widgets para móvel e desktop) | ✅ 32 testes |
+| Testes Flutter (domínio, estado, leitura de respostas da API, paridade das traduções, widgets para móvel e desktop) | ✅ 33 testes |
 | App web instalável (PWA) no GitHub Pages; cópia estática do M1 atualizada a cada hora | ✅ [Abrir app](https://rooneypinto.github.io/farol/app/) |
 | Descarregamentos diretos não assinados: APK Android, ZIP Windows x64, ZIP macOS universal, SHA256SUMS | ✅ [Última release](https://github.com/rooneypinto/farol/releases/latest) |
 | Marca: ícone original, tipografia editorial, temas claro/escuro; rodapé da app com licença, nota de dados locais e atribuição de IA | ✅ |
