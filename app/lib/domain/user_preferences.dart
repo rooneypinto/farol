@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import '../core/material.dart';
 
 /// User-controlled personalization for the daily briefing.
 class UserPreferences {
