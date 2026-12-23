@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - The Windows desktop executable is now named `Farol.exe`.
+- Android tooling aligned with the current Flutter stable template: Gradle
+  9.5.0, Android Gradle Plugin 9.3.1 and Kotlin 2.4.20.
 - The website now leads with **Abrir app**, has an installation section,
   platform download links, a language highlight and a link to the web app.
 - App version advanced to `0.3.0+4`; the test badge now reads 26 Flutter +
