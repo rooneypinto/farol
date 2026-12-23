@@ -193,6 +193,7 @@ class StoryDetail extends StatelessWidget {
                         ),
                       ],
                     ),
+                    const FarolFooter(),
                   ],
                 ),
               ),
@@ -350,7 +351,10 @@ class _TrustPanel extends StatelessWidget {
                 Expanded(
                   child: Text(
                     s.t('trust_disclaimer'),
-                    style: theme.textTheme.bodySmall?.copyWith(fontSize: 12),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      fontSize: 11,
+                      height: 1.4,
+                    ),
                   ),
                 ),
               ],
@@ -400,14 +404,15 @@ class _WhyCard extends StatelessWidget {
                   s.t('why_title'),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w600,
+                    fontSize: 12.5,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   message,
                   style: theme.textTheme.bodySmall?.copyWith(
-                    fontSize: 13,
-                    height: 1.5,
+                    fontSize: 11.5,
+                    height: 1.45,
                   ),
                 ),
               ],
@@ -432,7 +437,7 @@ class _AudioDock extends StatelessWidget {
     final speaking = state.isSpeakingStory(story.id);
     final paused = state.speechPaused;
     final s = context.l10n;
-    final rate = s.formatRate(state.preferences.speechRate);
+    final rate = s.formatSpeed(state.preferences.speechRate);
 
     return Container(
       decoration: BoxDecoration(

@@ -61,13 +61,18 @@ FarolAppState  (ChangeNotifier)
   copy for `lb`; Farol's own copy comes from the six maps.
 - **Services**: `DeviceSpeechService` wraps `flutter_tts` and applies the
   selected language (`pt-PT`, `en-GB`, `fr-FR`, `es-ES`, `de-DE`, `lb-LU`),
-  then a regional or German fallback when a voice is missing. The original
-  text is kept so `resume()` can restart the current utterance (the plugin has
-  no native resume on all platforms). On the web, `WebSpeechService` (chosen
-  through a conditional import) calls the browser SpeechSynthesis API directly
-  instead of the flutter_tts web adapter: pause/stop are never gated by the
-  adapter's stale state, pause falls back to cancel if an engine ignores it,
-  and resume restarts when mid-utterance resume is unavailable.
+  then a regional or German fallback when a voice is missing. It enumerates
+  local voices, prefers the highest platform quality (premium/enhanced/high)
+  and applies the user's saved voice choice. The preference is a 1.0-based
+  speed multiplier; the native engine receives the 0.5-based value its plugin
+  expects. The original text is kept so `resume()` can restart the current
+  utterance (the plugin has no native resume on all platforms). On the web,
+  `WebSpeechService` (chosen through a conditional import) calls the browser
+  SpeechSynthesis API directly instead of the flutter_tts web adapter:
+  pause/stop are never gated by the adapter's stale state, pause falls back to
+  cancel if an engine ignores it, and resume restarts when mid-utterance
+  resume is unavailable. Its local voices are ranked by name quality hints and
+  it filters remote voices to keep the on-device promise.
 - **Platform networking**: Android has the `INTERNET` permission and allows
   local cleartext only in debug; macOS has the network-client entitlement;
   iOS allows local networking with ATS left enabled for the internet.
@@ -91,10 +96,11 @@ FarolAppState  (ChangeNotifier)
   OpenAPI docs, CORS and read-only endpoints.
 - **Ingestion** (`farol_api.ingest`): `httpx` conditional GET with
   ETag/Last-Modified, `feedparser` parsing, HTML stripping, canonical URL
-  normalisation, topic classification from the first two feed categories plus
-  a small Portuguese keyword dictionary, and title-similarity clustering
-  restricted to the same language.
-- **Curated sources**: 28 public feeds across PT, EN, FR, ES, DE and LB, each
+  normalisation, feed excerpts up to 700 characters (preferring the fuller
+  `content:encoded` when present), topic classification from the first two
+  feed categories plus six-language keyword sets for 17 shared topics, and
+  title-similarity clustering restricted to the same language.
+- **Curated sources**: 60 public feeds across PT, EN, FR, ES, DE and LB, each
   with a language group, default topics and licence note. See
   [SOURCES.md](SOURCES.md) for the reviewed list and selection policy. Source
   selection is human curation, not a trust verdict.
@@ -234,17 +240,19 @@ sources. Respect publisher licensing: metadata only, always link to originals.
 
 ## Testing strategy
 
-- **Flutter**: 28 tests — domain ranking, preferences JSON, app state,
-  language switch and localized demo/TTS, six-language key/placeholder
-  parity, API repository parsing/fallback, mobile reading path (feed → detail
-  → TTS), briefing pause/stop, direct language menu, live API data hiding demo
-  labels, and the desktop two-pane layout.
-- **API**: 18 pytest tests — URL canonicalisation, HTML cleaning, topic
-  classification, date handling, clustering, ETag/304 idempotency, source
-  failure isolation, ranking, language filter, source catalogue coverage,
-  cross-language clustering isolation, response shape, source health, 404s and
-  static briefing export. Network calls are mocked with `httpx.MockTransport`;
-  the maintainer also ran a real ingestion against all 28 curated feeds.
+- **Flutter**: 32 tests — domain ranking, preferences JSON and migrations,
+  app state, language switch and localized demo/TTS, six-language
+  key/placeholder parity, shared 17-topic labels, voice selection, API
+  repository parsing/fallback, mobile reading path (feed → detail → TTS),
+  briefing pause/stop, direct language menu, live API data hiding demo labels,
+  and the desktop two-pane layout.
+- **API**: 20 pytest tests — URL canonicalisation, HTML cleaning, topic
+  classification in other languages and new topics, date handling, clustering,
+  ETag/304 idempotency, source failure isolation, ranking, language filter,
+  source catalogue coverage, cross-language clustering isolation, response
+  shape, source health, 404s and static briefing export. Network calls are
+  mocked with `httpx.MockTransport`; the maintainer also ran a real ingestion
+  against all 60 curated feeds.
 - **CI**: three jobs (Flutter, Python/API and language consistency) run
   formatting, lint/analyze, tests and `tools/check_language.py` on every
   push/PR. The Pages workflow additionally builds the PWA, ingests the current
@@ -262,14 +270,17 @@ sources. Respect publisher licensing: metadata only, always link to originals.
 - Documentation is in English with a Portuguese README. User-facing app copy is
   in six languages and lives in `lib/l10n/`; the translated demo repository
   reads those maps. Live M1 trust copy is localized from structured fields in
-  the client; real RSS text stays with the publisher. The website remains
-  Portuguese.
+  the client; real RSS text stays with the publisher. The website is available
+  in the same six languages (Portuguese source copy in `docs/index.html` plus
+  the five dictionaries in `docs/i18n.js`), with automatic browser-language
+  detection, a persisted language picker and a light/dark/system theme picker.
 - Spelling, terminology and mandatory Demo Data Notice rules are documented in
   `docs/LANGUAGE_GUIDE.md` and guarded by `tools/check_language.py`.
 - Design tokens live in `lib/core/theme.dart`; brand icons are generated by
   `tools/generate_brand_icons.py` and consumed by `flutter_launcher_icons`.
-- The public showcase website lives in `docs/index.html`, with the
-  installation guide in `docs/INSTALL.md`. GitHub Pages deploys from the
+- The public showcase website lives in `docs/index.html`, with its six-language
+  dictionary in `docs/i18n.js` and the installation guide in
+  `docs/INSTALL.md`. GitHub Pages deploys from the
   Actions workflow: `docs/` is the site root and the built PWA is served under
-  `/farol/app/`. The workflow runs on pushes, manual dispatch and a
-  three-hourly schedule that refreshes the static briefing snapshot.
+  `/farol/app/`. The workflow runs on pushes, manual dispatch and an
+  hourly schedule that refreshes the static briefing snapshot.

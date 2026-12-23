@@ -31,18 +31,17 @@ The interface is available in the same six languages as the sibling apps:
 Lëtzebuergesch**. It follows a supported device language, defaults to European
 Portuguese, and remembers an explicit choice in Preferences. Interface copy,
 dates, trust labels, demo content and voice scripts are translated; live RSS
-headlines and summaries stay in the publisher's language. The website and
-README.pt remain Portuguese; technical documentation is en-GB.
+headlines and summaries stay in the publisher's language. The website is
+available in the same six languages, with auto-detection and a persisted
+picker; README.pt remains Portuguese and technical documentation is en-GB.
+The app and website share the same 17 canonical topics.
 
-Choosing a language also switches the source set. Farol uses 28 curated public
-RSS feeds from recognised newsrooms and public-service broadcasters — Público
-and Expresso alongside Observador/RTP/ECO/Jornal de Negócios for PT; The
-Guardian, BBC, Financial Times, The Economist and NYT for EN; Le Monde, Le
-Figaro, Le Point, France 24, Euronews France and RFI for FR; El País, El
-Mundo, La Vanguardia and elDiario.es for ES; DER SPIEGEL, DIE ZEIT, FAZ,
-Süddeutsche Zeitung and tagesschau for DE; RTL Lëtzebuerg for LB. Feeds are
-fetched online hourly, and each language gets its own briefing. There is no
-open-web search or unvetted publisher. See [SOURCES.md](SOURCES.md).
+Choosing a language also switches the source set. Farol uses 60 curated public
+RSS feeds from recognised newsrooms and public-service broadcasters: 12 PT
+(Portuguese and Brazilian), 13 EN, 10 FR, 8 ES, 13 DE and 4 LB. The source
+sets are listed in [SOURCES.md](SOURCES.md). Feeds are fetched online hourly,
+and each language gets its own briefing. There is no open-web search or
+unvetted publisher.
 
 ## Product principles
 
@@ -51,27 +50,29 @@ open-web search or unvetted publisher. See [SOURCES.md](SOURCES.md).
 2. **Calm by default.** One daily briefing, no infinite scroll, no autoplay,
    one notification per day at most.
 3. **Audio is first-class.** The summary can be listened to; each article has
-   a native TTS dock with play/pause/stop and rate control.
+   a native TTS dock with play/pause/stop, 0.75×–2× speed and a saved local
+   voice choice ranked by quality.
 4. **Local-first privacy.** Preferences and TTS stay on the device. No account
    is needed for the current experience.
 5. **Explain the algorithm.** Every visible story has a "Porque está a ver
    isto" card with the matching topics and a plain-language ranking summary.
 6. **Design matters.** Editorial typography, generous spacing, legible
-   contrast, light and dark themes, responsive layouts.
+   contrast, light/dark/system themes, responsive layouts.
 7. **One codebase.** Flutter targets phones and desktops from the same code.
 
 ## MVP scope (current)
 
 - Demo briefing with seven stories and seven fictional outlets.
-- M1 reference API: curated public RSS ingestion (28 sources across PT, EN,
+- M1 reference API: curated public RSS ingestion (60 sources across PT, EN,
   FR, ES, DE and LB), per-language briefings, canonical URL dedupe,
-  same-language lexical story clusters, ranking and source health.
+  same-language lexical story clusters, shared 17-topic classification,
+  ranking and source health.
 - Flutter API repository with demo fallback; live stories are labelled
   "Não avaliado" until the M2 trust pipeline exists.
 - Ranking by selected topics, corroboration and freshness (trust weighting
   activates in M2).
-- Preferences persisted locally: topics, muted sources, voice speed and
-  theme.
+- Preferences persisted locally: topics, muted sources, voice speed, local
+  voice choice and theme.
 - Story detail with provenance, trust panel, evidence, external link and TTS.
 - Responsive routes: bottom navigation on narrow layouts, sidebar and
   two-pane reading on wide layouts.
@@ -110,7 +111,7 @@ Trust and quality:
 |---|---|
 | **Hoje** | Date, greeting, daily hero with audio button, ranked story cards |
 | **Leitura** | Summary, source/domain/recency, trust panel with evidence, "why this story", original link, TTS dock |
-| **Preferências** | Topics, source inclusion, voice rate, appearance, privacy note |
+| **Preferências** | Topics, source inclusion, voice speed and local voice choice, appearance, privacy note |
 | **Settings (future)** | Daily notification time, theme, language, data export |
 
 ## Trust copy rules

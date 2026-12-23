@@ -6,7 +6,7 @@ from datetime import UTC, datetime, timedelta
 from fastapi.testclient import TestClient
 
 from farol_api.db import Database
-from farol_api.ingest import FeedItem, store_items
+from farol_api.ingest import CANONICAL_TOPICS, FeedItem, store_items
 from farol_api.main import create_app
 from farol_api.sources import DEFAULT_SOURCES, SOURCE_BY_ID, sources_for_language
 from farol_api.static_export import export_briefing
@@ -200,6 +200,10 @@ def test_sources_and_health_endpoints(settings) -> None:
             "france24",
             "euronews_fr",
             "rfi",
+            "lexpress",
+            "mediapart",
+            "courrier_international",
+            "lessentiel",
         }
         english_sources = client.get("/v1/sources", params={"language": "en"}).json()
         assert {row["id"] for row in english_sources} == {
@@ -208,8 +212,31 @@ def test_sources_and_health_endpoints(settings) -> None:
             "ft",
             "economist",
             "nytimes",
+            "washingtonpost",
+            "politico",
+            "atlantic",
+            "wired",
+            "nature",
+            "npr",
+            "aljazeera",
+            "cnbc",
         }
+        expected_counts = {
+            "pt": 12,
+            "en": 13,
+            "fr": 10,
+            "es": 8,
+            "de": 13,
+            "lb": 4,
+        }
+        assert {
+            code: len(sources_for_language(code)) for code in expected_counts
+        } == expected_counts
+        assert all(
+            set(source.default_topics) <= set(CANONICAL_TOPICS) for source in DEFAULT_SOURCES
+        )
         assert "pplware" not in by_id
+        assert "dinheirovivo" not in by_id
 
         source_health = client.get("/v1/health/sources")
         assert source_health.status_code == 200

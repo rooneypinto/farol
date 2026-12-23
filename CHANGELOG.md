@@ -5,6 +5,82 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-23
+
+### Added
+
+- **The website now speaks the six app languages** (PT source plus EN, FR, ES,
+  DE and LB). The page title, navigation, hero, features, source catalogue,
+  trust demo, roadmap, installation, quick start and footer are translated in
+  `docs/i18n.js`. The header picker detects the browser language on first
+  visit, persists an explicit choice, supports `?lang=fr`, updates
+  `<html lang>` and the document metadata, and re-translates the interactive
+  demo when its tabs change. The site header also offers light, dark and
+  system themes, with the system preference observed live.
+- **A larger curated catalogue: 60 public feeds** in six language groups
+  (12 PT, 13 EN, 10 FR, 8 ES, 13 DE, 4 LB). PT now includes Brazilian
+  Portuguese sources alongside the Portuguese set: BBC Brasil, SIC Notícias,
+  Estadão, G1 (Globo), Folha de S.Paulo and CNN Brasil. Other groups gained
+  The Washington Post, Politico, The Atlantic, WIRED, Nature, NPR, Al Jazeera
+  English and CNBC (EN); L'Express, Mediapart, Courrier international and
+  L'essentiel (FR); ABC, El Confidencial, El Español and infoLibre (ES); WELT,
+  n-tv, STERN, Frankfurter Rundschau, heise online, Tageblatt, Luxemburger
+  Wort and Reporter.lu (DE); and RTL Lëtzebuerg Headlines and Sport (LB).
+  `docs/SOURCES.md`, the website cards and both READMEs list the new catalog.
+- **One 17-topic taxonomy for every language**: Mundo, Política, Economia,
+  Tecnologia, Inteligência Artificial, Ciência, Saúde, Saúde Mental, Ambiente,
+  Cultura, Música, Entretenimento, Jogos, História, LGBTQ, Sociedade and
+  Desporto. Preferences now show the same fixed list regardless of which
+  stories a snapshot happens to contain, with labels in all six languages.
+  The API classifier has multilingual keyword sets for the new topics and the
+  app migrates the old all-topics default without dropping a custom selection.
+- **Richer voice controls**: the speed control now exposes 0.75×, 1.00×,
+  1.25×, 1.50×, 1.75× and 2.00×, with clear decimal formatting per language.
+  The preference is stored as a multiplier; native engines receive the
+  plugin's 0.5-based value and the browser SpeechSynthesis API receives the
+  multiplier directly. Old 0.4/0.5/0.6 settings migrate to 0.75×/1.00×/1.25×.
+- **A saved local voice choice** in Preferences. Both speech services list
+  locally installed voices for the current language, sort premium/enhanced/
+  high-quality voices first, and use the best local voice when the choice is
+  “Automatic”. The user can pick another local voice and the name + locale are
+  saved. Browser voices marked remote are excluded from the picker; when the
+  platform exposes no quality field (such as some desktop engines), the
+  selection still falls back safely to the language default.
+- **Longer feed excerpts**: summaries now retain up to 700 characters and
+  prefer the fuller `content:encoded` text when a feed supplies both a tiny
+  teaser and the article excerpt. This remains publisher-provided text — no
+  generated or invented summary was added.
+- **Shared app footer** with the licence, the local-first voice/preferences
+  reminder and the AI-agent attribution. It appears at the bottom of the
+  briefing, preferences and article screens and is translated in all six
+  languages; the Portuguese copy matches the requested wording exactly.
+- **New tests** for the shared topic taxonomy, multilingual classification,
+  longer excerpts, speed migration, voice selection and the six-language
+  website dictionary. The total is now **52 tests: 32 Flutter + 20 API**.
+- `tools/check_language.py` now verifies that the website i18n bundle has
+  parallel, non-empty dictionaries for all five translated languages.
+
+### Changed
+
+- The trust disclaimer and the “Porque está a ver isto?” explanation card use
+  smaller, calmer type so they no longer compete with the article body.
+- The website now states the expanded catalogue, its 60 feeds and 52 tests,
+  and uses the app's trust vocabulary consistently in every language.
+- Documentation covers the six-language website, the source additions, the
+  shared topic taxonomy, the speed/voice model and the richer feed excerpts.
+- App version is `0.5.0+6`; API version is `0.5.0`.
+
+### Fixed
+
+- Browser reading speed was previously passed the native engine's 0.5-normal
+  value, so the old “Normal” option read at half speed in Chrome. The 1.0
+  multiplier is now normal in the browser and the native mapping is explicit.
+- The web voice picker no longer takes the first voice that happens to match
+  the language: local quality hints and platform quality fields drive the
+  automatic choice, and the selected voice is used for the whole utterance.
+- Existing preferences from 0.4 no longer leave a state where a previously
+  default topic list filters out stories tagged only with the new topics.
+
 ## [0.4.0] - 2026-12-23
 
 ### Added

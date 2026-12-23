@@ -1,6 +1,7 @@
 import 'package:farol/l10n/demo_translations.dart';
 import 'package:farol/l10n/farol_strings.dart';
 import 'package:farol/l10n/translations.dart';
+import 'package:farol/domain/topics.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -8,6 +9,11 @@ void main() {
     expect(FarolStrings.supportedCodes, ['pt', 'en', 'fr', 'es', 'de', 'lb']);
     expect(uiTranslations.keys.toSet(), FarolStrings.supportedCodes.toSet());
     expect(demoTranslations.keys.toSet(), FarolStrings.supportedCodes.toSet());
+    expect(
+      FarolStrings('pt').t('app_footer'),
+      '© 2026 Farol · Licença MIT · Voz e preferências no dispositivo - '
+      'Feito com agentes de IA, sob a supervisão de Rooney Pinto',
+    );
   });
 
   test('UI translation keys and placeholders match across languages', () {
@@ -74,8 +80,8 @@ void main() {
       ).relativeTime(date.subtract(const Duration(hours: 2)), now: date),
       'il y a 2 h',
     );
-    expect(FarolStrings('pt').formatRate(0.5), '0,5');
-    expect(FarolStrings('en').formatRate(0.5), '0.5');
+    expect(FarolStrings('pt').formatSpeed(1.25), '1,25×');
+    expect(FarolStrings('en').formatSpeed(1.25), '1.25×');
     expect(
       FarolStrings('en').greeting(DateTime(2026, 1, 1, 9)),
       'Good morning',
@@ -84,5 +90,29 @@ void main() {
       FarolStrings('lb').greeting(DateTime(2026, 1, 1, 21)),
       'Gudden Owend',
     );
+  });
+
+  test('every language has labels for the shared 17-topic taxonomy', () {
+    expect(canonicalTopics.length, 17);
+    for (final language in FarolStrings.supportedCodes) {
+      final strings = FarolStrings(language);
+      for (final topic in canonicalTopics) {
+        expect(
+          strings.topicLabel(topic).trim().isNotEmpty,
+          isTrue,
+          reason: '$topic in $language',
+        );
+      }
+    }
+    expect(
+      FarolStrings('en').topicLabel('Inteligência Artificial'),
+      'Artificial Intelligence',
+    );
+    expect(FarolStrings('fr').topicLabel('Jogos'), 'Jeux vidéo');
+    expect(
+      FarolStrings('de').topicLabel('Saúde Mental'),
+      'Psychische Gesundheit',
+    );
+    expect(FarolStrings('es').topicLabel('Economia'), 'Economía y finanzas');
   });
 }

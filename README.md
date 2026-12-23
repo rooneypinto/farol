@@ -11,13 +11,13 @@
 > ES, DE and LB**.
 
 [![CI](https://github.com/rooneypinto/farol/actions/workflows/ci.yml/badge.svg)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
-[![Release v0.4.0](https://img.shields.io/badge/Release-v0.4.0-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
+[![Release v0.5.0](https://img.shields.io/badge/Release-v0.5.0-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
 [![Website](https://img.shields.io/badge/Website-Interactive%20showcase-8b5cf6?logo=githubpages&logoColor=white)](https://rooneypinto.github.io/farol/)
 [![Platforms](https://img.shields.io/badge/Platforms-iOS%20%7C%20Android%20%7C%20macOS%20%7C%20Windows-5eead4.svg)](#quick-start)
 [![Languages](https://img.shields.io/badge/Languages-PT%20%7C%20EN%20%7C%20FR%20%7C%20ES%20%7C%20DE%20%7C%20LB-a78bfa.svg)](#languages)
 [![Flutter](https://img.shields.io/badge/Built%20with-Flutter-0D5C55?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Privacy: local-first](https://img.shields.io/badge/Privacy-local--first-34d399.svg)](docs/PRIVACY.md)
-[![Tests: 46](https://img.shields.io/badge/Tests-28%20Flutter%20%2B%2018%20API-0D5C55)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
+[![Tests: 52](https://img.shields.io/badge/Tests-32%20Flutter%20%2B%2020%20API-0D5C55)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
 [![Stars](https://img.shields.io/github/stars/rooneypinto/farol?style=social)](https://github.com/rooneypinto/farol/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -38,7 +38,7 @@ One Flutter codebase targets **iOS, Android, macOS, Windows and the web**.
 > or on real stories when built with
 > `--dart-define=FAROL_API_BASE_URL=http://127.0.0.1:8000`. The hosted PWA
 > reads a static M1 snapshot refreshed every hour. The briefing is sourced from
-> **28 curated public feeds across six languages**; choosing a language selects
+> **60 curated public feeds across six languages**; choosing a language selects
 > that language's source set. Native release builds point at the same hosted
 > snapshot, so they also get live curated stories. Live stories are
 > explicitly labelled **"Não avaliado"**: the trust pipeline (fact-check
@@ -104,18 +104,20 @@ opaque score. Farol takes a different route:
 | Daily briefing with ranked stories and a summary hero | ✅ |
 | Provenance: source, domain, recency, reading time, source link | ✅ |
 | Explainable trust panel: status, risk level, evidence, method warning | ✅ |
-| Preferences: topics, muted sources, voice speed, language, light/dark/system theme | ✅ (stored locally) |
+| Preferences: 17 shared topics, muted sources, voice speed (0.75×–2×), saved local voice, language, light/dark/system theme | ✅ (stored locally) |
 | Six interface languages: PT, EN, FR, ES, DE, LB — system detection and in-app switch | ✅ (demo content translated too) |
-| Text-to-speech: briefing, article playback, pause/resume/stop | ✅ native `flutter_tts` + web SpeechSynthesis service |
+| Shared 17-topic taxonomy in every language, including AI, mental health, music, entertainment & TV, gaming, history and LGBTQ+ | ✅ fixed/canonical list |
+| Website in the same six languages: auto-detect, persisted picker, localized demo and docs copy, light/dark/system theme | ✅ |
+| Text-to-speech: briefing, article playback, pause/resume/stop, saved speed and best local voice choice | ✅ native `flutter_tts` + web SpeechSynthesis service |
 | Bundled demo stories, outlets and fact-checks, clearly marked as fictional | ✅ |
-| Curated quality sources: 28 public feeds in PT, EN, FR, ES, DE and LB; language-specific source sets | ✅ [source list](docs/SOURCES.md) |
+| Curated quality sources: 60 public feeds in PT, EN, FR, ES, DE and LB; language-specific source sets | ✅ [source list](docs/SOURCES.md) |
 | Live RSS ingestion, language-aware clustering, canonical-URL dedupe | ✅ reference API |
-| FastAPI service: ranked briefing, language routes, sources, source health, `unassessed` trust metadata | ✅ 18 API tests |
+| FastAPI service: ranked briefing, language routes, sources, source health, `unassessed` trust metadata | ✅ 20 API tests |
 | Flutter HTTP repository with automatic fallback to labelled demo content | ✅ (`--dart-define=FAROL_API_BASE_URL=…`) |
-| Automated Flutter tests (domain, state, API parsing, localization parity, mobile + desktop widget tests) | ✅ 28 tests |
+| Automated Flutter tests (domain, state, API parsing, localization parity, mobile + desktop widget tests) | ✅ 32 tests |
 | Installable web app (PWA) on GitHub Pages; static M1 briefing refreshed hourly | ✅ [Open app](https://rooneypinto.github.io/farol/app/) |
 | Unsigned direct downloads: Android APK, Windows x64 ZIP, macOS universal ZIP, SHA256SUMS | ✅ [Latest release](https://github.com/rooneypinto/farol/releases/latest) |
-| Branding: original icon, editorial typography, light/dark themes | ✅ |
+| Branding: original icon, editorial typography, light/dark themes; app footer with licence, local-first note and AI attribution | ✅ |
 | Real trust pipeline (fact-check matching, calibrated risk), accounts, notifications | ⏳ [Roadmap](ROADMAP.md) |
 | Signed App Store / Play Store releases and notarized installers | ⏳ [Roadmap](ROADMAP.md) |
 
@@ -224,14 +226,16 @@ publisher's language.
 
 | Language | Curated sources |
 |---|---|
-| PT | Público, Expresso, Observador, RTP Notícias, ECO, Jornal de Negócios |
-| EN | The Guardian, BBC News, Financial Times, The Economist, The New York Times |
-| FR | Le Monde, Le Figaro, Le Point, France 24, Euronews France, RFI |
-| ES | El País, El Mundo, La Vanguardia, elDiario.es |
-| DE | DER SPIEGEL, DIE ZEIT, FAZ, Süddeutsche Zeitung, tagesschau |
-| LB | RTL Lëtzebuerg · National and International |
+| PT | Público, Expresso, Observador, RTP Notícias, ECO, Jornal de Negócios, BBC Brasil, SIC Notícias, Estadão, G1 (Globo), Folha de S.Paulo, CNN Brasil |
+| EN | The Guardian, BBC News, Financial Times, The Economist, The New York Times, The Washington Post, Politico, The Atlantic, WIRED, Nature, NPR, Al Jazeera English, CNBC |
+| FR | Le Monde, Le Figaro, Le Point, France 24, Euronews France, RFI, L'Express, Mediapart, Courrier international, L'essentiel |
+| ES | El País, El Mundo, La Vanguardia, elDiario.es, ABC, El Confidencial, El Español, infoLibre |
+| DE | DER SPIEGEL, DIE ZEIT, FAZ, Süddeutsche Zeitung, tagesschau, WELT, n-tv, STERN, Frankfurter Rundschau, heise online, Tageblatt, Luxemburger Wort, Reporter.lu |
+| LB | RTL Lëtzebuerg · National, International, Headlines and Sport |
 
-The list is reviewed in [docs/SOURCES.md](docs/SOURCES.md); all 28 feeds were
+The six groups contain 60 feeds: 12 PT, 13 EN, 10 FR, 8 ES, 13 DE and 4 LB. The PT group includes Brazilian Portuguese publications; the FR and DE groups include Luxembourg outlets publishing in French or German.
+
+The list is reviewed in [docs/SOURCES.md](docs/SOURCES.md); all 60 feeds were
 verified against the production ingestion code. There is no arbitrary web
 search or unvetted publisher: the app fetches the online public feeds of this
 curated list, and each briefing never mixes languages.
@@ -313,10 +317,10 @@ and ethics in [docs/TRUST_MODEL.md](docs/TRUST_MODEL.md).
 
 - **M0 — Open-source prototype** ✅: demo app across mobile and desktop,
   provenance, trust panel, preferences, TTS, tests, CI and documentation.
-- **M1 — Real feeds and reference API** 🟡: public RSS ingestion from 28 curated
+- **M1 — Real feeds and reference API** 🟡: public RSS ingestion from 60 curated
   sources across six languages, language filtering, language-aware lexical
   story clusters, ranking, source health, Flutter HTTP repository with
-  fallback, 18 API tests.
+  fallback, 20 API tests.
   Remaining: Postgres/pgvector adapter, licensed news API, health dashboard UI
   and production hardening.
 - **M2 — Trust layer**: fact-check matching, corroboration, reputation lists,

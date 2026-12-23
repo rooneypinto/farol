@@ -217,6 +217,7 @@ class _BriefingFeed extends StatelessWidget {
                     ),
                   ],
                 ),
+                const FarolFooter(),
               ],
             ),
           ),

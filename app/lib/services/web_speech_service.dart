@@ -13,8 +13,8 @@ SpeechService createSpeechService() => WebSpeechService();
 /// out of sync with the browser (notably when WebKit does not emit onStart).
 /// This service calls the browser API directly, and falls back to cancelling
 /// and restarting the utterance when an engine reports pause but does not
-/// actually pause. Resume restarts from the beginning, matching the native
-/// service, because no cross-browser mid-utterance resume contract exists.
+/// actually pause. Resume restarts from the beginning in that fallback,
+/// matching the native service.
 class WebSpeechService implements SpeechService {
   void Function()? _onComplete;
   web.SpeechSynthesisUtterance? _utterance;
@@ -22,8 +22,9 @@ class WebSpeechService implements SpeechService {
   bool _paused = false;
   bool _restartOnResume = false;
   String? _lastText;
-  double _lastRate = 0.5;
+  double _lastRate = 1.0;
   String _lastLanguageCode = 'pt';
+  SpeechVoice? _lastVoice;
 
   web.SpeechSynthesis get _synth => web.window.speechSynthesis;
 
@@ -42,63 +43,127 @@ class WebSpeechService implements SpeechService {
     _ => 'en-GB',
   };
 
-  String _fallbackLocale(String languageCode) => switch (languageCode) {
-    'pt' => 'pt-BR',
-    'en' => 'en-US',
-    'fr' => 'fr-CA',
-    'es' => 'es-MX',
-    'de' => 'de-AT',
-    'lb' => 'de-DE',
-    _ => 'en-US',
-  };
-
-  web.SpeechSynthesisVoice? _findVoice(
-    List<web.SpeechSynthesisVoice> voices,
-    String locale,
-  ) {
-    final normalized = locale.toLowerCase();
-    final prefix = normalized.split('-').first;
-    web.SpeechSynthesisVoice? prefixMatch;
-    for (final voice in voices) {
-      final lang = voice.lang.toLowerCase();
-      if (lang == normalized) return voice;
-      if (lang.startsWith('$prefix-') || lang == prefix) {
-        prefixMatch ??= voice;
-      }
+  String _qualityHint(web.SpeechSynthesisVoice voice) {
+    final name = '${voice.name} ${voice.voiceURI}'.toLowerCase();
+    if (name.contains('premium')) return 'premium';
+    if (name.contains('natural') ||
+        name.contains('neural') ||
+        name.contains('siri')) {
+      return 'neural';
     }
-    return prefixMatch;
+    if (name.contains('enhanced')) return 'enhanced';
+    if (name.contains('google') || name.contains('microsoft')) return 'high';
+    return 'default';
   }
 
-  void _applyLanguage(
+  List<SpeechVoice> _buildVoices(String languageCode) {
+    final all = _synth.getVoices().toDart;
+    final local = all.where((voice) => voice.localService).toList();
+    final code = languageCode.toLowerCase();
+    var matching = local
+        .where((voice) => voice.lang.toLowerCase().startsWith('$code-'))
+        .toList();
+    if (matching.isEmpty && code == 'lb') {
+      matching = local
+          .where((voice) => voice.lang.toLowerCase().startsWith('de-'))
+          .toList();
+    }
+    final voices = matching
+        .map(
+          (voice) => SpeechVoice(
+            name: voice.name,
+            locale: voice.lang,
+            quality: _qualityHint(voice),
+            identifier: voice.voiceURI,
+            isLocal: voice.localService,
+          ),
+        )
+        .toList();
+    voices.sort((a, b) {
+      final quality = b.qualityRank.compareTo(a.qualityRank);
+      if (quality != 0) return quality;
+      return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+    });
+    return voices;
+  }
+
+  Future<void> _ensureVoicesLoaded() async {
+    final synth = _synth;
+    if (synth.getVoices().length > 0) return;
+    final completer = Completer<void>();
+    late final JSFunction listener;
+    Timer? timer;
+    void finish() {
+      if (!completer.isCompleted) completer.complete();
+    }
+
+    listener = ((web.Event _) => finish()).toJS;
+    synth.addEventListener('voiceschanged', listener);
+    timer = Timer(const Duration(milliseconds: 1200), finish);
+    await completer.future;
+    timer.cancel();
+    synth.removeEventListener('voiceschanged', listener);
+  }
+
+  @override
+  Future<List<SpeechVoice>> getVoices(String languageCode) async {
+    await _ensureVoicesLoaded();
+    return _buildVoices(languageCode);
+  }
+
+  void _applyVoice(
     web.SpeechSynthesisUtterance utterance,
     String languageCode,
+    SpeechVoice? preferred,
   ) {
-    final primary = _primaryLocale(languageCode);
     try {
-      final voices = _synth.getVoices().toDart;
-      final voice =
-          _findVoice(voices, primary) ??
-          _findVoice(voices, _fallbackLocale(languageCode));
-      if (voice != null) {
-        utterance.voice = voice;
-        utterance.lang = voice.lang;
+      final all = _synth.getVoices().toDart;
+      web.SpeechSynthesisVoice? chosen;
+      if (preferred != null) {
+        for (final voice in all) {
+          if (voice.name == preferred.name && voice.lang == preferred.locale) {
+            chosen = voice;
+            break;
+          }
+        }
+      }
+      if (chosen == null) {
+        final best = _buildVoices(languageCode);
+        if (best.isNotEmpty) {
+          for (final voice in all) {
+            if (voice.name == best.first.name &&
+                voice.lang == best.first.locale) {
+              chosen = voice;
+              break;
+            }
+          }
+        }
+      }
+      if (chosen != null) {
+        utterance.voice = chosen;
+        utterance.lang = chosen.lang;
         return;
       }
     } catch (_) {
       // Some embedded webviews hide the voice list. Setting lang still lets
       // the browser choose its default voice below.
     }
-    utterance.lang = primary;
+    utterance.lang = _primaryLocale(languageCode);
   }
 
-  void _start(String text, double rate, String languageCode) {
+  void _start(
+    String text,
+    double rate,
+    String languageCode,
+    SpeechVoice? voice,
+  ) {
     final generation = ++_generation;
     final utterance = web.SpeechSynthesisUtterance(text);
     _utterance = utterance;
     utterance.rate = rate;
     utterance.pitch = 1;
     utterance.volume = 1;
-    _applyLanguage(utterance, languageCode);
+    _applyVoice(utterance, languageCode, voice);
     utterance.onend = ((web.Event _) {
       if (generation != _generation) return;
       _utterance = null;
@@ -123,13 +188,15 @@ class WebSpeechService implements SpeechService {
     String text, {
     required double rate,
     required String languageCode,
+    SpeechVoice? voice,
   }) async {
     _lastText = text;
     _lastRate = rate;
     _lastLanguageCode = languageCode;
+    _lastVoice = voice;
     _paused = false;
     _restartOnResume = false;
-    _start(text, rate, languageCode);
+    _start(text, rate, languageCode, voice);
   }
 
   @override
@@ -158,7 +225,9 @@ class WebSpeechService implements SpeechService {
     if (_restartOnResume) {
       _restartOnResume = false;
       final text = _lastText;
-      if (text != null) _start(text, _lastRate, _lastLanguageCode);
+      if (text != null) {
+        _start(text, _lastRate, _lastLanguageCode, _lastVoice);
+      }
     } else {
       _synth.resume();
     }

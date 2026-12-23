@@ -1,6 +1,7 @@
 import 'package:farol/data/demo_briefing_repository.dart';
 import 'package:farol/data/preferences_store.dart';
 import 'package:farol/domain/user_preferences.dart';
+import 'package:farol/services/speech_service.dart';
 import 'package:farol/state/app_state.dart';
 import 'package:farol/core/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -90,10 +91,10 @@ void main() {
     addTearDown(state.dispose);
 
     await state.setThemeMode(ThemeMode.dark);
-    await state.setSpeechRate(0.6);
+    await state.setSpeechRate(1.5);
 
     expect(state.preferences.themeMode, ThemeMode.dark);
-    expect(state.preferences.speechRate, 0.6);
+    expect(state.preferences.speechRate, 1.5);
   });
 
   test('rejects unsafe external link schemes', () async {
@@ -124,4 +125,32 @@ void main() {
     expect(speech.lastLanguageCode, 'en');
     expect(speech.lastText, contains('This is your Farol briefing'));
   });
+
+  test(
+    'selected device voice is used for reading and can be cleared',
+    () async {
+      final speech = FakeSpeechService()
+        ..voices = const [
+          SpeechVoice(
+            name: 'Premium Portuguese',
+            locale: 'pt-PT',
+            quality: 'premium',
+          ),
+        ];
+      final state = await _createState(speech);
+      addTearDown(state.dispose);
+
+      expect(state.availableVoices, hasLength(1));
+      await state.setVoice(speech.voices.first);
+      await state.readBriefing();
+      expect(speech.lastVoice?.name, 'Premium Portuguese');
+
+      await state.stopSpeech();
+      await state.setVoice(null);
+      expect(state.preferences.voiceName, isNull);
+      speech.lastVoice = speech.voices.first;
+      await state.readBriefing();
+      expect(speech.lastVoice, isNull);
+    },
+  );
 }

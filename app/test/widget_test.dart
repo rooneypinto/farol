@@ -143,8 +143,8 @@ void main() {
     expect(find.text('Temas'), findsOneWidget);
     expect(find.text('Fontes'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('Tecnologia'));
-    await tester.tap(find.text('Tecnologia'));
+    await tester.ensureVisible(find.text('Tecnologia e Computação'));
+    await tester.tap(find.text('Tecnologia e Computação'));
     await tester.pumpAndSettle();
 
     expect(state.preferences.topics.contains('Tecnologia'), isFalse);
