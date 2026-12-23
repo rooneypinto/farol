@@ -34,6 +34,7 @@ class FarolAppState extends ChangeNotifier {
   List<Story> allStories = const [];
   bool isDemoMode = true;
   bool isLoading = true;
+  bool isSwitchingLanguage = false;
   String? errorMessage;
 
   /// Story id (or [briefingVoiceId]) currently being read aloud.
@@ -166,15 +167,21 @@ class FarolAppState extends ChangeNotifier {
     if (!FarolStrings.supportedCodes.contains(code)) return;
     if (preferences.languageCode == code) return;
     await stopSpeech();
+    isSwitchingLanguage = true;
     _updatePreferences(preferences.copyWith(languageCode: code));
     await _persist();
     try {
       final snapshot = await repository.fetchToday(languageCode);
+      if (preferences.languageCode != code) return;
       allStories = snapshot.stories;
       isDemoMode = snapshot.isDemo;
       errorMessage = null;
     } catch (error) {
+      if (preferences.languageCode != code) return;
       errorMessage = _errorText(error);
+      allStories = const [];
+    } finally {
+      if (preferences.languageCode == code) isSwitchingLanguage = false;
     }
     _notify();
   }

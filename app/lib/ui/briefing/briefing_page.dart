@@ -33,7 +33,7 @@ class _BriefingPageState extends State<BriefingPage> {
     return ListenableBuilder(
       listenable: state,
       builder: (context, _) {
-        if (state.isLoading) {
+        if (state.isLoading || state.isSwitchingLanguage) {
           return const Center(child: CircularProgressIndicator());
         }
         if (state.errorMessage != null && state.allStories.isEmpty) {
@@ -138,7 +138,16 @@ class _BriefingFeed extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (showBrand) ...[
-                  const BrandWordmark(size: 32),
+                  Row(
+                    children: [
+                      const BrandWordmark(size: 32),
+                      const Spacer(),
+                      LanguageMenuButton(
+                        languageCode: state.languageCode,
+                        onSelected: state.setLanguage,
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 24),
                 ],
                 Eyebrow(s.longDate(now), color: scheme.primary),
@@ -228,7 +237,14 @@ class _BriefingHero extends StatelessWidget {
     final stories = state.stories;
     final minutes = state.totalReadingMinutes;
     final reading = state.isReadingBriefing;
+    final paused = state.speechPaused;
     final s = context.l10n;
+    final beaconButtonStyle = FilledButton.styleFrom(
+      backgroundColor: FarolColors.beaconSoft,
+      foregroundColor: const Color(0xFF2A1A05),
+      disabledBackgroundColor: FarolColors.beaconSoft.withValues(alpha: 0.35),
+      disabledForegroundColor: const Color(0xFF2A1A05),
+    );
 
     return Container(
       padding: const EdgeInsets.all(22),
@@ -296,22 +312,38 @@ class _BriefingHero extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
-          FilledButton.icon(
-            onPressed: stories.isEmpty ? null : () => state.readBriefing(),
-            icon: Icon(
-              reading ? Icons.stop_rounded : Icons.volume_up_rounded,
-              size: 18,
+          if (reading)
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                FilledButton.icon(
+                  onPressed: state.toggleSpeechPause,
+                  icon: Icon(
+                    paused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+                    size: 18,
+                  ),
+                  label: Text(paused ? s.t('resume') : s.t('pause')),
+                  style: beaconButtonStyle,
+                ),
+                OutlinedButton.icon(
+                  onPressed: state.stopSpeech,
+                  icon: const Icon(Icons.stop_rounded, size: 18),
+                  label: Text(s.t('stop')),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: const Color(0xFFFFF7EA),
+                    side: const BorderSide(color: Color(0x66FFF7EA)),
+                  ),
+                ),
+              ],
+            )
+          else
+            FilledButton.icon(
+              onPressed: stories.isEmpty ? null : () => state.readBriefing(),
+              icon: const Icon(Icons.volume_up_rounded, size: 18),
+              label: Text(s.t('listen_briefing')),
+              style: beaconButtonStyle,
             ),
-            label: Text(reading ? s.t('stop') : s.t('listen_briefing')),
-            style: FilledButton.styleFrom(
-              backgroundColor: FarolColors.beaconSoft,
-              foregroundColor: const Color(0xFF2A1A05),
-              disabledBackgroundColor: FarolColors.beaconSoft.withValues(
-                alpha: 0.35,
-              ),
-              disabledForegroundColor: const Color(0xFF2A1A05),
-            ),
-          ),
         ],
       ),
     );

@@ -15,10 +15,12 @@ FarolAppState  (ChangeNotifier)
    ├── BriefingRepository      ApiBriefingRepository
    │                             └── FallbackBriefingRepository → Demo
    ├── PreferencesStore        SharedPreferencesStore / MemoryPreferencesStore
-   └── SpeechService           DeviceSpeechService → flutter_tts native engines
+  └── SpeechService           DeviceSpeechService → flutter_tts
+                               WebSpeechService → browser SpeechSynthesis API
                                      │
-                                     │ GET /v1/briefings/today (when built with
-                                     │ FAROL_API_BASE_URL), JSON camelCase
+                                     │ GET /v1/briefings/{language}/today
+                                     │ (when built with FAROL_API_BASE_URL)
+                                     │ JSON camelCase
                                      ▼
                          services/api — FastAPI reference
    RSS feeds → httpx/feedparser → normalise → canonical URL → clusters
@@ -39,8 +41,9 @@ FarolAppState  (ChangeNotifier)
 - **Data**:
   - `DemoBriefingRepository` returns clearly fictional stories and
     `isDemo: true`;
-  - `ApiBriefingRepository` calls `GET /v1/briefings/today?limit=100` using
-    `package:http` and parses camelCase JSON (`Story.fromJson`);
+  - `ApiBriefingRepository` calls
+    `GET /v1/briefings/{language}/today?limit=100` using `package:http` and
+    parses camelCase JSON (`Story.fromJson`);
   - `FallbackBriefingRepository` returns demo content only when the API call
     fails, and the UI shows the `DEMO` label again;
   - `SharedPreferencesStore` serialises preferences as JSON under
@@ -51,14 +54,20 @@ FarolAppState  (ChangeNotifier)
   the Material/Widgets/Cupertino delegates. `UserPreferences.languageCode`
   stores an explicit choice; a null value follows the device among the six
   supported codes and defaults to pt-PT. The language switch lives in
-  Preferences and re-fetches demo content in the new language. Flutter has no
+  Preferences (first card) and in the briefing language menu; it re-fetches the
+  live briefing from the matching language path and updates sources, demo
+  content and voice. Flutter has no
   Luxembourgish framework strings, so the delegates load English framework
   copy for `lb`; Farol's own copy comes from the six maps.
 - **Services**: `DeviceSpeechService` wraps `flutter_tts` and applies the
   selected language (`pt-PT`, `en-GB`, `fr-FR`, `es-ES`, `de-DE`, `lb-LU`),
   then a regional or German fallback when a voice is missing. The original
   text is kept so `resume()` can restart the current utterance (the plugin has
-  no native resume on all platforms).
+  no native resume on all platforms). On the web, `WebSpeechService` (chosen
+  through a conditional import) calls the browser SpeechSynthesis API directly
+  instead of the flutter_tts web adapter: pause/stop are never gated by the
+  adapter's stale state, pause falls back to cancel if an engine ignores it,
+  and resume restarts when mid-utterance resume is unavailable.
 - **Platform networking**: Android has the `INTERNET` permission and allows
   local cleartext only in debug; macOS has the network-client entitlement;
   iOS allows local networking with ATS left enabled for the internet.
@@ -66,8 +75,10 @@ FarolAppState  (ChangeNotifier)
   web bootstrap. The same client builds for the web and reads the same
   camelCase API contract. On GitHub Pages the base URL points at
   `/farol/app/`, where `farol-export-static` writes the same briefing JSON as
-  the reference API, keeping the hosted app usable without a server. The
-  Pages workflow refreshes that snapshot every three hours. Flutter's legacy
+  the reference API, keeping the hosted app usable without a server. The Pages
+  workflow writes a snapshot for each language path and refreshes them hourly.
+  Native release builds pass the same hosted base URL, so Android, Windows and
+  macOS read the live curated snapshot too. Flutter's legacy
   auto-generated service worker is deprecated and unregisters itself, so the
   shell registers the small custom `web/sw.js` (fetch handler, network-first
   cache fallback, core-shell pre-cache) through a custom
@@ -81,13 +92,21 @@ FarolAppState  (ChangeNotifier)
 - **Ingestion** (`farol_api.ingest`): `httpx` conditional GET with
   ETag/Last-Modified, `feedparser` parsing, HTML stripping, canonical URL
   normalisation, topic classification from the first two feed categories plus
-  a small Portuguese keyword dictionary, and title-similarity clustering.
+  a small Portuguese keyword dictionary, and title-similarity clustering
+  restricted to the same language.
+- **Curated sources**: 28 public feeds across PT, EN, FR, ES, DE and LB, each
+  with a language group, default topics and licence note. See
+  [SOURCES.md](SOURCES.md) for the reviewed list and selection policy. Source
+  selection is human curation, not a trust verdict.
 - **Storage**: SQLite tables `source_health`, `clusters`, `stories`. Canonical
   URL is unique, giving idempotent upserts. Cluster leads are chosen by
   earliest publication time, then source id, to avoid ingestion-order bias.
 - **Ranking** (`farol_api.briefing`): topic affinity, corroboration count and
   freshness, mirroring `BriefingRank`. The client receives the full ranked
   set (up to 100) and applies its local preferences and 20-story cap.
+  `GET /v1/briefings/{language}/today` filters leads to that language;
+  `GET /v1/sources?language=fr` lists only that group. The legacy
+  `/v1/briefings/today` defaults to `pt` and accepts `?language=`.
 - **Trust metadata**: every M1 story is `risk: "unassessed"`,
   `status: "unverified"` with evidence explaining provenance and the absence
   of independent verification. **No fake-news verdicts exist yet.**
@@ -150,9 +169,10 @@ API path with SQLite and lexical clustering. Production hardening will:
 
 ```
 GET /healthz
-GET /v1/briefings/today?topics=...&excludeSources=...&limit=...
+GET /v1/briefings/{language}/today?topics=...&excludeSources=...&limit=...
+GET /v1/briefings/today?language=...&topics=...&excludeSources=...&limit=...
 GET /v1/stories/:id
-GET /v1/sources
+GET /v1/sources?language=...
 GET /v1/health/sources
 ```
 
@@ -214,16 +234,17 @@ sources. Respect publisher licensing: metadata only, always link to originals.
 
 ## Testing strategy
 
-- **Flutter**: 26 tests — domain ranking, preferences JSON, app state,
+- **Flutter**: 28 tests — domain ranking, preferences JSON, app state,
   language switch and localized demo/TTS, six-language key/placeholder
   parity, API repository parsing/fallback, mobile reading path (feed → detail
-  → TTS), live API data hiding demo labels, and the desktop two-pane layout.
-- **API**: 15 pytest tests — URL canonicalisation, HTML cleaning, topic
+  → TTS), briefing pause/stop, direct language menu, live API data hiding demo
+  labels, and the desktop two-pane layout.
+- **API**: 18 pytest tests — URL canonicalisation, HTML cleaning, topic
   classification, date handling, clustering, ETag/304 idempotency, source
-  failure isolation, ranking, response shape, source health, 404s and static
-  briefing export. Network calls are mocked with `httpx.MockTransport`; the
-  maintainer also ran a real
-  ingestion against the five public feeds.
+  failure isolation, ranking, language filter, source catalogue coverage,
+  cross-language clustering isolation, response shape, source health, 404s and
+  static briefing export. Network calls are mocked with `httpx.MockTransport`;
+  the maintainer also ran a real ingestion against all 28 curated feeds.
 - **CI**: three jobs (Flutter, Python/API and language consistency) run
   formatting, lint/analyze, tests and `tools/check_language.py` on every
   push/PR. The Pages workflow additionally builds the PWA, ingests the current

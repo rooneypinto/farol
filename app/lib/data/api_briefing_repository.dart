@@ -26,8 +26,9 @@ class ApiBriefingRepository implements BriefingRepository {
 
   @override
   Future<BriefingSnapshot> fetchToday(String languageCode) async {
+    final code = languageCode.split('-').first.toLowerCase();
     final uri = _base
-        .resolve('v1/briefings/today')
+        .resolve('v1/briefings/$code/today')
         .replace(queryParameters: const {'limit': '100'});
 
     late http.Response response;

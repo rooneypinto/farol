@@ -18,7 +18,7 @@ this is an open-source project and priorities are discussed in issues.
   de, lb), language preference and matching on-device voice scripts.
 - Responsive mobile and desktop layouts.
 - Installable PWA shell with manifest, icons and service worker.
-- Unit, state and widget tests plus CI and documentation (26 Flutter tests
+- Unit, state and widget tests plus CI and documentation (28 Flutter tests
   after the M1 integration).
 
 **Acceptance**: `flutter analyze` clean, `flutter test` green, app runs on a
@@ -30,25 +30,32 @@ supported local target and shows the demo end to end.
 
 - Reference API in `services/api` (FastAPI + SQLite + httpx + feedparser) with
   an idempotent CLI worker and scheduled-run documentation.
-- Ingestion of five public Portuguese RSS feeds: Observador, RTP Notícias, ECO,
-  Dinheiro Vivo, Pplware; licence notes recorded per source in
-  `farol_api/sources.py`.
+- Ingestion of 28 curated public RSS feeds across PT, EN, FR, ES, DE and LB
+  (Público, Expresso, Observador, RTP Notícias, ECO, Jornal de Negócios; The
+  Guardian, BBC News, Financial Times, The Economist, The New York Times; Le
+  Monde, Le Figaro, Le Point, France 24, Euronews France, RFI; El País, El
+  Mundo, La Vanguardia, elDiario.es; DER SPIEGEL, DIE ZEIT, FAZ, Süddeutsche
+  Zeitung, tagesschau; RTL Lëtzebuerg National/International). The reviewed
+  list and selection principles are in `docs/SOURCES.md`; licence notes are
+  recorded per source in `farol_api/sources.py`.
 - Normalisation into the `Story` model: title, short summary, canonical URL,
   dates, language, topics and estimated reading minutes.
-- Dedupe by canonical URL and lexical title-similarity clustering (72 h
-  window, earliest-publication cluster lead, distinct-source corroboration).
-- `GET /v1/briefings/today` with topics/excludeSources/limit filters and
-  ranking; `/v1/stories/:id`, `/v1/sources`, `/v1/health/sources` and
-  `/healthz`.
+- Dedupe by canonical URL and lexical title-similarity clustering within the
+  same language (72 h window, earliest-publication cluster lead,
+  distinct-source corroboration).
+- `GET /v1/briefings/{language}/today` and `/v1/briefings/today?language=`
+  with topics/excludeSources/limit filters and ranking; `/v1/stories/:id`,
+  `/v1/sources?language=`, `/v1/health/sources` and `/healthz`.
 - Flutter `ApiBriefingRepository` behind `BriefingRepository`, demo fallback
   with an honest `isDemoMode` flag, and `RiskLevel.unassessed` shown as
   "Não avaliado".
 - Source health state (last status/error/items/new, ETag/Last-Modified
   conditional requests) and per-source failure isolation.
-- 15 API tests plus expanded Flutter tests; CI now has Flutter and Python
+- 18 API tests plus expanded Flutter tests; CI now has Flutter and Python
   jobs.
-- Static M1 briefing export (`farol-export-static`) consumed by the hosted
-  PWA; GitHub Pages workflow refreshes it every three hours.
+- Static M1 briefing export (`farol-export-static --language`) consumed by
+  the hosted PWA and native release builds; GitHub Pages workflow refreshes
+  one snapshot per language every hour.
 
 **Remaining for production**
 

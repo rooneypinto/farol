@@ -24,12 +24,14 @@ def export_briefing(
     limit: int = 100,
     window_hours: int = 72,
     now: datetime | None = None,
+    language: str | None = None,
 ) -> int:
     briefing = get_briefing(
         db,
         limit=limit,
         window_hours=window_hours,
         now=now,
+        language=language,
     )
     payload = briefing.model_dump(mode="json", by_alias=True)
     path = Path(output)
@@ -49,6 +51,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", required=True, help="Destination JSON file")
     parser.add_argument("--db", help="SQLite database path")
     parser.add_argument("--limit", type=int, default=100)
+    parser.add_argument(
+        "--language",
+        choices=["pt", "en", "fr", "es", "de", "lb"],
+        help="Briefing language (default: all languages combined, for debugging).",
+    )
     args = parser.parse_args(argv)
 
     settings = Settings.from_env()
@@ -59,6 +66,7 @@ def main(argv: list[str] | None = None) -> int:
         args.output,
         limit=args.limit,
         window_hours=settings.briefing_window_hours,
+        language=args.language,
     )
     print(json.dumps({"stories": count, "output": args.output}))
     return 0

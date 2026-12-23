@@ -86,6 +86,41 @@ void main() {
     },
   );
 
+  testWidgets('briefing playback exposes pause and stop controls', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1290, 2796);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final speech = FakeSpeechService();
+    final state = FarolAppState(
+      repository: DemoBriefingRepository(),
+      store: _ptStore(),
+      speech: speech,
+    );
+
+    await tester.pumpWidget(FarolApp(state: state));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ouvir briefing'));
+    await tester.pump();
+
+    expect(state.isReadingBriefing, isTrue);
+    expect(find.text('Pausa'), findsOneWidget);
+    expect(find.text('Parar'), findsOneWidget);
+
+    await tester.tap(find.text('Pausa'));
+    await tester.pump();
+    expect(state.speechPaused, isTrue);
+    expect(find.text('Retomar'), findsOneWidget);
+
+    await tester.tap(find.text('Parar'));
+    await tester.pump();
+    expect(state.isReadingBriefing, isFalse);
+    expect(find.text('Ouvir briefing'), findsOneWidget);
+  });
+
   testWidgets('preferences screen updates topic selection', (tester) async {
     tester.view.physicalSize = const Size(1290, 2796);
     tester.view.devicePixelRatio = 3.0;
@@ -214,4 +249,36 @@ void main() {
     expect(find.text('Un briefing\nà votre mesure.'), findsOneWidget);
     expect(find.text('Préférences'), findsOneWidget);
   });
+
+  testWidgets(
+    'home language menu switches language without opening preferences',
+    (tester) async {
+      tester.view.physicalSize = const Size(1290, 2796);
+      tester.view.devicePixelRatio = 3.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final state = FarolAppState(
+        repository: DemoBriefingRepository(),
+        store: _ptStore(),
+        speech: FakeSpeechService(),
+      );
+
+      await tester.pumpWidget(FarolApp(state: state));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Português'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Français'));
+      await tester.pumpAndSettle();
+
+      expect(state.languageCode, 'fr');
+      expect(state.preferences.languageCode, 'fr');
+      expect(find.text('Français'), findsOneWidget);
+      expect(
+        state.stories.any((story) => story.title.contains("L'Europe")),
+        isTrue,
+      );
+    },
+  );
 }

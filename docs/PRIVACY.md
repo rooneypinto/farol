@@ -6,8 +6,11 @@
 - Preferences (topics, muted sources, speech rate, theme and interface
   language) are stored locally with `shared_preferences` under the key
   `farol.preferences.v1`.
-- Text-to-speech runs on the device through the platform engine. No audio is
-  sent to a server. The voice is chosen for the selected interface language
+- Text-to-speech runs through the platform engine on native builds and the
+  browser SpeechSynthesis API on the web. Farol does not send audio to a
+  server. Some browser/OS voices may themselves be cloud-backed under the
+  browser provider's terms; the app only passes text and the selected language
+  to the browser API. The voice is chosen for the selected interface language
   (`pt-PT`, `en-GB`, `fr-FR`, `es-ES`, `de-DE`, then `lb-LU` with regional or
   German fallbacks); no language choice is sent anywhere by the speech layer.
 - The installable web app (PWA) is served as static files from GitHub Pages.
@@ -16,8 +19,8 @@
   same-origin app files and the public briefing JSON using a network-first
   fallback so the app can reopen offline; there is no third-party service. The
   app fetches
-  the public briefing JSON from the same Pages site and GitHub Actions
-  refreshes that snapshot every three hours. There is no hosted application
+  the public briefing JSON for the selected language from the same Pages site
+  and GitHub Actions refreshes the snapshots hourly. There is no hosted application
   server, account or analytics service. If the fetch fails, the app shows
   labelled demo content.
 - Demo content is bundled offline when the app is built without an API URL.

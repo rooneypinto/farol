@@ -55,6 +55,8 @@ class _HomeShellState extends State<HomeShell> {
                       selectedIndex: _index,
                       onSelected: _select,
                       isDemoMode: widget.state.isDemoMode,
+                      languageCode: widget.state.languageCode,
+                      onSelectLanguage: widget.state.setLanguage,
                     ),
                     VerticalDivider(
                       width: 1,
@@ -97,11 +99,15 @@ class _SideNav extends StatelessWidget {
     required this.selectedIndex,
     required this.onSelected,
     required this.isDemoMode,
+    required this.languageCode,
+    required this.onSelectLanguage,
   });
 
   final int selectedIndex;
   final ValueChanged<int> onSelected;
   final bool isDemoMode;
+  final String languageCode;
+  final ValueChanged<String> onSelectLanguage;
 
   @override
   Widget build(BuildContext context) {
@@ -140,6 +146,11 @@ class _SideNav extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    LanguageMenuButton(
+                      languageCode: languageCode,
+                      onSelected: onSelectLanguage,
+                    ),
+                    const SizedBox(height: 14),
                     if (isDemoMode) ...[
                       const DemoPill(),
                       const SizedBox(height: 10),

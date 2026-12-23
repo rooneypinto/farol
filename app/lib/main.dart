@@ -5,7 +5,7 @@ import 'data/api_briefing_repository.dart';
 import 'data/demo_briefing_repository.dart';
 import 'data/preferences_store.dart';
 import 'domain/briefing_repository.dart';
-import 'services/speech_service.dart';
+import 'services/create_speech_service.dart';
 import 'state/app_state.dart';
 
 /// Build with `--dart-define=FAROL_API_BASE_URL=http://127.0.0.1:8000` to use
@@ -23,7 +23,7 @@ void main() {
   final state = FarolAppState(
     repository: repository,
     store: SharedPreferencesStore(),
-    speech: DeviceSpeechService(),
+    speech: createSpeechService(),
   );
   runApp(FarolApp(state: state));
 }

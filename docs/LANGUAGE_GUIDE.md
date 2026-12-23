@@ -57,6 +57,14 @@ Rules for translators and reviewers:
   `lb-LU` in that order, then regional/German fallbacks. Note the fallback in
   translations of the voice note when relevant; never claim a Luxembourgish
   voice exists on a device that does not provide one.
+- The web build uses `WebSpeechService` and the browser SpeechSynthesis API
+  rather than the flutter_tts web adapter. Pause/stop/resume must always be
+  reviewed in a real browser; the briefing hero and article dock both expose
+  pause/stop copy that must stay aligned in all six languages.
+- Language also selects the curated source set. When changing the
+  `language_subtitle`, source copy or the source list, update all six
+  languages and check `docs/SOURCES.md`; never imply that an arbitrary web
+  search or an unvetted publisher is being used.
 - Flutter provides framework strings for the first five languages but not for
   Luxembourgish. `lib/l10n/localization_delegates.dart` therefore loads the
   English Material/Widgets/Cupertino strings for `lb`; Farol's own copy is

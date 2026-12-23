@@ -50,7 +50,7 @@ void main() {
     'parses API JSON including null reputation and unassessed risk',
     () async {
       final client = MockClient((request) async {
-        expect(request.url.path, '/v1/briefings/today');
+        expect(request.url.path, '/v1/briefings/en/today');
         expect(request.url.queryParameters['limit'], '100');
         expect(request.headers['accept-language'], 'en');
         return http.Response.bytes(
