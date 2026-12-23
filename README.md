@@ -19,8 +19,6 @@
 [![Stars](https://img.shields.io/github/stars/rooneypinto/farol?style=social)](https://github.com/rooneypinto/farol/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> *Made using AI agents, supervised by [Rooney Pinto](https://github.com/rooneypinto).*
-
 **Website & interactive showcase:** [`https://rooneypinto.github.io/farol/`](https://rooneypinto.github.io/farol/) · **Source:** [`docs/index.html`](./docs/index.html) · **Português:** [`README.pt.md`](./README.pt.md) · **Documentation:** [Product](docs/PRODUCT.md) · [Architecture](docs/ARCHITECTURE.md) · [Trust model](docs/TRUST_MODEL.md) · [Language guide](docs/LANGUAGE_GUIDE.md) · [Roadmap](ROADMAP.md)
 
 Farol is an open-source daily news briefing app: it selects a calm, personal
@@ -246,13 +244,15 @@ with [CONTRIBUTING.md](CONTRIBUTING.md), our
 If you are changing the trust model, remember the project rule: **never ship
 an unexplained news label**. Evidence first, verdict never.
 
-## Licence, content and acknowledgements
+## License, content and acknowledgements
 
 The source code is released under the [MIT License](LICENSE). Fonts are
 **Newsreader** and **Inter**, licensed under the SIL Open Font License (see
 `app/assets/fonts/*-OFL.txt`). The Farol name, icon and original demo content
 were created for this project. Third-party feeds, images and fact-checks keep
 their own licences and must be used with permission.
+
+*Made using AI agents, supervised by [Rooney Pinto](https://github.com/rooneypinto).*
 
 ## Demo Data Notice
 

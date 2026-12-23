@@ -19,8 +19,6 @@
 [![Stars](https://img.shields.io/github/stars/rooneypinto/farol?style=social)](https://github.com/rooneypinto/farol/stargazers)
 [![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue.svg)](LICENSE)
 
-> *Feito com agentes de IA, sob supervisão de [Rooney Pinto](https://github.com/rooneypinto).*
-
 **Site e demonstração interativa:** [`https://rooneypinto.github.io/farol/`](https://rooneypinto.github.io/farol/) · **Código do site:** [`docs/index.html`](./docs/index.html) · **English:** [`README.md`](./README.md) · **Documentação:** [Produto](docs/PRODUCT.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Modelo de confiança](docs/TRUST_MODEL.md) · [Guia de linguagem](docs/LANGUAGE_GUIDE.md) · [Roteiro](ROADMAP.md)
 
 O Farol é uma app de briefing diário de notícias, de código aberto: escolhe
@@ -256,6 +254,8 @@ e **Inter**, licenciadas ao abrigo da SIL Open Font License (ver
 `app/assets/fonts/*-OFL.txt`). O nome, o ícone e o conteúdo de demonstração
 foram criados para este projeto. Feeds, imagens e fact-checks de terceiros
 mantêm as suas próprias licenças e exigem autorização de uso.
+
+*Feito com agentes de IA, sob supervisão de [Rooney Pinto](https://github.com/rooneypinto).*
 
 ## Aviso sobre dados de demonstração (Demo Data Notice)
 
