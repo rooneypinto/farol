@@ -1,0 +1,23 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Local environment and logs
+.env
+.env.*
+*.log
+*.pyc
+__pycache__/
+
+# Flutter / Dart build output (the app has its own .gitignore too)
+app/.dart_tool/
+app/build/
+app/.flutter-plugins-dependencies
+app/coverage/
+app/.pub/
+
+# Generated local previews, never committed
+/tmp/

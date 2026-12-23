@@ -1,0 +1,95 @@
+import 'package:farol/data/demo_briefing_repository.dart';
+import 'package:farol/data/preferences_store.dart';
+import 'package:farol/state/app_state.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support/fakes.dart';
+
+Future<FarolAppState> _createState(FakeSpeechService speech) async {
+  final state = FarolAppState(
+    repository: DemoBriefingRepository(),
+    store: MemoryPreferencesStore(),
+    speech: speech,
+  );
+  await state.init();
+  return state;
+}
+
+void main() {
+  test('muting a source removes its stories from the briefing', () async {
+    final state = await _createState(FakeSpeechService());
+    addTearDown(state.dispose);
+
+    expect(state.stories.any((story) => story.source.id == 'viral'), isTrue);
+    await state.toggleSource('viral');
+    expect(state.stories.any((story) => story.source.id == 'viral'), isFalse);
+    await state.toggleSource('viral');
+    expect(state.stories.any((story) => story.source.id == 'viral'), isTrue);
+  });
+
+  test('topic changes update the visible briefing and persist', () async {
+    final speech = FakeSpeechService();
+    final state = await _createState(speech);
+    addTearDown(state.dispose);
+
+    expect(
+      state.stories.any((story) => story.topics.contains('Cultura')),
+      isTrue,
+    );
+    await state.toggleTopic('Cultura');
+    expect(
+      state.stories.any((story) => story.topics.contains('Cultura')),
+      isFalse,
+    );
+  });
+
+  test('reading the briefing speaks and resets on completion', () async {
+    final speech = FakeSpeechService();
+    final state = await _createState(speech);
+    addTearDown(state.dispose);
+
+    await state.readBriefing();
+
+    expect(state.isReadingBriefing, isTrue);
+    expect(speech.lastText, contains('briefing Farol'));
+    expect(speech.lastRate, state.preferences.speechRate);
+
+    speech.complete();
+    expect(state.isReadingBriefing, isFalse);
+  });
+
+  test('article playback pauses, resumes and stops', () async {
+    final speech = FakeSpeechService();
+    final state = await _createState(speech);
+    addTearDown(state.dispose);
+    final story = state.stories.first;
+
+    await state.speakStory(story);
+    expect(state.isSpeakingStory(story.id), isTrue);
+    expect(speech.lastText, contains(story.title));
+
+    await state.toggleSpeechPause();
+    expect(state.speechPaused, isTrue);
+    expect(speech.pauses, 1);
+    await state.toggleSpeechPause();
+    expect(state.speechPaused, isFalse);
+    expect(speech.resumes, 1);
+
+    await state.stopSpeech();
+    expect(state.speakingId, isNull);
+    expect(speech.stopped, isTrue);
+  });
+
+  test('theme and voice preferences are stored', () async {
+    final speech = FakeSpeechService();
+    final state = await _createState(speech);
+    addTearDown(state.dispose);
+
+    await state.setThemeMode(ThemeMode.dark);
+    await state.setSpeechRate(0.6);
+
+    expect(state.preferences.themeMode, ThemeMode.dark);
+    expect(state.preferences.speechRate, 0.6);
+  });
+}

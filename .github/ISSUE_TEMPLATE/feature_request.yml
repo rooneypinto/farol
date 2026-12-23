@@ -1,0 +1,50 @@
+name: Feature or design proposal
+description: Suggest a product improvement, new capability or design change.
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start with the problem and the reader impact. We value clear evidence and calm, explainable experiences.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What user need is not being met today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should happen? Include alternatives you considered.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Daily briefing and ranking
+        - Provenance and trust model
+        - Audio / text-to-speech
+        - Preferences and accessibility
+        - Design and branding
+        - Documentation / community
+    validations:
+      required: true
+  - type: textarea
+    id: trust
+    attributes:
+      label: Trust and privacy impact
+      description: Does this affect how labels are explained, how preferences are stored, or how sources are handled?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked that this is not already on the roadmap or in existing issues.
+          required: true
+        - label: This does not ask the project to label a real outlet as "fake".
+          required: true
