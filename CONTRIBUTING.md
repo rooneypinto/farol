@@ -40,6 +40,20 @@ flutter test
 The same commands run in CI. A PR that changes behaviours should include a
 test that fails before and passes after the change.
 
+Backend (reference API):
+
+```bash
+cd services/api
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+ruff check .
+ruff format --check .
+python -m pytest
+```
+
+See `services/api/README.md` for ingestion, source rules and API endpoints.
+
 ## Good pull requests
 
 1. **Small and focused.** One problem per PR; explain the why.
@@ -75,6 +89,8 @@ docs: clarify trust label status
 | Demo data | `app/lib/data/demo_briefing_repository.dart` |
 | Ranking rules | `app/lib/domain/briefing_rank.dart` |
 | TTS service | `app/lib/services/speech_service.dart` |
+| Reference API | `services/api/farol_api/` |
+| API tests | `services/api/tests/` |
 | Product/architecture docs | `docs/` |
 | CI | `.github/workflows/ci.yml` |
 

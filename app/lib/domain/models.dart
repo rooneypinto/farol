@@ -8,7 +8,9 @@ library;
 /// How risky a story looks based on the evidence currently available.
 ///
 /// This is a *signal*, not a verdict. See `docs/TRUST_MODEL.md`.
-enum RiskLevel { low, uncertain, high }
+///
+/// [unassessed] is used by M1 live feeds until the trust pipeline exists.
+enum RiskLevel { low, uncertain, high, unassessed }
 
 /// The state of independent verification for a story or its main claim.
 enum FactCheckStatus { verified, unverified, disputed, opinion }
@@ -22,17 +24,35 @@ class NewsSource {
     required this.reputation,
   });
 
+  factory NewsSource.fromJson(Map<String, dynamic> json) {
+    return NewsSource(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      domain: json['domain'] as String,
+      reputation: (json['reputation'] as num?)?.toInt(),
+    );
+  }
+
   final String id;
   final String name;
   final String domain;
 
   /// Curated reputation score between 0 and 100 (0 unknown, 100 excellent).
-  final int reputation;
+  /// Null means the source has not been assessed yet (M1 live feeds).
+  final int? reputation;
 }
 
 /// A single traceable reason behind a [VerificationReport].
 class EvidenceItem {
   const EvidenceItem({required this.label, required this.detail, this.url});
+
+  factory EvidenceItem.fromJson(Map<String, dynamic> json) {
+    return EvidenceItem(
+      label: json['label'] as String,
+      detail: json['detail'] as String,
+      url: json['url'] as String?,
+    );
+  }
 
   final String label;
   final String detail;
@@ -50,6 +70,31 @@ class VerificationReport {
     required this.corroboratingSources,
     this.factCheckUrl,
   });
+
+  factory VerificationReport.fromJson(Map<String, dynamic> json) {
+    final rawEvidence = json['evidence'];
+    return VerificationReport(
+      risk: RiskLevel.values.firstWhere(
+        (value) => value.name == json['risk'],
+        orElse: () => RiskLevel.unassessed,
+      ),
+      status: FactCheckStatus.values.firstWhere(
+        (value) => value.name == json['status'],
+        orElse: () => FactCheckStatus.unverified,
+      ),
+      summary: json['summary'] as String? ?? '',
+      evidence: rawEvidence is List
+          ? rawEvidence
+                .whereType<Map<String, dynamic>>()
+                .map(EvidenceItem.fromJson)
+                .toList()
+          : const [],
+      checkedAt: DateTime.parse(json['checkedAt'] as String),
+      corroboratingSources:
+          (json['corroboratingSources'] as num?)?.toInt() ?? 0,
+      factCheckUrl: json['factCheckUrl'] as String?,
+    );
+  }
 
   final RiskLevel risk;
   final FactCheckStatus status;
@@ -78,6 +123,23 @@ class Story {
     required this.verification,
     this.isOpinion = false,
   });
+
+  factory Story.fromJson(Map<String, dynamic> json) {
+    return Story(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      summary: json['summary'] as String? ?? '',
+      url: json['url'] as String,
+      source: NewsSource.fromJson(json['source'] as Map<String, dynamic>),
+      publishedAt: DateTime.parse(json['publishedAt'] as String),
+      topics: (json['topics'] as List?)?.cast<String>() ?? const [],
+      readingMinutes: (json['readingMinutes'] as num?)?.toInt() ?? 1,
+      isOpinion: json['isOpinion'] == true,
+      verification: VerificationReport.fromJson(
+        json['verification'] as Map<String, dynamic>,
+      ),
+    );
+  }
 
   final String id;
   final String title;

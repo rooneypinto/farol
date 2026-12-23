@@ -1,0 +1,165 @@
+from __future__ import annotations
+
+from datetime import UTC, datetime, timedelta
+
+from fastapi.testclient import TestClient
+
+from farol_api.db import Database
+from farol_api.ingest import FeedItem, store_items
+from farol_api.main import create_app
+from farol_api.sources import SOURCE_BY_ID
+
+
+def _item(
+    title: str,
+    url: str,
+    topics: tuple[str, ...],
+    published: datetime,
+) -> FeedItem:
+    return FeedItem(
+        canonical_url=url,
+        title=title,
+        summary="Resumo de teste para a API.",
+        published_at=published,
+        topics=topics,
+        reading_minutes=3,
+        language="pt-PT",
+    )
+
+
+def _seed(settings) -> datetime:
+    db = Database(settings.database_path)
+    db.initialize()
+    now = datetime.now(UTC)
+    store_items(
+        db,
+        SOURCE_BY_ID["observador"],
+        [
+            _item(
+                "Acordo energético europeu avança",
+                "https://observador.pt/energia",
+                ("Mundo", "Economia"),
+                now - timedelta(hours=2),
+            )
+        ],
+        now,
+    )
+    store_items(
+        db,
+        SOURCE_BY_ID["rtp"],
+        [
+            _item(
+                "Acordo energético europeu avança",
+                "https://rtp.pt/energia",
+                ("Mundo", "Economia"),
+                now - timedelta(hours=2),
+            )
+        ],
+        now,
+    )
+    store_items(
+        db,
+        SOURCE_BY_ID["pplware"],
+        [
+            _item(
+                "Novo robô doméstico chega a Portugal",
+                "https://pplware.sapo.pt/robo",
+                ("Tecnologia",),
+                now - timedelta(hours=1),
+            )
+        ],
+        now,
+    )
+    store_items(
+        db,
+        SOURCE_BY_ID["eco"],
+        [
+            _item(
+                "Notícia antiga fora da janela",
+                "https://eco.sapo.pt/antiga",
+                ("Economia",),
+                now - timedelta(hours=80),
+            )
+        ],
+        now,
+    )
+    return now
+
+
+def test_briefing_api_returns_honest_unassessed_stories(settings) -> None:
+    _seed(settings)
+    app = create_app(settings)
+    with TestClient(app) as client:
+        response = client.get("/v1/briefings/today")
+        assert response.status_code == 200
+        body = response.json()
+        assert body["isDemo"] is False
+        assert [story["title"] for story in body["stories"]] == [
+            "Acordo energético europeu avança",
+            "Novo robô doméstico chega a Portugal",
+        ]
+
+        energy = body["stories"][0]
+        assert energy["source"]["id"] == "observador"
+        assert energy["source"]["name"] == "Observador"
+        assert energy["source"]["reputation"] is None
+        assert energy["verification"]["risk"] == "unassessed"
+        assert energy["verification"]["status"] == "unverified"
+        assert energy["verification"]["corroboratingSources"] == 2
+        assert energy["verification"]["factCheckUrl"] is None
+        labels = [item["label"] for item in energy["verification"]["evidence"]]
+        assert "Fonte identificada" in labels
+        assert "2 fontes distintas" in labels
+        assert "publishedAt" in energy
+        assert "topics" in energy
+
+        filtered = client.get("/v1/briefings/today", params={"topics": "Tecnologia"})
+        assert filtered.status_code == 200
+        assert [story["title"] for story in filtered.json()["stories"]] == [
+            "Novo robô doméstico chega a Portugal"
+        ]
+
+        excluded = client.get("/v1/briefings/today", params={"excludeSources": "pplware"})
+        assert [story["source"]["id"] for story in excluded.json()["stories"]] == ["observador"]
+
+        limited = client.get("/v1/briefings/today", params={"limit": 1})
+        assert len(limited.json()["stories"]) == 1
+
+        invalid = client.get("/v1/briefings/today", params={"limit": 0})
+        assert invalid.status_code == 422
+
+
+def test_story_by_id_and_not_found(settings) -> None:
+    _seed(settings)
+    app = create_app(settings)
+    with TestClient(app) as client:
+        listing = client.get("/v1/briefings/today").json()["stories"]
+        story_id = listing[0]["id"]
+        response = client.get(f"/v1/stories/{story_id}")
+        assert response.status_code == 200
+        assert response.json()["id"] == story_id
+        assert response.json()["title"] == "Acordo energético europeu avança"
+        assert client.get("/v1/stories/does-not-exist").status_code == 404
+
+
+def test_sources_and_health_endpoints(settings) -> None:
+    _seed(settings)
+    app = create_app(settings)
+    with TestClient(app) as client:
+        health = client.get("/healthz")
+        assert health.status_code == 200
+        assert health.json() == {"status": "ok", "stories": 4}
+
+        sources = client.get("/v1/sources")
+        assert sources.status_code == 200
+        payload = sources.json()
+        assert len(payload) == 5
+        assert payload[0]["id"] == "observador"
+        assert payload[0]["reputation"] is None
+        assert payload[0]["defaultTopics"] == ["Sociedade"]
+        assert "licenseNotes" in payload[0]
+
+        source_health = client.get("/v1/health/sources")
+        assert source_health.status_code == 200
+        statuses = {row["sourceId"]: row["lastStatus"] for row in source_health.json()}
+        assert statuses["observador"] == "never"

@@ -1,9 +1,14 @@
+import 'dart:convert';
+
 import 'package:farol/app.dart';
 import 'package:farol/core/material.dart';
+import 'package:farol/data/api_briefing_repository.dart';
 import 'package:farol/data/demo_briefing_repository.dart';
 import 'package:farol/data/preferences_store.dart';
 import 'package:farol/state/app_state.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 
 import 'support/fakes.dart';
 
@@ -103,5 +108,76 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(state.preferences.topics.contains('Tecnologia'), isFalse);
+  });
+
+  testWidgets('live API stories hide demo labels and show unassessed risk', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1290, 2796);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final now = DateTime.now().toUtc();
+    final payload = {
+      'generatedAt': now.toIso8601String(),
+      'isDemo': false,
+      'stories': [
+        {
+          'id': 'live-1',
+          'title': 'História real de teste',
+          'summary': 'Resumo real de teste.',
+          'url': 'https://example.org/live-1',
+          'source': {
+            'id': 'observador',
+            'name': 'Observador',
+            'domain': 'observador.pt',
+            'reputation': null,
+          },
+          'publishedAt': now
+              .subtract(const Duration(hours: 1))
+              .toIso8601String(),
+          'topics': ['Economia'],
+          'readingMinutes': 2,
+          'isOpinion': false,
+          'verification': {
+            'risk': 'unassessed',
+            'status': 'unverified',
+            'summary': 'Ainda não avaliada.',
+            'evidence': [
+              {
+                'label': 'Fonte identificada',
+                'detail': 'Observador (observador.pt)',
+                'url': null,
+              },
+            ],
+            'checkedAt': now.toIso8601String(),
+            'corroboratingSources': 1,
+            'factCheckUrl': null,
+          },
+        },
+      ],
+    };
+    final state = FarolAppState(
+      repository: ApiBriefingRepository(
+        baseUrl: 'http://127.0.0.1:8000',
+        client: MockClient(
+          (_) async => http.Response.bytes(
+            utf8.encode(jsonEncode(payload)),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          ),
+        ),
+      ),
+      store: MemoryPreferencesStore(),
+      speech: FakeSpeechService(),
+    );
+
+    await tester.pumpWidget(FarolApp(state: state));
+    await tester.pumpAndSettle();
+
+    expect(find.text('DEMO'), findsNothing);
+    expect(find.text('História real de teste'), findsOneWidget);
+    expect(find.text('Não avaliado'), findsOneWidget);
+    expect(state.isDemoMode, isFalse);
   });
 }

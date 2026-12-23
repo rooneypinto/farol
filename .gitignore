@@ -11,6 +11,17 @@ Thumbs.db
 *.log
 *.pyc
 __pycache__/
+.venv/
+**/.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Local reference API data
+services/api/data/
+*.db
+*.db-shm
+*.db-wal
 
 # Flutter / Dart build output (the app has its own .gitignore too)
 app/.dart_tool/

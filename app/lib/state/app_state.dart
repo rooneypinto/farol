@@ -31,6 +31,7 @@ class FarolAppState extends ChangeNotifier {
 
   UserPreferences preferences = UserPreferences.defaults();
   List<Story> allStories = const [];
+  bool isDemoMode = true;
   bool isLoading = true;
   String? errorMessage;
 
@@ -41,12 +42,17 @@ class FarolAppState extends ChangeNotifier {
   bool _initialized = false;
   bool _disposed = false;
 
+  /// A calm briefing: the feed is capped even if the API returns more.
+  static const int maxBriefingStories = 20;
+
   Future<void> init() async {
     if (_initialized) return;
     _initialized = true;
     try {
       preferences = await store.load();
-      allStories = await repository.fetchToday();
+      final snapshot = await repository.fetchToday();
+      allStories = snapshot.stories;
+      isDemoMode = snapshot.isDemo;
       errorMessage = null;
     } catch (error) {
       errorMessage = 'Não foi possível carregar o briefing. ($error)';
@@ -61,7 +67,9 @@ class FarolAppState extends ChangeNotifier {
     errorMessage = null;
     _notify();
     try {
-      allStories = await repository.fetchToday();
+      final snapshot = await repository.fetchToday();
+      allStories = snapshot.stories;
+      isDemoMode = snapshot.isDemo;
       errorMessage = null;
     } catch (error) {
       errorMessage = 'Não foi possível carregar o briefing. ($error)';
@@ -72,7 +80,10 @@ class FarolAppState extends ChangeNotifier {
   }
 
   /// Stories allowed by the current preferences, ranked for today.
-  List<Story> get stories => BriefingRank.rank(allStories, preferences);
+  List<Story> get stories => BriefingRank.rank(
+    allStories,
+    preferences,
+  ).take(maxBriefingStories).toList();
 
   /// Sum of the estimated reading times of the visible briefing.
   int get totalReadingMinutes =>

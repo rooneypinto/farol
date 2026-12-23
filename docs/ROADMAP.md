@@ -1,6 +1,6 @@
 # Roadmap
 
-Status as of the initial public release. Each milestone lists concrete
+Status as of the M1 reference implementation. Each milestone lists concrete
 deliverables and acceptance criteria. Nothing here is a promise of a date;
 this is an open-source project and priorities are discussed in issues.
 
@@ -15,25 +15,49 @@ this is an open-source project and priorities are discussed in issues.
   and on-device TTS.
 - Preferences (topics, muted sources, voice rate, appearance) stored locally.
 - Responsive mobile and desktop layouts.
-- Unit, state and widget tests (14 tests) plus CI and documentation.
+- Unit, state and widget tests plus CI and documentation (19 Flutter tests
+  after the M1 integration).
 
 **Acceptance**: `flutter analyze` clean, `flutter test` green, app runs on a
 supported local target and shows the demo end to end.
 
-## M1 — Real content, still no trust claims
+## M1 — Real content, still no trust claims 🟡 reference implementation
 
-- Ingestion worker for publisher RSS and at least one licensed/news API.
-- Normalize into the `Story` model: title, snippet, canonical URL, author,
-  dates, language, topics.
-- Dedupe by URL/hash and semantic clustering with embeddings.
-- Store in Postgres + pgvector; expose `GET /v1/briefings/today`.
-- Replace the demo repository with an HTTP repository behind the existing
-  `BriefingRepository` interface; keep a "demo mode" switch.
-- Source health dashboard and idempotent retries.
-- Data licences recorded per source.
+**Delivered**
+
+- Reference API in `services/api` (FastAPI + SQLite + httpx + feedparser) with
+  an idempotent CLI worker and scheduled-run documentation.
+- Ingestion of 5 public pt-PT RSS feeds: Observador, RTP Notícias, ECO,
+  Dinheiro Vivo, Pplware; licence notes recorded per source in
+  `farol_api/sources.py`.
+- Normalisation into the `Story` model: title, short summary, canonical URL,
+  dates, language, topics and estimated reading minutes.
+- Dedupe by canonical URL and lexical title-similarity clustering (72 h
+  window, earliest-publication cluster lead, distinct-source corroboration).
+- `GET /v1/briefings/today` with topics/excludeSources/limit filters and
+  ranking; `/v1/stories/:id`, `/v1/sources`, `/v1/health/sources` and
+  `/healthz`.
+- Flutter `ApiBriefingRepository` behind `BriefingRepository`, demo fallback
+  with an honest `isDemoMode` flag, and `RiskLevel.unassessed` shown as
+  "Não avaliado".
+- Source health state (last status/error/items/new, ETag/Last-Modified
+  conditional requests) and per-source failure isolation.
+- 14 API tests plus expanded Flutter tests; CI now has Flutter and Python
+  jobs.
+
+**Remaining for production**
+
+- Postgres + pgvector adapter, migrations, backups and scaling beyond SQLite.
+- One licensed/news API integration and explicit source-licence records in
+  the database.
+- Multilingual sentence embeddings and a diversity pass in ranking.
+- Hosted source-health dashboard and alerting (the API endpoint exists).
+- Operations: retention/job monitoring, rate limits, deployment docs.
 
 **Acceptance**: the app loads a real briefing for one locale; no article body
-is stored; attribution and links are present for every story.
+is stored; attribution and links are present for every story. The first
+three conditions are met by the reference service; production storage,
+embedding clusters and deployment remain.
 
 ## M2 — Explainable trust layer
 

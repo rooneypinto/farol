@@ -23,12 +23,14 @@ the briefing aloud with the device's native voice.
 One Flutter codebase targets **iOS, Android, macOS and Windows**.
 
 > [!IMPORTANT]
-> **Honest status.** This repository is a polished, fully testable **product
-> prototype** that runs offline with clearly labelled demo content. It has no
-> live news ingestion, no real fact-checking and no production backend yet.
-> Every source, story and fact-check in the demo is fictional and uses
-> reserved `.example` domains. The next milestones are described in the
-> [roadmap](docs/ROADMAP.md).
+> **Honest status.** The repository now ships two things: a polished Flutter
+> client (M0) and a **reference RSS ingestion + briefing API** (M1). The app
+> runs on bundled fictional demo content, or on real stories when built with
+> `--dart-define=FAROL_API_BASE_URL=http://127.0.0.1:8000`. Live stories are
+> explicitly labelled **"Não avaliado"**: the trust pipeline (fact-check
+> matching, calibrated risk) is still M2. There is no production deployment
+> yet. Every demo source, story and fact-check is fictional and uses reserved
+> `.example` domains. See the [roadmap](docs/ROADMAP.md).
 
 ![Farol on desktop](docs/assets/screenshots/desktop.png)
 
@@ -46,9 +48,9 @@ opaque score. Farol takes a different route:
 - **Provenance by default.** Outlet, domain, author/date are always visible
   and the original article is one tap away.
 - **Evidence over verdict.** Each story carries an explainable risk signal:
-  `low`, `uncertain` or `high`, with the facts we know, the facts we do not
-  know, and the date of the assessment. It is never presented as a truth
-  machine.
+  `low`, `uncertain`, `high` or `unassessed`, with the facts we know, the
+  facts we do not know, and the date of the assessment. It is never presented
+  as a truth machine.
 - **Audio is first-class.** Listen to the daily summary or a single article
   using on-device text-to-speech, with speed control. No audio leaves the
   device.
@@ -66,9 +68,12 @@ opaque score. Farol takes a different route:
 | Preferences: topics, muted sources, voice speed, light/dark/system theme | ✅ (stored locally) |
 | On-device text-to-speech: briefing, article playback, pause/resume/stop | ✅ (`flutter_tts`) |
 | Demo content repository, clearly marked as fictional | ✅ |
-| Automated tests (domain, state, mobile + desktop widget tests) | ✅ 14 tests |
+| Live RSS ingestion from 5 public pt-PT feeds, canonical-URL dedupe and lexical story clusters | ✅ reference API |
+| FastAPI service: ranked briefing, story detail, sources, source health, `unassessed` trust metadata | ✅ 14 API tests |
+| Flutter HTTP repository with automatic fallback to labelled demo content | ✅ (`--dart-define=FAROL_API_BASE_URL=…`) |
+| Automated Flutter tests (domain, state, API parsing, mobile + desktop widget tests) | ✅ 19 tests |
 | Branding: original icon, editorial typography, light/dark themes | ✅ |
-| Live news ingestion, accounts, notifications, real trust pipeline | ⏳ [Roadmap](docs/ROADMAP.md) |
+| Real trust pipeline (fact-check matching, calibrated risk), accounts, notifications | ⏳ [Roadmap](docs/ROADMAP.md) |
 | Store/installer releases | ⏳ [Roadmap](docs/ROADMAP.md) |
 
 ## Quick start
@@ -102,28 +107,69 @@ Try the **Ouvir briefing** button in the hero, or open a story and use the
 **Ouvir** dock. The demo feed, sources and fact-checks are fictional; the
 `DEMO` pill is visible throughout.
 
+### Run with real stories (M1 reference API)
+
+Requires Python 3.11+. See [services/api/README.md](services/api/README.md)
+for source notes, scheduling and API details.
+
+```bash
+# Terminal 1 — fetch the public RSS feeds and start the API
+cd services/api
+python3.11 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+python -m farol_api.ingest
+uvicorn farol_api.main:create_app --factory --host 127.0.0.1 --port 8000
+
+# Terminal 2 — point the Flutter app at it
+cd app
+flutter run --dart-define=FAROL_API_BASE_URL=http://127.0.0.1:8000
+```
+
+The Android emulator reaches the host at `http://10.0.2.2:8000`; use a LAN
+address or an HTTPS tunnel for physical devices. Local HTTP is allowed only
+in debug builds. Without the dart-define the app runs on demo content; if a
+configured API is unreachable it falls back to demo content and keeps the
+`DEMO` label visible.
+
+API checks:
+
+```bash
+cd services/api
+ruff check .
+ruff format --check .
+python -m pytest
+```
+
+![Farol showing live RSS stories](docs/assets/screenshots/desktop-live.png)
+
+*Live M1 data from the reference API: real public RSS stories labelled
+"Não avaliado" because the trust pipeline is still M2.*
+
 ## Architecture at a glance
 
 ```
-┌────────────────────────── Flutter app ───────────────────────────┐
-│  Presentation   briefing · story detail · preferences             │
-│  State          FarolAppState (ChangeNotifier)                   │
-│  Domain         models · ranking rules · preferences             │
-│  Data           BriefingRepository → demo repo (future API)      │
-│  Services       SpeechService → native TTS · shared_preferences  │
-└───────────────────────────────────────────────────────────────────┘
-                              │ future
-                              ▼
-        Ingestion workers → dedupe / story clusters
-        Trust pipeline (fact-check APIs, corroboration, reputation)
-        API + Postgres/pgvector → daily briefing per user
+┌──────────────────────────── Flutter app ───────────────────────────┐
+│  Presentation   briefing · story detail · preferences              │
+│  State          FarolAppState (ChangeNotifier)                     │
+│  Domain         models · ranking rules · preferences               │
+│  Data           BriefingRepository → API repo → demo fallback      │
+│  Services       SpeechService → native TTS · shared_preferences    │
+└────────────────────────────────────────────────────────────────────┘
+                         │ GET /v1/briefings/today
+                         ▼
+┌──────────────── services/api — M1 reference ────────────────────────┐
+│  FastAPI · SQLite · httpx · feedparser                             │
+│  public RSS feeds → normalise → canonical-URL dedupe → clusters    │
+│  ranking by topics, freshness and corroboration                    │
+│  trust metadata: unassessed / unverified (M2 pipeline pending)     │
+└────────────────────────────────────────────────────────────────────┘
 ```
 
-The client was deliberately built behind boundaries (`BriefingRepository`,
-`PreferencesStore`, `SpeechService`) so real feeds and a hosted trust
-pipeline can be plugged in without rewriting the UI. See
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full picture, including
-the proposed API contract.
+The client is deliberately built behind boundaries (`BriefingRepository`,
+`PreferencesStore`, `SpeechService`), which is how the M1 HTTP repository and
+the demo fallback coexist without UI changes. See
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full target picture,
+including the proposed production API contract.
 
 ### Project layout
 
@@ -132,7 +178,7 @@ farol/
 ├── app/                      Flutter application (all four platforms)
 │   ├── lib/
 │   │   ├── core/             theme, labels and dates
-│   │   ├── data/             demo repository, preferences store
+│   │   ├── data/             API + demo repositories, preferences store
 │   │   ├── domain/           models, ranking, preferences, repository ports
 │   │   ├── services/         native TTS service
 │   │   ├── state/            application state and use cases
@@ -140,6 +186,7 @@ farol/
 │   ├── assets/               fonts (OFL), brand icons
 │   └── test/                 unit + widget tests
 ├── docs/                     product, architecture, trust model, privacy, roadmap
+├── services/api/             reference RSS ingestion + FastAPI service (M1)
 ├── tools/                    brand icon generator
 └── .github/                  CI, issue and PR templates
 ```
@@ -151,6 +198,7 @@ the shape of the eventual assessment:
 
 | Risk signal | Meaning in the product | Demo example |
 |---|---|---|
+| `Não avaliado` | Real M1 story with no trust assessment yet — neutral, never a judgement | live RSS stories |
 | `Risco baixo` | Central facts are corroborated by multiple independent outlets and/or official documents | EU energy agreement |
 | `Incerto` | Source exists but independent verification is missing, or the story is a rumour/preprint | AI summarisation app claims |
 | `Risco elevado` | A central claim is disputed by fact-checkers, or the story relies on anonymous social posts and sensational framing | viral Arctic ice video |
@@ -165,8 +213,11 @@ and ethics in [docs/TRUST_MODEL.md](docs/TRUST_MODEL.md).
 
 - **M0 — Open-source prototype** ✅: demo app across mobile and desktop,
   provenance, trust panel, preferences, TTS, tests, CI and documentation.
-- **M1 — Real feeds**: licensed ingestion, normalization, deduplication and
-  story clusters.
+- **M1 — Real feeds and reference API** 🟡: public RSS ingestion from 5 pt-PT
+  sources, normalization, canonical-URL deduplication, lexical story clusters,
+  ranking, source health, Flutter HTTP repository with fallback, 14 API tests.
+  Remaining: Postgres/pgvector adapter, licensed news API, health dashboard UI
+  and production hardening.
 - **M2 — Trust layer**: fact-check matching, corroboration, reputation lists,
   human review and published methodology.
 - **M3 — Audio & briefing**: daily push notification, audio briefing queue,

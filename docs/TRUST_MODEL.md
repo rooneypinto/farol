@@ -11,6 +11,17 @@ its main claim.
 A high-risk label is a reason to pause and read the evidence, not an
 accusation against an outlet. A low-risk label is not a guarantee of truth.
 
+## Current status (M1)
+
+The reference API now ingests real public RSS feeds and deduplicates story
+clusters, but it has **no trust pipeline yet**. Every live story is therefore
+served with `risk: "unassessed"` and `status: "unverified"`: the app shows a
+neutral **"Não avaliado"** badge and explains that provenance is known while
+independent verification is absent. Clusters may report how many distinct
+sources covered an event; that is coverage, not a fact-check, and does not
+change the risk value. The signals, weights and evaluation below describe the
+M2 design and are not active in the current code.
+
 ## Signals
 
 | Signal | Origin | Notes |
@@ -51,6 +62,8 @@ shipping. Until then the prototype shows labels and evidence, not a number.
 
 Risk level (`risk`):
 
+- **unassessed** (`Não avaliado`): no assessment exists yet (M1 live feeds);
+  neutral, never a judgement that the story is true or false.
 - **low** (`Risco baixo`): central facts corroborated by multiple independent
   outlets and/or primary documents.
 - **uncertain** (`Incerto`): source exists but independent verification is

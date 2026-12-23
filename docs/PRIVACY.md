@@ -16,7 +16,19 @@
 To erase local data: clear the app's storage (mobile) or uninstall it, or
 remove the preferences key via a developer build.
 
-## When the production backend is added (M1+)
+## Reference API (M1) and future production backend
+
+The M1 reference service stores public story metadata (title, short summary,
+canonical URL, dates, language, topics, estimated reading minutes), cluster
+ids, ids of distinct source outlets per cluster and source-health rows
+(HTTP status, ETag/Last-Modified, error text, item counts). It stores **no
+article bodies, no user accounts, no preferences and no device identifiers**.
+When the Flutter app points at a configured API it sends only a GET request
+with `limit`; preferences continue to be processed and stored on the device.
+If the API is unreachable the app falls back to bundled demo content.
+
+The data map below describes the target once accounts, notifications and a
+hosted production service are added:
 
 Data map:
 

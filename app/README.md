@@ -8,6 +8,16 @@ flutter pub get
 flutter run
 ```
 
+To use real stories from the reference API instead of the demo:
+
+```bash
+flutter run --dart-define=FAROL_API_BASE_URL=http://127.0.0.1:8000
+```
+
+Without the dart-define the app runs on fictional demo content. If a
+configured API is unreachable, it falls back to demo content and keeps the
+`DEMO` labels.
+
 Useful checks:
 
 ```bash

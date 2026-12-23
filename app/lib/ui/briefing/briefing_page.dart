@@ -198,8 +198,11 @@ class _BriefingFeed extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Protótipo open-source com dados de demonstração. '
-                        'Ainda não recolhe notícias reais nem usa IA.',
+                        state.isDemoMode
+                            ? 'Protótipo open-source com dados de demonstração. '
+                                  'Ainda não recolhe notícias reais nem usa IA.'
+                            : 'Títulos e resumos de feeds RSS públicos. Leia '
+                                  'sempre o artigo original na fonte.',
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontSize: 11.5,
                         ),
@@ -267,7 +270,7 @@ class _BriefingHero extends StatelessWidget {
               const SizedBox(width: 9),
               const Eyebrow('Briefing diário', color: FarolColors.beaconSoft),
               const Spacer(),
-              const DemoPill(onDark: true),
+              if (state.isDemoMode) const DemoPill(onDark: true),
             ],
           ),
           const SizedBox(height: 18),
@@ -282,8 +285,11 @@ class _BriefingHero extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'Factos corroborados, contexto em vez de ruído e voz para ouvir '
-            'onde quiser.',
+            state.isDemoMode
+                ? 'Factos corroborados, contexto em vez de ruído e voz para '
+                      'ouvir onde quiser.'
+                : 'Títulos e resumos de feeds públicos, com ligação ao artigo '
+                      'original e voz para ouvir onde quiser.',
             style: theme.textTheme.bodySmall?.copyWith(
               color: const Color(0xFFB9D4CF),
               fontSize: 13,
