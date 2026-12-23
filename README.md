@@ -1,19 +1,27 @@
-<div align="center">
+<p align="center">
+  <img src="./assets/preview.svg" alt="Farol — O seu briefing diário, com procedência, contexto e voz." width="100%" />
+</p>
 
-<img src="docs/assets/icon.png" width="104" alt="Farol app icon" />
+# Farol — Your daily briefing, with provenance, context and voice
 
-# Farol
+> **A free, open-source, privacy-first daily news briefing app** for iOS,
+> Android, macOS and Windows. Real RSS stories, provenance at a glance,
+> explainable trust signals, on-device text-to-speech and a calm interface —
+> with no account, ads or tracking.
 
-**Your daily briefing, with provenance, context and voice.**
+[![CI](https://github.com/rooneypinto/farol/actions/workflows/ci.yml/badge.svg)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
+[![Release v0.2.0](https://img.shields.io/badge/Release-v0.2.0-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
+[![Website](https://img.shields.io/badge/Website-Interactive%20showcase-8b5cf6?logo=githubpages&logoColor=white)](https://rooneypinto.github.io/farol/)
+[![Platforms](https://img.shields.io/badge/Platforms-iOS%20%7C%20Android%20%7C%20macOS%20%7C%20Windows-5eead4.svg)](#quick-start)
+[![Flutter](https://img.shields.io/badge/Built%20with-Flutter-0D5C55?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Privacy: local-first](https://img.shields.io/badge/Privacy-local--first-34d399.svg)](docs/PRIVACY.md)
+[![Tests: 33](https://img.shields.io/badge/Tests-19%20Flutter%20%2B%2014%20API-0D5C55)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
+[![Stars](https://img.shields.io/github/stars/rooneypinto/farol?style=social)](https://github.com/rooneypinto/farol/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[Português](README.pt.md) · [Product](docs/PRODUCT.md) · [Architecture](docs/ARCHITECTURE.md) · [Trust model](docs/TRUST_MODEL.md) · [Roadmap](docs/ROADMAP.md)
+> *Made using AI agents, supervised by [Rooney Pinto](https://github.com/rooneypinto).*
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-0D5C55)](LICENSE)
-[![Flutter](https://img.shields.io/badge/built%20with-Flutter-0D5C55)](https://flutter.dev)
-[![Platforms](https://img.shields.io/badge/platforms-iOS%20%C2%B7%20Android%20%C2%B7%20macOS%20%C2%B7%20Windows-0D5C55)](#quick-start)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-C87F27)](CONTRIBUTING.md)
-
-</div>
+**Website & interactive showcase:** [`https://rooneypinto.github.io/farol/`](https://rooneypinto.github.io/farol/) · **Source:** [`docs/index.html`](./docs/index.html) · **Português:** [`README.pt.md`](./README.pt.md) · **Docs:** [Product](docs/PRODUCT.md) · [Architecture](docs/ARCHITECTURE.md) · [Trust model](docs/TRUST_MODEL.md) · [Roadmap](ROADMAP.md)
 
 Farol is an open-source daily news briefing app: it selects a calm, personal
 briefing for the day, shows where each story comes from, explains the evidence
@@ -30,12 +38,14 @@ One Flutter codebase targets **iOS, Android, macOS and Windows**.
 > explicitly labelled **"Não avaliado"**: the trust pipeline (fact-check
 > matching, calibrated risk) is still M2. There is no production deployment
 > yet. Every demo source, story and fact-check is fictional and uses reserved
-> `.example` domains. See the [roadmap](docs/ROADMAP.md).
+> `.example` domains. See the [roadmap](ROADMAP.md).
 
-![Farol on desktop](docs/assets/screenshots/desktop.png)
+## App views
+
+![Farol on desktop with live RSS stories](docs/assets/screenshots/desktop-live.png)
 
 <p align="center">
-  <img src="docs/assets/screenshots/mobile.png" width="360" alt="Farol on a phone" />
+  <img src="docs/assets/screenshots/mobile-live.png" width="360" alt="Farol on a phone with live RSS stories" />
 </p>
 
 ## Why Farol?
@@ -73,8 +83,8 @@ opaque score. Farol takes a different route:
 | Flutter HTTP repository with automatic fallback to labelled demo content | ✅ (`--dart-define=FAROL_API_BASE_URL=…`) |
 | Automated Flutter tests (domain, state, API parsing, mobile + desktop widget tests) | ✅ 19 tests |
 | Branding: original icon, editorial typography, light/dark themes | ✅ |
-| Real trust pipeline (fact-check matching, calibrated risk), accounts, notifications | ⏳ [Roadmap](docs/ROADMAP.md) |
-| Store/installer releases | ⏳ [Roadmap](docs/ROADMAP.md) |
+| Real trust pipeline (fact-check matching, calibrated risk), accounts, notifications | ⏳ [Roadmap](ROADMAP.md) |
+| Store/installer releases | ⏳ [Roadmap](ROADMAP.md) |
 
 ## Quick start
 
@@ -140,11 +150,6 @@ ruff format --check .
 python -m pytest
 ```
 
-![Farol showing live RSS stories](docs/assets/screenshots/desktop-live.png)
-
-*Live M1 data from the reference API: real public RSS stories labelled
-"Não avaliado" because the trust pipeline is still M2.*
-
 ## Architecture at a glance
 
 ```
@@ -185,9 +190,11 @@ farol/
 │   │   └── ui/               briefing, article, preferences, widgets
 │   ├── assets/               fonts (OFL), brand icons
 │   └── test/                 unit + widget tests
-├── docs/                     product, architecture, trust model, privacy, roadmap
+├── assets/                   README hero, logo and social preview
+├── docs/                     product, architecture, trust model, privacy, website
 ├── services/api/             reference RSS ingestion + FastAPI service (M1)
-├── tools/                    brand icon generator
+├── tools/                    brand icon and social preview generators
+├── ROADMAP.md                milestones, acceptance criteria and non-goals
 └── .github/                  CI, issue and PR templates
 ```
 
@@ -226,7 +233,7 @@ and ethics in [docs/TRUST_MODEL.md](docs/TRUST_MODEL.md).
   privacy review.
 
 Details, acceptance criteria and non-goals are in
-[docs/ROADMAP.md](docs/ROADMAP.md).
+[ROADMAP.md](ROADMAP.md).
 
 ## Contributing
 
@@ -250,3 +257,8 @@ their own licenses and must be used with permission.
 > **Demo data notice:** all sample stories, outlets and fact-checks in the
 > repository are fictional and use `.example` domains. They exist to exercise
 > the UI and the trust model, not to report real events or judge real outlets.
+
+---
+
+**If Farol helps you stay informed, consider giving it a ⭐ on GitHub — and
+open an issue with an idea, a source or an accessibility improvement.**

@@ -31,7 +31,7 @@ Project-wide docs:
 - [Product brief](../docs/PRODUCT.md)
 - [Architecture](../docs/ARCHITECTURE.md)
 - [Trust model](../docs/TRUST_MODEL.md)
-- [Roadmap](../docs/ROADMAP.md)
+- [Roadmap](../ROADMAP.md)
 
 All demo stories, sources and fact-checks are fictional and use `.example`
 domains. See the root README for the full status and licence information.
