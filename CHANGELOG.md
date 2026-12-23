@@ -27,6 +27,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   macOS network-client entitlement and iOS local-networking ATS allowance.
 - Roadmap, architecture, trust model, privacy and API documentation updated
   with honest M1 status and remaining production work.
+- Project website in `docs/index.html` (GitHub Pages): responsive landing
+  page with interactive explainable-trust examples, app screenshots, lightbox,
+  light/dark themes, copyable quick-start commands and accessibility support.
+- Brand assets: README hero banner (`assets/preview.svg`), logo
+  (`assets/logo.svg`), 1280×640 social preview PNG and its generator script.
+- Root `ROADMAP.md`, `.gitattributes`, bilingual README badges, project
+  website and repository layout aligned with the other public repositories.
 
 ### Notes
 

@@ -1,18 +1,27 @@
-<div align="center">
+<p align="center">
+  <img src="./assets/preview.svg" alt="Farol — O seu briefing diário, com procedência, contexto e voz." width="100%" />
+</p>
 
-<img src="docs/assets/icon.png" width="104" alt="Ícone da app Farol" />
+# Farol — O seu briefing diário, com procedência, contexto e voz
 
-# Farol
+> **Uma app de briefing diário de notícias, gratuita, open-source e privada**
+> para iOS, Android, macOS e Windows. Notícias reais de feeds RSS,
+> procedência à vista, confiança explicável, voz nativa no dispositivo e uma
+> interface calma — sem conta, anúncios ou tracking.
 
-**O seu briefing diário, com procedência, contexto e voz.**
+[![CI](https://github.com/rooneypinto/farol/actions/workflows/ci.yml/badge.svg)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
+[![Release v0.2.0](https://img.shields.io/badge/Release-v0.2.0-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
+[![Website](https://img.shields.io/badge/Website-Demonstra%C3%A7%C3%A3o%20interativa-8b5cf6?logo=githubpages&logoColor=white)](https://rooneypinto.github.io/farol/)
+[![Plataformas](https://img.shields.io/badge/Plataformas-iOS%20%7C%20Android%20%7C%20macOS%20%7C%20Windows-5eead4.svg)](#arranque-r%C3%A1pido)
+[![Flutter](https://img.shields.io/badge/Feito%20com-Flutter-0D5C55?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Privacidade: local-first](https://img.shields.io/badge/Privacidade-local--first-34d399.svg)](docs/PRIVACY.md)
+[![Testes: 33](https://img.shields.io/badge/Testes-19%20Flutter%20%2B%2014%20API-0D5C55)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
+[![Stars](https://img.shields.io/github/stars/rooneypinto/farol?style=social)](https://github.com/rooneypinto/farol/stargazers)
+[![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue.svg)](LICENSE)
 
-[English](README.md) · [Produto](docs/PRODUCT.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Modelo de confiança](docs/TRUST_MODEL.md) · [Roteiro](docs/ROADMAP.md)
+> *Feito com agentes de IA, supervisionado por [Rooney Pinto](https://github.com/rooneypinto).*
 
-[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-0D5C55)](LICENSE)
-[![Flutter](https://img.shields.io/badge/feito%20com-Flutter-0D5C55)](https://flutter.dev)
-[![Plataformas](https://img.shields.io/badge/plataformas-iOS%20%C2%B7%20Android%20%C2%B7%20macOS%20%C2%B7%20Windows-0D5C55)](#arranque-r%C3%A1pido)
-
-</div>
+**Website & demonstração interativa:** [`https://rooneypinto.github.io/farol/`](https://rooneypinto.github.io/farol/) · **Código do site:** [`docs/index.html`](./docs/index.html) · **English:** [`README.md`](./README.md) · **Docs:** [Produto](docs/PRODUCT.md) · [Arquitetura](docs/ARCHITECTURE.md) · [Modelo de confiança](docs/TRUST_MODEL.md) · [Roteiro](ROADMAP.md)
 
 O Farol é uma app de briefing diário de notícias, de código aberto: escolhe
 um conjunto pequeno e calmo de histórias para o dia, mostra a origem de cada
@@ -31,12 +40,14 @@ Um único código Flutter para **iOS, Android, macOS e Windows**.
 > de confiança (cruzamento com fact-checks, risco calibrado) ainda é M2. Não
 > há implantação de produção. Todas as fontes, histórias e fact-checks da demo
 > são fictícios e usam domínios `.example` reservados. Ver o
-> [roteiro](docs/ROADMAP.md).
+> [roteiro](ROADMAP.md).
 
-![Farol no desktop](docs/assets/screenshots/desktop.png)
+## Ecrãs da app
+
+![Farol no desktop com notícias reais de feeds RSS](docs/assets/screenshots/desktop-live.png)
 
 <p align="center">
-  <img src="docs/assets/screenshots/mobile.png" width="360" alt="Farol num telemóvel" />
+  <img src="docs/assets/screenshots/mobile-live.png" width="360" alt="Farol num telemóvel com notícias reais de feeds RSS" />
 </p>
 
 ## Porquê o Farol?
@@ -74,8 +85,8 @@ uma pontuação opaca. O Farol segue outro caminho:
 | Repositório HTTP Flutter com fallback automático para demo identificada | ✅ (`--dart-define=FAROL_API_BASE_URL=…`) |
 | Testes Flutter (domínio, estado, parsing de API, widgets móvel e desktop) | ✅ 19 testes |
 | Marca: ícone original, tipografia editorial, temas claro/escuro | ✅ |
-| Pipeline de confiança real (fact-checks, risco calibrado), contas, notificações | ⏳ [Roteiro](docs/ROADMAP.md) |
-| Publicação nas lojas e instaladores | ⏳ [Roteiro](docs/ROADMAP.md) |
+| Pipeline de confiança real (fact-checks, risco calibrado), contas, notificações | ⏳ [Roteiro](ROADMAP.md) |
+| Publicação nas lojas e instaladores | ⏳ [Roteiro](ROADMAP.md) |
 
 ## Arranque rápido
 
@@ -141,11 +152,6 @@ ruff format --check .
 python -m pytest
 ```
 
-![Farol com notícias reais dos feeds RSS](docs/assets/screenshots/desktop-live.png)
-
-*Dados reais M1 através da API de referência: histórias de feeds RSS públicos
-etiquetadas "Não avaliado" porque o pipeline de confiança ainda é M2.*
-
 ## Arquitetura em resumo
 
 ```
@@ -185,9 +191,11 @@ farol/
 │   │   └── ui/               briefing, artigo, preferências, widgets
 │   ├── assets/               fontes (OFL), ícones da marca
 │   └── test/                 testes unitários e de widgets
-├── docs/                     produto, arquitetura, confiança, privacidade, roteiro
+├── assets/                   banner do README, logótipo e social preview
+├── docs/                     produto, arquitetura, confiança, privacidade, website
 ├── services/api/             recolha RSS + serviço FastAPI de referência (M1)
-├── tools/                    gerador dos ícones da marca
+├── tools/                    geradores dos ícones e do social preview
+├── ROADMAP.md                marcos, critérios de aceitação e não-objetivos
 └── .github/                  CI, modelos de issues e PRs
 ```
 
@@ -225,7 +233,7 @@ avaliação e ética em [docs/TRUST_MODEL.md](docs/TRUST_MODEL.md).
 - **M4 — Lançamento**: pacotes para lojas, instaladores desktop, auditoria de
   acessibilidade e revisão de privacidade.
 
-Critérios de aceitação e não-objetivos em [docs/ROADMAP.md](docs/ROADMAP.md).
+Critérios de aceitação e não-objetivos em [ROADMAP.md](ROADMAP.md).
 
 ## Contribuir
 
@@ -251,3 +259,8 @@ mantêm as suas próprias licenças e exigem autorização de uso.
 > fact-checks de exemplo são fictícios e usam domínios `.example`. Servem
 > para exercitar a UI e o modelo de confiança, não para relatar eventos reais
 > ou julgar fontes reais.
+
+---
+
+**Se o Farol te ajuda a manter-te informado, deixa uma ⭐ no GitHub — e abre
+uma issue com uma ideia, uma fonte ou uma melhoria de acessibilidade.**

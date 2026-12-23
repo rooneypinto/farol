@@ -12,7 +12,7 @@ RSS feeds** into the JSON consumed by the Flutter app:
 - is dependency-light: FastAPI + SQLite + `httpx` + `feedparser`.
 
 This is an honest M1 reference implementation, not a production service. See
-the root [roadmap](../../docs/ROADMAP.md) for what comes next.
+the root [roadmap](../../ROADMAP.md) for what comes next.
 
 ## Sources
 
