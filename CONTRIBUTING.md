@@ -13,9 +13,9 @@ By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
   before the solution.
 - **Pick a good first issue** — see the
   [label](https://github.com/rooneypinto/farol/labels/good%20first%20issue).
-- **Translate** the UI or docs. Interface copy lives mostly in
-  `app/lib/core/labels.dart`, the demo repository and the UI widgets;
-  localisation is a roadmap item.
+- **Review a translation** of the UI or docs. The six app languages live in
+  `app/lib/l10n/translations.dart` and `demo_translations.dart`; see the
+  [language guide](docs/LANGUAGE_GUIDE.md) before editing copy.
 - **Review the trust model** — methodology, sources, evaluation.
 - **Improve the design** — screenshots and suggestions welcome in issues.
 
