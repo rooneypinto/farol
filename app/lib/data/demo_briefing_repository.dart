@@ -129,7 +129,7 @@ class DemoBriefingRepository implements BriefingRepository {
               EvidenceItem(
                 label: 'Comunicação da empresa',
                 detail:
-                    'Os números vêm de um comunicado do fabricante e não foram '
+                    'Os números vêm de um comunicado da empresa e não foram '
                     'confirmados por terceiros.',
               ),
               EvidenceItem(
@@ -169,12 +169,12 @@ class DemoBriefingRepository implements BriefingRepository {
                 label: 'Dados oficiais',
                 detail:
                     'A estimativa está publicada no portal de estatísticas da '
-                    'União Europeia, ligado na notícia original.',
+                    'União Europeia, ligado a partir da notícia original.',
               ),
               EvidenceItem(
                 label: '4 redações independentes',
                 detail:
-                    'Quatro meios económicos reportam os mesmos valores e o '
+                    'Quatro meios económicos noticiam os mesmos valores e o '
                     'mesmo período de referência.',
               ),
               EvidenceItem(
@@ -299,7 +299,7 @@ class DemoBriefingRepository implements BriefingRepository {
                 label: 'Programação oficial',
                 detail:
                     'A lista de filmes e as datas estão no site do festival, '
-                    'ligado na notícia original.',
+                    'ligado a partir da notícia original.',
               ),
               EvidenceItem(
                 label: '2 redações independentes',

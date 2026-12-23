@@ -60,7 +60,7 @@
     <rect x="64" y="244" width="318" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.08" stroke="#BCE5DE" stroke-opacity="0.2"/>
     <text x="84" y="266" class="sans" font-size="13" fill="#EADFCF">iOS · Android · macOS · Windows</text>
     <rect x="394" y="244" width="236" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.08" stroke="#BCE5DE" stroke-opacity="0.2"/>
-    <text x="414" y="266" class="sans" font-size="13" fill="#EADFCF">Flutter · MIT · open source</text>
+    <text x="414" y="266" class="sans" font-size="13" fill="#EADFCF">Flutter · MIT · código aberto</text>
     <text x="64" y="316" class="sans" font-size="11.5" fill="#9FC3BD" letter-spacing="0.6">M1 · feeds RSS públicos   ·   M2 · camada de confiança em construção</text>
   </g>
 

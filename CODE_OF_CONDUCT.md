@@ -16,7 +16,7 @@ diverse, inclusive, and healthy community.
 
 Examples of behaviour that contributes to a positive environment include:
 
-- demonstrating empathy and kindness toward other people;
+- demonstrating empathy and kindness towards other people;
 - being respectful of differing opinions, viewpoints, and experiences;
 - giving and gracefully accepting constructive feedback;
 - accepting responsibility and apologising for mistakes, and learning from

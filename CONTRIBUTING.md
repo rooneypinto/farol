@@ -13,8 +13,9 @@ By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
   before the solution.
 - **Pick a good first issue** — see the
   [label](https://github.com/rooneypinto/farol/labels/good%20first%20issue).
-- **Translate** the UI or docs. The interface copy is currently in
-  `app/lib/core/labels.dart` and the demo repository.
+- **Translate** the UI or docs. Interface copy lives mostly in
+  `app/lib/core/labels.dart`, the demo repository and the UI widgets;
+  localisation is a roadmap item.
 - **Review the trust model** — methodology, sources, evaluation.
 - **Improve the design** — screenshots and suggestions welcome in issues.
 
@@ -54,6 +55,12 @@ python -m pytest
 
 See `services/api/README.md` for ingestion, source rules and API endpoints.
 
+Language and style checks:
+
+```bash
+python tools/check_language.py
+```
+
 ## Good pull requests
 
 1. **Small and focused.** One problem per PR; explain the why.
@@ -68,6 +75,17 @@ See `services/api/README.md` for ingestion, source rules and API endpoints.
    touch targets. Test dark mode.
 6. **Licensed properly.** Fonts, images and data must be compatible with MIT
    or clearly attributed. Do not copy proprietary content.
+
+## Language and style
+
+Read the [language and style guide](docs/LANGUAGE_GUIDE.md) before changing
+user-facing text. In short:
+
+- product, website and demo copy uses **European Portuguese (pt-PT)**;
+- technical docs use **en-GB** spelling;
+- never ship a trust label without its evidence, and keep the **Demo Data
+  Notice** visible wherever fictional demo content appears;
+- run `python tools/check_language.py` before opening a PR.
 
 ## Commit messages
 
@@ -94,7 +112,7 @@ docs: clarify trust label status
 | Product/architecture docs | `docs/` |
 | CI | `.github/workflows/ci.yml` |
 
-## Adding a real news source (future M1)
+## Adding a news source
 
 This needs a licensed or public feed, a clear attribution policy and a
 respect for `robots.txt` and terms. Open an issue with the source name,

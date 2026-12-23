@@ -97,7 +97,7 @@ Query parameters:
 - `limit` — 1..100, default 20.
 
 All responses use camelCase to match the Flutter client. Datetimes are UTC
-ISO-8601. Example story payload:
+ISO 8601. Example story payload:
 
 ```json
 {
@@ -167,7 +167,7 @@ python -m pytest
 14 tests cover link canonicalisation, HTML cleaning, topic classification,
 date handling, clustering, ETag/304 idempotency, source failures, ranking,
 API response shape, source health and 404s. Live network calls are mocked in
-CI; the author also ran a real ingestion against the five feeds during
+CI; the maintainer also ran a real ingestion against the five feeds during
 development.
 
 ## Known limitations (M1)

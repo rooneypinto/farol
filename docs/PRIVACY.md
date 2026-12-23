@@ -1,17 +1,17 @@
 # Privacy
 
-## Current prototype (M0)
+## Current app and reference API (M0 + M1)
 
 - **No account, no analytics, no ads, no tracking.**
 - Preferences (topics, muted sources, speech rate, theme) are stored locally
   with `shared_preferences` under the key `farol.preferences.v1`.
 - Text-to-speech runs on the device through the platform engine. No audio is
   sent to a server.
-- The demo content is bundled offline. Opening a story link launches the
-  system browser with an external URL; that browser has its own privacy
-  policy.
-- The app does not request location, contacts, microphone or notifications
-  in this prototype.
+- Demo content is bundled offline when the app is built without an API URL.
+  Opening a story link launches the system browser with an external URL; that
+  browser has its own privacy policy.
+- The app does not request location, contacts, microphone or notifications in
+  this version.
 
 To erase local data: clear the app's storage (mobile) or uninstall it, or
 remove the preferences key via a developer build.

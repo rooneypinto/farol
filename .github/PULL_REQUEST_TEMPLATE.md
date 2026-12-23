@@ -19,6 +19,8 @@ cd app
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze
 flutter test
+cd ..
+python tools/check_language.py
 ```
 
 ## Checklist
@@ -29,4 +31,5 @@ flutter test
 - [ ] No unexplained news/trust labels were introduced.
 - [ ] If trust semantics, ranking or architecture changed, the relevant doc in `docs/` was updated.
 - [ ] No secrets, API keys or personal data are included.
+- [ ] Copy follows the [language and style guide](../docs/LANGUAGE_GUIDE.md); pt-PT text and Demo Data Notice markers pass `tools/check_language.py`.
 - [ ] Screenshots (if UI changed) show the dark theme as well, or the change is theme-independent.

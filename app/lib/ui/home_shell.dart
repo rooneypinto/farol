@@ -150,7 +150,8 @@ class _SideNav extends StatelessWidget {
                       ),
                     ] else
                       Text(
-                        'M1 · feeds RSS públicos.\nSem verificação automática.',
+                        'M1 · feeds RSS públicos.\n'
+                        'Sem avaliação de risco automática.',
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontSize: 11,
                         ),

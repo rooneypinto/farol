@@ -13,8 +13,8 @@ accusation against an outlet. A low-risk label is not a guarantee of truth.
 
 ## Current status (M1)
 
-The reference API now ingests real public RSS feeds and deduplicates story
-clusters, but it has **no trust pipeline yet**. Every live story is therefore
+The reference API now ingests real public RSS feeds and deduplicates stories
+into clusters, but it has **no trust pipeline yet**. Every live story is therefore
 served with `risk: "unassessed"` and `status: "unverified"`: the app shows a
 neutral **"Não avaliado"** badge and explains that provenance is known while
 independent verification is absent. Clusters may report how many distinct
@@ -118,16 +118,17 @@ auto-generated accusations about named individuals.
 
 - Defamation risk: avoid wording that states an outlet or person is false;
   describe the claim and the evidence.
-- Respect licenses for fact-check databases and reputation datasets.
+- Respect licences for fact-check databases and reputation datasets.
 - Do not scrape paywalled content or bypass robots.txt.
 - Transparency and human oversight align with emerging EU AI Act
   transparency expectations for content-moderation AI; obtain legal review
   before launch, especially if labels are applied to real outlets.
 - The core product rule: **evidence first, verdict never**.
 
-## Demo data
+## Demo Data Notice
 
-All seven demo stories, outlets and fact-checks in `app/lib/data/` are
-fictional. Domains use the reserved `.example` TLD. The demo includes one
-`Risco elevado` example to exercise the UI; it does not describe a real
-publisher or event.
+> [!WARNING]
+> All seven demo stories, outlets and fact-checks in `app/lib/data/` are
+> fictional. Domains use the reserved `.example` TLD. The demo includes one
+> `Risco elevado` example to exercise the UI; it does not describe a real
+> publisher or event.

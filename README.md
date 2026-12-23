@@ -10,18 +10,18 @@
 > with no account, ads or tracking.
 
 [![CI](https://github.com/rooneypinto/farol/actions/workflows/ci.yml/badge.svg)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
-[![Release v0.2.0](https://img.shields.io/badge/Release-v0.2.0-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
+[![Release v0.2.1](https://img.shields.io/badge/Release-v0.2.1-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
 [![Website](https://img.shields.io/badge/Website-Interactive%20showcase-8b5cf6?logo=githubpages&logoColor=white)](https://rooneypinto.github.io/farol/)
 [![Platforms](https://img.shields.io/badge/Platforms-iOS%20%7C%20Android%20%7C%20macOS%20%7C%20Windows-5eead4.svg)](#quick-start)
 [![Flutter](https://img.shields.io/badge/Built%20with-Flutter-0D5C55?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Privacy: local-first](https://img.shields.io/badge/Privacy-local--first-34d399.svg)](docs/PRIVACY.md)
-[![Tests: 33](https://img.shields.io/badge/Tests-19%20Flutter%20%2B%2014%20API-0D5C55)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
+[![Tests: 34](https://img.shields.io/badge/Tests-20%20Flutter%20%2B%2014%20API-0D5C55)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
 [![Stars](https://img.shields.io/github/stars/rooneypinto/farol?style=social)](https://github.com/rooneypinto/farol/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > *Made using AI agents, supervised by [Rooney Pinto](https://github.com/rooneypinto).*
 
-**Website & interactive showcase:** [`https://rooneypinto.github.io/farol/`](https://rooneypinto.github.io/farol/) · **Source:** [`docs/index.html`](./docs/index.html) · **Português:** [`README.pt.md`](./README.pt.md) · **Docs:** [Product](docs/PRODUCT.md) · [Architecture](docs/ARCHITECTURE.md) · [Trust model](docs/TRUST_MODEL.md) · [Roadmap](ROADMAP.md)
+**Website & interactive showcase:** [`https://rooneypinto.github.io/farol/`](https://rooneypinto.github.io/farol/) · **Source:** [`docs/index.html`](./docs/index.html) · **Português:** [`README.pt.md`](./README.pt.md) · **Documentation:** [Product](docs/PRODUCT.md) · [Architecture](docs/ARCHITECTURE.md) · [Trust model](docs/TRUST_MODEL.md) · [Language guide](docs/LANGUAGE_GUIDE.md) · [Roadmap](ROADMAP.md)
 
 Farol is an open-source daily news briefing app: it selects a calm, personal
 briefing for the day, shows where each story comes from, explains the evidence
@@ -55,7 +55,7 @@ opaque score. Farol takes a different route:
 
 - **A briefing, not a feed.** A small set of stories chosen for your topics,
   ordered by relevance, freshness and corroboration.
-- **Provenance by default.** Outlet, domain, author/date are always visible
+- **Provenance by default.** Outlet, domain and publication date are always visible
   and the original article is one tap away.
 - **Evidence over verdict.** Each story carries an explainable risk signal:
   `low`, `uncertain`, `high` or `unassessed`, with the facts we know, the
@@ -77,11 +77,11 @@ opaque score. Farol takes a different route:
 | Explainable trust panel: status, risk level, evidence, method warning | ✅ |
 | Preferences: topics, muted sources, voice speed, light/dark/system theme | ✅ (stored locally) |
 | On-device text-to-speech: briefing, article playback, pause/resume/stop | ✅ (`flutter_tts`) |
-| Demo content repository, clearly marked as fictional | ✅ |
+| Bundled demo stories, outlets and fact-checks, clearly marked as fictional | ✅ |
 | Live RSS ingestion from 5 public pt-PT feeds, canonical-URL dedupe and lexical story clusters | ✅ reference API |
 | FastAPI service: ranked briefing, story detail, sources, source health, `unassessed` trust metadata | ✅ 14 API tests |
 | Flutter HTTP repository with automatic fallback to labelled demo content | ✅ (`--dart-define=FAROL_API_BASE_URL=…`) |
-| Automated Flutter tests (domain, state, API parsing, mobile + desktop widget tests) | ✅ 19 tests |
+| Automated Flutter tests (domain, state, API parsing, mobile + desktop widget tests) | ✅ 20 tests |
 | Branding: original icon, editorial typography, light/dark themes | ✅ |
 | Real trust pipeline (fact-check matching, calibrated risk), accounts, notifications | ⏳ [Roadmap](ROADMAP.md) |
 | Store/installer releases | ⏳ [Roadmap](ROADMAP.md) |
@@ -193,15 +193,15 @@ farol/
 ├── assets/                   README hero, logo and social preview
 ├── docs/                     product, architecture, trust model, privacy, website
 ├── services/api/             reference RSS ingestion + FastAPI service (M1)
-├── tools/                    brand icon and social preview generators
+├── tools/                    brand/social image generators and language checks
 ├── ROADMAP.md                milestones, acceptance criteria and non-goals
 └── .github/                  CI, issue and PR templates
 ```
 
 ## The trust model in one minute
 
-Farol does **not** output "this is 73% fake". The prototype already renders
-the shape of the eventual assessment:
+Farol does **not** output "this is 73% fake". The app already shows how the
+assessment is presented:
 
 | Risk signal | Meaning in the product | Demo example |
 |---|---|---|
@@ -221,7 +221,7 @@ and ethics in [docs/TRUST_MODEL.md](docs/TRUST_MODEL.md).
 - **M0 — Open-source prototype** ✅: demo app across mobile and desktop,
   provenance, trust panel, preferences, TTS, tests, CI and documentation.
 - **M1 — Real feeds and reference API** 🟡: public RSS ingestion from 5 pt-PT
-  sources, normalization, canonical-URL deduplication, lexical story clusters,
+  sources, normalisation, canonical-URL deduplication, lexical story clusters,
   ranking, source health, Flutter HTTP repository with fallback, 14 API tests.
   Remaining: Postgres/pgvector adapter, licensed news API, health dashboard UI
   and production hardening.
@@ -246,17 +246,22 @@ with [CONTRIBUTING.md](CONTRIBUTING.md), our
 If you are changing the trust model, remember the project rule: **never ship
 an unexplained news label**. Evidence first, verdict never.
 
-## License, content and acknowledgements
+## Licence, content and acknowledgements
 
 The source code is released under the [MIT License](LICENSE). Fonts are
 **Newsreader** and **Inter**, licensed under the SIL Open Font License (see
 `app/assets/fonts/*-OFL.txt`). The Farol name, icon and original demo content
 were created for this project. Third-party feeds, images and fact-checks keep
-their own licenses and must be used with permission.
+their own licences and must be used with permission.
 
-> **Demo data notice:** all sample stories, outlets and fact-checks in the
-> repository are fictional and use `.example` domains. They exist to exercise
-> the UI and the trust model, not to report real events or judge real outlets.
+## Demo Data Notice
+
+> [!WARNING]
+> All sample stories, outlets and fact-checks in the repository are fictional
+> and use `.example` domains. They exist to exercise the UI and the trust
+> model — not to report real events or judge real outlets. Live RSS stories
+> come from public publisher feeds and are shown as **"Não avaliado"** until
+> the M2 trust pipeline exists.
 
 ---
 

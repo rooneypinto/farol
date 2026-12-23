@@ -235,7 +235,11 @@ class FarolAppState extends ChangeNotifier {
 
   Future<bool> openExternal(String url) async {
     final uri = Uri.tryParse(url);
-    if (uri == null) return false;
+    if (uri == null ||
+        (uri.scheme != 'http' && uri.scheme != 'https') ||
+        uri.host.isEmpty) {
+      return false;
+    }
     try {
       return await launchUrl(uri, mode: LaunchMode.externalApplication);
     } catch (_) {

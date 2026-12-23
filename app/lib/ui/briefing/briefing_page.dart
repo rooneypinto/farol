@@ -199,8 +199,8 @@ class _BriefingFeed extends StatelessWidget {
                     Expanded(
                       child: Text(
                         state.isDemoMode
-                            ? 'Protótipo open-source com dados de demonstração. '
-                                  'Ainda não recolhe notícias reais nem usa IA.'
+                            ? 'Modo de demonstração: histórias, fontes e '
+                                  'fact-checks fictícios.'
                             : 'Títulos e resumos de feeds RSS públicos. Leia '
                                   'sempre o artigo original na fonte.',
                         style: theme.textTheme.bodySmall?.copyWith(

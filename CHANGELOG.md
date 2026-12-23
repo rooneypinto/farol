@@ -5,6 +5,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-23
+
+### Changed
+
+- Language quality pass across the project: European Portuguese (pt-PT) copy
+  in the app, website, demo data and Portuguese README; en-GB spelling in the
+  English documentation.
+- Replaced unnecessary anglicisms and pt-BR forms in Portuguese-facing text
+  (for example “rastreio”, “síntese de voz”, “site”, “implementação em
+  produção”, formal address and “notícias credíveis”).
+- Added a dedicated **Demo Data Notice** section to both READMEs, the trust
+  model and the project website, clarifying that demo content is fictional
+  and uses `.example` domains, while live M1 stories are “Não avaliado”.
+- Updated the security policy for the M1 reference API and added an explicit
+  `http`/`https` external-link check in the Flutter client.
+- README, website and contributor docs now reference the language guide and
+  reflect 20 Flutter tests + 14 API tests (34 total).
+
+### Added
+
+- `docs/LANGUAGE_GUIDE.md`: language matrix, pt-PT vocabulary, en-GB spelling,
+  trust wording rules, Demo Data Notice rules and review checklist.
+- `tools/check_language.py`: dependency-free check for pt-BR/anglicism
+  regressions, en-GB spelling and mandatory notice markers, running as a
+  third CI job.
+- External-link scheme validation test (Flutter).
+
 ## [0.2.0] - 2026-12-23
 
 ### Added

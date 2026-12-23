@@ -9,7 +9,7 @@
   <meta property="og:url" content="https://rooneypinto.github.io/farol/">
   <meta property="og:site_name" content="Farol">
   <meta property="og:title" content="Farol — O seu briefing diário, com procedência, contexto e voz">
-  <meta property="og:description" content="Notícias reais de feeds RSS públicos, deduplicadas e explicadas. Sem conta, sem tracking, voz no dispositivo. Open source com Flutter e FastAPI.">
+  <meta property="og:description" content="Notícias reais de feeds RSS públicos, deduplicadas e explicadas. Sem conta, sem rastreio, voz no dispositivo. Código aberto com Flutter e FastAPI.">
   <meta property="og:image" content="https://rooneypinto.github.io/farol/assets/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
@@ -341,6 +341,22 @@
     .shot-caption { font-size: 12px; color: var(--muted); margin-top: 10px; text-align: center; }
     .shot-wrap { display: flex; flex-direction: column; }
 
+    /* Demo data notice */
+    .notice-card {
+      background: var(--amber-bg);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--amber);
+      border-radius: 22px;
+      padding: 26px 30px;
+    }
+    .notice-card .eyebrow { color: var(--amber-text); margin-bottom: 10px; }
+    .notice-card h2 { font-size: clamp(26px, 3vw, 34px); font-weight: 600; margin: 0 0 10px; }
+    .notice-card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.65; max-width: 860px; }
+    .notice-card code {
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 12px; background: rgba(0, 0, 0, .05); padding: 1px 5px; border-radius: 5px;
+    }
+
     /* Steps */
     .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
     .step { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 20px; padding: 22px 20px; box-shadow: var(--shadow-card); }
@@ -493,7 +509,7 @@
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Open source · Flutter · MIT</p>
+          <p class="eyebrow">Código aberto · Flutter · MIT</p>
           <h1>O seu briefing diário, com <span class="accent">procedência</span>, contexto e voz.</h1>
           <p class="lede">Notícias reais de feeds RSS públicos, deduplicadas e escolhidas para os seus temas. Cada história mostra a fonte, o que se sabe e o que ainda não foi verificado — e pode ser ouvida no próprio dispositivo.</p>
           <div class="cta-row">
@@ -503,7 +519,7 @@
           </div>
           <div class="pill-row" aria-label="Plataformas e princípios">
             <span class="pill"><span class="dot"></span>iOS · Android · macOS · Windows</span>
-            <span class="pill"><span class="dot amber"></span>Sem conta · sem tracking</span>
+            <span class="pill"><span class="dot amber"></span>Sem conta · sem rastreio</span>
             <span class="pill"><span class="dot"></span>Voz nativa offline</span>
           </div>
         </div>
@@ -528,8 +544,8 @@
       <div class="container stats">
         <div class="stat"><strong>4</strong><span>plataformas com um código Flutter</span></div>
         <div class="stat"><strong>5</strong><span>feeds RSS públicos integrados (M1)</span></div>
-        <div class="stat"><strong>33</strong><span>testes automatizados (19 Flutter + 14 API)</span></div>
-        <div class="stat"><strong>0</strong><span>tracking, anúncios ou conta obrigatória</span></div>
+        <div class="stat"><strong>34</strong><span>testes automatizados (20 Flutter + 14 API)</span></div>
+        <div class="stat"><strong>0</strong><span>rastreio, anúncios ou conta obrigatória</span></div>
       </div>
     </section>
 
@@ -539,18 +555,18 @@
         <div class="section-head">
           <p class="eyebrow">Porquê o Farol</p>
           <h2>Um briefing calmo. <em>Não mais um feed.</em></h2>
-          <p>Os feeds otimizam a atenção. O Farol faz o contrário: escolhe poucas histórias, explica a origem e deixa espaço para respirar. Tudo num código aberto que pode auditar.</p>
+          <p>Os feeds otimizam a atenção. O Farol faz o contrário: escolhe poucas histórias, explica a origem e deixa espaço para respirar. Tudo em código aberto, para poder auditar.</p>
         </div>
         <div class="feature-grid">
           <article class="card">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5M8 17h8"/></svg></div>
             <h3>Briefing, não scroll infinito</h3>
-            <p>Uma história por acontecimento, agrupada por clusters. No máximo 20 cartões, ordenados por temas, atualidade e corroboração.</p>
+            <p>Uma história por acontecimento, agrupada por clusters. No máximo 20 notícias, ordenadas por temas, atualidade e corroboração.</p>
           </article>
           <article class="card">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg></div>
             <h3>Procedência sempre à vista</h3>
-            <p>Fonte, domínio, data e tempo de leitura em cada cartão. O artigo original está sempre a um toque, e o Farol nunca guarda o texto completo.</p>
+            <p>Fonte, domínio, data e tempo de leitura em cada notícia. O artigo original está sempre a um toque, e o Farol nunca guarda o texto completo.</p>
           </article>
           <article class="card">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
@@ -560,7 +576,7 @@
           <article class="card">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></div>
             <h3>Voz nativa no dispositivo</h3>
-            <p>Ouça o briefing ou um artigo com a voz do sistema. Controlo de velocidade, pausa e paragem. Nenhum áudio sai do aparelho.</p>
+            <p>Ouça o briefing ou um artigo com a voz do sistema. Controlo de velocidade, pausa e paragem. Nenhum áudio sai do dispositivo.</p>
           </article>
           <article class="card">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg></div>
@@ -570,7 +586,7 @@
           <article class="card">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 16 0M7 15a5 5 0 0 1 10 0M12 19h.01"/></svg></div>
             <h3>Notícias reais já hoje (M1)</h3>
-            <p>Um serviço de referência em FastAPI recolhe cinco feeds RSS portugueses, normaliza, deduplica e serve a API. A app liga-se com uma flag e cai para demo honesta se falhar.</p>
+            <p>Um serviço de referência em FastAPI recolhe cinco feeds RSS portugueses, normaliza, deduplica e serve a API. A app liga-se com <code>--dart-define</code> e recorre a conteúdo de demonstração identificado se a API falhar.</p>
           </article>
         </div>
       </div>
@@ -614,7 +630,7 @@
               <h3 id="demo-title">Europa fecha acordo para acelerar a energia limpa até 2040</h3>
               <p class="summary" id="demo-summary">Os Estados-membros chegaram a um entendimento sobre metas comuns e fundos para regiões ainda dependentes de combustíveis fósseis.</p>
               <div class="trust-box">
-                <div class="trust-head"><strong>Confiança explicada</strong><span id="demo-checked">verificado há 1 h</span></div>
+                <div class="trust-head"><strong>Confiança explicada</strong><span id="demo-checked">avaliado há 1 h</span></div>
                 <div class="status" id="demo-status" style="color: var(--green)">Factos corroborados</div>
                 <p id="demo-verdict">Os factos principais são confirmados por várias redações independentes e pelo documento oficial.</p>
                 <ul id="demo-evidence"></ul>
@@ -631,7 +647,7 @@
       <div class="container">
         <div class="section-head center">
           <p class="eyebrow">Ecrãs reais</p>
-          <h2>Elegante no telemóvel. <em>Focado no desktop.</em></h2>
+          <h2>Elegante no telemóvel. <em>Focada no desktop.</em></h2>
           <p>Capturas da app ligada à API de referência, com notícias reais de feeds RSS públicos. As histórias aparecem como “Não avaliado” porque a camada de confiança ainda está em construção.</p>
         </div>
         <div class="shots">
@@ -651,29 +667,40 @@
       </div>
     </section>
 
+    <!-- Demo data notice -->
+    <section class="section section-tight" aria-labelledby="demo-notice-title">
+      <div class="container">
+        <div class="notice-card">
+          <p class="eyebrow">Demo Data Notice · Aviso</p>
+          <h2 id="demo-notice-title">Dados de demonstração, sempre identificados.</h2>
+          <p>No modo de demonstração, todo o conteúdo — histórias, fontes e fact-checks — é fictício e usa domínios <code>.example</code> reservados. As capturas desta página mostram notícias reais de feeds RSS públicos servidas pela API de referência M1 e marcadas como <strong>“Não avaliado”</strong>. Nenhuma avaliação de desinformação é atribuída a fontes reais nesta versão.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- How it works -->
     <section class="section section-tight" id="como-funciona">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Da fonte ao ouvido</p>
           <h2>Como funciona, sem caixas negras.</h2>
-          <p>O pipeline é intencionalmente simples e auditável. O que ainda não existe está marcado como futuro, não escondido.</p>
+          <p>O processo é intencionalmente simples e auditável. O que ainda não existe está marcado como futuro, não escondido.</p>
         </div>
         <div class="steps">
           <article class="step">
             <div class="num">1</div>
             <h3>Recolha</h3>
-            <p>Cinco feeds RSS públicos portugueses são obtidos com ETag/Last-Modified. Um erro numa fonte não trava as outras.</p>
+            <p>Cinco feeds RSS públicos portugueses são obtidos com ETag/Last-Modified. Um erro numa fonte não impede as restantes.</p>
           </article>
           <article class="step">
             <div class="num">2</div>
             <h3>Normalização</h3>
-            <p>Limpeza de HTML, URLs canónicas, datas em UTC, temas por categorias e palavras-chave, e estimativa de leitura.</p>
+            <p>Limpeza de HTML, URLs canónicas, datas em UTC, temas atribuídos por categorias e palavras-chave, e estimativa do tempo de leitura.</p>
           </article>
           <article class="step">
             <div class="num">3</div>
             <h3>Clusters e ranking</h3>
-            <p>Notícias semelhantes são agrupadas e contam fontes distintas. O ranking combina tema, atualidade e corroboração.</p>
+            <p>Notícias semelhantes são agrupadas e o número de fontes distintas é contabilizado. O ranking combina tema, atualidade e corroboração.</p>
           </article>
           <article class="step">
             <div class="num">4</div>
@@ -702,18 +729,18 @@
           <div class="arch-node">
             <span class="tag">Serviço</span>
             <h3>FastAPI + SQLite</h3>
-            <p>Recolha RSS, normalização, dedupe, clusters, ranking e saúde das fontes. API read-only em JSON camelCase.</p>
+            <p>Recolha RSS, normalização, deduplicação, clusters, ranking e estado das fontes. API só de leitura em JSON camelCase.</p>
           </div>
           <div class="arch-arrow" aria-hidden="true">→</div>
           <div class="arch-node">
             <span class="tag">Fontes</span>
-            <h3>RSS públicos</h3>
+            <h3>Feeds RSS públicos</h3>
             <p>Observador, RTP Notícias, ECO, Dinheiro Vivo e Pplware. Só título, resumo, ligação e metadados; o artigo fica no editor.</p>
           </div>
         </div>
         <div class="arch-future">
           <strong>M2 · em construção</strong>
-          <p>Fact-check matching, reputação de fontes, heurísticas de conteúdo e um rubric calibrado. Até lá, todas as notícias reais são apresentadas como <strong>“Não avaliado”</strong>, com a fonte e a data visíveis. Detalhes em <a href="https://github.com/rooneypinto/farol/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener" style="color: var(--teal); font-weight: 600; text-decoration: none;">docs/ARCHITECTURE.md</a>.</p>
+          <p>Cruzamento com fact-checks, reputação de fontes, heurísticas de conteúdo e uma rubrica calibrada. Até lá, todas as notícias reais são apresentadas como <strong>“Não avaliado”</strong>, com a fonte e a data visíveis. Detalhes em <a href="https://github.com/rooneypinto/farol/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener" style="color: var(--teal); font-weight: 600; text-decoration: none;">docs/ARCHITECTURE.md</a>.</p>
         </div>
       </div>
     </section>
@@ -724,18 +751,18 @@
         <div class="section-head">
           <p class="eyebrow">Estado honesto</p>
           <h2>O que está feito e o que falta.</h2>
-          <p>Sem promessas de datas. O roteiro completo, critérios de aceitação e não-objetivos vivem no <a href="https://github.com/rooneypinto/farol/blob/main/ROADMAP.md" target="_blank" rel="noopener">ROADMAP.md</a>.</p>
+          <p>Sem promessas de datas. O roteiro completo, os critérios de aceitação e os não-objetivos estão no <a href="https://github.com/rooneypinto/farol/blob/main/ROADMAP.md" target="_blank" rel="noopener">ROADMAP.md</a>.</p>
         </div>
         <div class="roadmap">
           <article class="milestone">
             <div class="phase">M0</div>
-            <span class="status-tag status-done">✓ Protótipo open-source</span>
+            <span class="status-tag status-done">✓ Protótipo de código aberto</span>
             <p>App nas quatro plataformas, identidade, briefing, painel de confiança, TTS, preferências, testes, CI e documentação.</p>
           </article>
           <article class="milestone">
             <div class="phase">M1</div>
             <span class="status-tag status-progress">● Referência implementada</span>
-            <p>Feeds RSS reais, dedupe, clusters, API FastAPI, repositório HTTP e fallback demo. Falta Postgres/pgvector e operação.</p>
+            <p>Feeds RSS reais, deduplicação, clusters, API FastAPI, repositório HTTP e recurso à demonstração. Falta Postgres/pgvector e operação.</p>
           </article>
           <article class="milestone">
             <div class="phase">M2</div>
@@ -745,7 +772,7 @@
           <article class="milestone">
             <div class="phase">M3+</div>
             <span class="status-tag status-next">○ Planeado</span>
-            <p>Notificações diárias, reprodução em segundo plano, offline, vozes cloud opcionais e internacionalização.</p>
+            <p>Notificações diárias, reprodução em segundo plano, offline, vozes na nuvem opcionais e internacionalização.</p>
           </article>
         </div>
       </div>
@@ -757,7 +784,7 @@
         <div class="section-head">
           <p class="eyebrow">Começar</p>
           <h2>Corra o Farol em minutos.</h2>
-          <p>Precisa de Flutter estável para a app e de Python 3.11+ para a API de referência. Sem chaves de API, sem serviços pagos.</p>
+          <p>Precisa de uma versão estável do Flutter para a app e de Python 3.11+ para a API de referência. Sem chaves de API e sem serviços pagos.</p>
         </div>
         <div class="start-grid">
           <div class="terminal">
@@ -797,7 +824,7 @@ uvicorn farol_api.main:create_app --factory --host 127.0.0.1 --port 8000</pre>
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="#top" aria-label="Farol — início">farol<span class="dot" aria-hidden="true"></span></a>
-          <p>Briefing diário open-source com procedência, confiança explicável e voz nativa. Um projeto para quem quer informar-se sem ser consumido pelo feed.</p>
+          <p>Briefing diário de código aberto com procedência, confiança explicável e voz nativa. Um projeto para quem quer informar-se sem ser consumido pelo feed.</p>
         </div>
         <div class="footer-col">
           <h4>Projeto</h4>
@@ -811,19 +838,20 @@ uvicorn farol_api.main:create_app --factory --host 127.0.0.1 --port 8000</pre>
           <a href="https://github.com/rooneypinto/farol/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Arquitetura</a>
           <a href="https://github.com/rooneypinto/farol/blob/main/docs/TRUST_MODEL.md" target="_blank" rel="noopener">Modelo de confiança</a>
           <a href="https://github.com/rooneypinto/farol/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">Privacidade</a>
+          <a href="https://github.com/rooneypinto/farol/blob/main/docs/LANGUAGE_GUIDE.md" target="_blank" rel="noopener">Guia de linguagem</a>
           <a href="https://github.com/rooneypinto/farol/blob/main/services/api/README.md" target="_blank" rel="noopener">API de referência</a>
         </div>
         <div class="footer-col">
           <h4>Comunidade</h4>
           <div class="footer-cta">
-            <p>Gostas do rumo do Farol? Deixa uma estrela no GitHub ou abre uma issue com ideias, fontes ou melhorias de acessibilidade.</p>
+            <p>Gosta do rumo do Farol? Deixe uma estrela no GitHub ou abra uma issue com ideias, fontes ou melhorias de acessibilidade.</p>
             <a class="btn btn-beacon btn-small" href="https://github.com/rooneypinto/farol" target="_blank" rel="noopener">⭐ Dar uma estrela</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 Farol · Licença MIT · Voz e preferências no dispositivo</span>
-        <span>Feito com agentes de IA, supervisionado por <a href="https://github.com/rooneypinto" target="_blank" rel="noopener">Rooney Pinto</a></span>
+        <span>Feito com agentes de IA, sob supervisão de <a href="https://github.com/rooneypinto" target="_blank" rel="noopener">Rooney Pinto</a></span>
       </div>
     </div>
   </footer>
@@ -878,7 +906,7 @@ uvicorn farol_api.main:create_app --factory --host 127.0.0.1 --port 8000</pre>
           badgeClass: 'badge low',
           title: 'Europa fecha acordo para acelerar a energia limpa até 2040',
           summary: 'Os Estados-membros chegaram a um entendimento sobre metas comuns e fundos para regiões ainda dependentes de combustíveis fósseis.',
-          checked: 'verificado há 1 h',
+          checked: 'avaliado há 1 h',
           status: 'Factos corroborados',
           statusColor: '#1C6E52',
           verdict: 'Os factos principais são confirmados por várias redações independentes e pelo documento oficial.',
@@ -896,7 +924,7 @@ uvicorn farol_api.main:create_app --factory --host 127.0.0.1 --port 8000</pre>
           badgeClass: 'badge mid',
           title: 'App promete resumir notícias com IA e já soma um milhão de downloads',
           summary: 'A empresa diz que a ferramenta condensa artigos em segundos. Os números de utilizadores e o funcionamento do modelo não foram confirmados de forma independente.',
-          checked: 'verificado há 2 h',
+          checked: 'avaliado há 2 h',
           status: 'Sem verificação independente',
           statusColor: '#8A5A12',
           verdict: 'A notícia baseia-se no comunicado da própria empresa. Não há confirmação independente nem metodologia pública.',
@@ -914,7 +942,7 @@ uvicorn farol_api.main:create_app --factory --host 127.0.0.1 --port 8000</pre>
           badgeClass: 'badge high',
           title: 'Vídeo viral afirma que o gelo do Ártico desapareceu em 24 horas',
           summary: 'Uma publicação muito partilhada usa imagens de satélite para defender que a calota polar derreteu de um dia para o outro.',
-          checked: 'verificado há 25 min',
+          checked: 'avaliado há 25 min',
           status: 'Contestado por fact-checkers',
           statusColor: '#A43728',
           verdict: 'A alegação central já foi desmentida. As imagens são antigas e o título usa linguagem sensacionalista.',

@@ -71,3 +71,18 @@ jobs:
 
       - name: Test
         run: python -m pytest
+
+  language:
+    name: Language and notice checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Check pt-PT terms, en-GB spelling and Demo Data Notice
+        run: python tools/check_language.py

@@ -115,7 +115,7 @@ def main() -> None:
     bullets = [
         "Notícias reais com fonte e ligação ao original",
         "Confiança explicável, sem veredictos opacos",
-        "Voz nativa no dispositivo · 0 tracking",
+        "Voz nativa no dispositivo · 0 rastreio",
         "iOS · Android · macOS · Windows",
     ]
     y = 352
@@ -124,7 +124,7 @@ def main() -> None:
         draw.text((104, y), text, font=bullet_font, fill=SAND)
         y += 40
 
-    pill_text = "Open source · MIT · github.com/rooneypinto/farol"
+    pill_text = "Código aberto · MIT · github.com/rooneypinto/farol"
     pill_width = int(draw.textlength(pill_text, font=pill_font)) + 44
     draw.rounded_rectangle((72, 548, 72 + pill_width, 590), radius=21, fill=AMBER)
     draw.text((94, 569), pill_text, font=pill_font, fill=(42, 26, 5, 255), anchor="lm")
