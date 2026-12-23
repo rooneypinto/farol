@@ -3,6 +3,8 @@
 The Flutter client for [Farol](../README.md). It targets iOS, Android, macOS,
 Windows and the web from one codebase, and its interface is available in
 Portuguese, English, French, Spanish, German and Luxembourgish.
+Selecting a language also selects the curated quality-source set for that
+language; see [docs/SOURCES.md](../docs/SOURCES.md).
 
 ```bash
 flutter pub get
@@ -25,6 +27,9 @@ flutter run --dart-define=FAROL_API_BASE_URL=http://127.0.0.1:8000
 Without the dart-define the app runs on fictional demo content. If a
 configured API is unreachable, it falls back to demo content and keeps the
 `DEMO` labels.
+
+The web build uses a browser SpeechSynthesis implementation (`WebSpeechService`)
+so pause, resume and stop work in the PWA; native builds use `flutter_tts`.
 
 Useful checks:
 

@@ -653,8 +653,10 @@ def store_items(
 ) -> int:
     window_start = fetched_at - timedelta(hours=CLUSTER_WINDOW_HOURS)
     clusters: dict[str, list[str]] = {}
+    cluster_languages: dict[str, str] = {}
     for row in db.recent_titles(window_start):
         clusters.setdefault(row["cluster_id"], []).append(row["title"])
+        cluster_languages[row["cluster_id"]] = str(row.get("language") or "")
 
     created = 0
     local_seen: set[str] = set()
@@ -666,6 +668,13 @@ def store_items(
         best_similarity = 0.0
         for cluster_id, titles in clusters.items():
             if not titles:
+                continue
+            # A story must never be merged with a same-titled story from another
+            # language: the lead would disappear from one language's briefing.
+            if (
+                cluster_languages.get(cluster_id, "").split("-")[0].lower()
+                != item.language.split("-")[0].lower()
+            ):
                 continue
             similarity = max(title_similarity(item.title, title) for title in titles)
             if similarity > best_similarity:
@@ -693,6 +702,7 @@ def store_items(
             inserted = db.create_cluster_with_story(new_cluster_id, story, fetched_at)
             if inserted:
                 clusters[new_cluster_id] = [item.title]
+                cluster_languages[new_cluster_id] = item.language
         if inserted:
             created += 1
     return created

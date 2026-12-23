@@ -15,7 +15,7 @@ from .schemas import (
     StoryOut,
     VerificationOut,
 )
-from .sources import DEFAULT_SOURCES, SOURCE_BY_ID, SourceConfig
+from .sources import DEFAULT_SOURCES, SOURCE_BY_ID, SourceConfig, sources_for_language
 
 UNVERIFIED_SUMMARY = (
     "Notícia recolhida automaticamente a partir do feed público do editor. "
@@ -37,8 +37,8 @@ def source_out(source: SourceConfig) -> SourceOut:
     )
 
 
-def list_sources() -> list[SourceOut]:
-    return [source_out(source) for source in DEFAULT_SOURCES]
+def list_sources(language: str | None = None) -> list[SourceOut]:
+    return [source_out(source) for source in sources_for_language(language)]
 
 
 def _topics(row: dict[str, Any]) -> list[str]:
@@ -72,10 +72,16 @@ def rank_rows(
     exclude_sources: set[str],
     now: datetime,
     limit: int,
+    language: str | None = None,
 ) -> list[dict[str, Any]]:
+    language_code = language.split("-")[0].lower() if language else None
     filtered: list[dict[str, Any]] = []
     for row in rows:
         if row["source_id"] in exclude_sources:
+            continue
+        if language_code and (
+            str(row.get("language") or "").split("-")[0].lower() != language_code
+        ):
             continue
         if topics and not (set(_topics(row)) & topics):
             continue
@@ -154,6 +160,7 @@ def get_briefing(
     limit: int = 20,
     window_hours: int = 72,
     now: datetime | None = None,
+    language: str | None = None,
 ) -> BriefingOut:
     reference = now or datetime.now(UTC)
     rows = db.lead_rows(reference - timedelta(hours=window_hours))
@@ -163,6 +170,7 @@ def get_briefing(
         exclude_sources=exclude_sources or set(),
         now=reference,
         limit=limit,
+        language=language,
     )
     stories = [story for row in ranked if (story := build_story(row)) is not None]
     return BriefingOut(generated_at=reference, is_demo=False, stories=stories)

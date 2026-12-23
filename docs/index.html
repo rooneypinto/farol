@@ -9,14 +9,14 @@
   <meta property="og:url" content="https://rooneypinto.github.io/farol/">
   <meta property="og:site_name" content="Farol">
   <meta property="og:title" content="Farol — O seu briefing diário, com procedência, contexto e voz">
-  <meta property="og:description" content="Notícias reais de feeds RSS públicos, deduplicadas e explicadas. Sem conta, sem rastreio, voz no dispositivo. Código aberto com Flutter e FastAPI.">
+  <meta property="og:description" content="Notícias reais de feeds RSS de fontes curadas, deduplicadas e explicadas. Sem conta, sem rastreio, voz no dispositivo. Código aberto com Flutter e FastAPI.">
   <meta property="og:image" content="https://rooneypinto.github.io/farol/assets/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="Farol: capturas de ecrã da aplicação móvel e desktop sobre um fundo verde-azulado.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Farol — briefing diário com procedência, contexto e voz">
-  <meta name="twitter:description" content="Notícias reais de feeds RSS públicos, explicadas e lidas em voz alta no dispositivo.">
+  <meta name="twitter:description" content="Notícias reais de feeds RSS de fontes curadas, explicadas e lidas em voz alta no dispositivo.">
   <meta name="twitter:image" content="https://rooneypinto.github.io/farol/assets/social-preview.png">
   <meta name="theme-color" content="#0D5C55">
   <link rel="canonical" href="https://rooneypinto.github.io/farol/">
@@ -271,6 +271,17 @@
     .card h3 { font-family: 'Inter', sans-serif; font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 8px; line-height: 1.35; }
     .card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
 
+    /* Curated sources */
+    .source-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .source-card {
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 20px;
+      padding: 20px; box-shadow: var(--shadow-card);
+    }
+    .source-code { font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: .14em; color: var(--teal); }
+    .source-card h3 { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; margin: 6px 0 8px; }
+    .source-card p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+    .source-card p strong { color: var(--ink); font-weight: 600; }
+
     /* Interactive trust demo */
     .demo-section { padding-top: 10px; }
     .demo-shell {
@@ -461,6 +472,7 @@
       .hero { padding-top: 54px; }
       .hero-visual { max-width: 520px; margin-inline: auto; }
       .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .source-grid { grid-template-columns: repeat(2, 1fr); }
       .demo-grid { grid-template-columns: 1fr; gap: 28px; }
       .demo-panel { min-height: 0; }
       .steps { grid-template-columns: repeat(2, 1fr); }
@@ -474,7 +486,7 @@
       .shot-phone { max-width: 300px; }
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 980px) {
       .nav-links {
         display: none; position: absolute; top: calc(100% + 1px); left: -20px; right: -20px;
         background: var(--surface); border-bottom: 1px solid var(--border);
@@ -494,6 +506,7 @@
       .stat:nth-child(odd) { border-right: 1px solid var(--border-soft); }
       .stat:nth-last-child(-n+2) { border-bottom: 0; }
       .feature-grid { grid-template-columns: 1fr; }
+      .source-grid { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr; }
       .install-grid { grid-template-columns: 1fr; }
       .roadmap { grid-template-columns: 1fr; }
@@ -519,6 +532,7 @@
       <a class="brand" href="#top" aria-label="Farol — início">farol<span class="dot" aria-hidden="true"></span></a>
       <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
         <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#fontes">Fontes</a>
         <a href="#confianca">Confiança</a>
         <a href="#ecras">Ecrãs</a>
         <a href="#como-funciona">Como funciona</a>
@@ -549,7 +563,7 @@
         <div>
           <p class="eyebrow">Código aberto · Flutter · MIT</p>
           <h1>O seu briefing diário, com <span class="accent">procedência</span>, contexto e voz.</h1>
-          <p class="lede">Notícias reais de feeds RSS públicos, deduplicadas e escolhidas para os seus temas. Cada história mostra a fonte, o que se sabe e o que ainda não foi verificado — e pode ser ouvida no próprio dispositivo.</p>
+          <p class="lede">Notícias reais dos feeds RSS de fontes curadas, deduplicadas e escolhidas para os seus temas. Cada história mostra a fonte, o que se sabe e o que ainda não foi verificado — e pode ser ouvida no próprio dispositivo.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://rooneypinto.github.io/farol/app/" target="_blank" rel="noopener">Abrir app</a>
             <a class="btn btn-ghost" href="https://github.com/rooneypinto/farol" target="_blank" rel="noopener">Ver no GitHub</a>
@@ -582,8 +596,8 @@
     <section aria-label="Farol em números">
       <div class="container stats">
         <div class="stat"><strong>4</strong><span>plataformas nativas + PWA · 6 línguas</span></div>
-        <div class="stat"><strong>5</strong><span>feeds RSS públicos integrados (M1)</span></div>
-        <div class="stat"><strong>41</strong><span>testes automatizados (26 Flutter + 15 API)</span></div>
+        <div class="stat"><strong>28</strong><span>feeds RSS curados em seis línguas</span></div>
+        <div class="stat"><strong>46</strong><span>testes automatizados (28 Flutter + 18 API)</span></div>
         <div class="stat"><strong>0</strong><span>rastreio, anúncios ou conta obrigatória</span></div>
       </div>
     </section>
@@ -620,12 +634,55 @@
           <article class="card">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg></div>
             <h3>Preferências locais</h3>
-            <p>Temas, fontes a excluir, velocidade da voz, idioma e tema claro/escuro. Interface em seis línguas (PT, EN, FR, ES, DE e LB), tudo guardado no dispositivo — sem conta e sem sincronização obrigatória.</p>
+            <p>Temas, fontes a excluir, velocidade da voz, idioma e tema claro/escuro. As fontes mudam com o idioma (publicações curadas em PT, EN, FR, ES, DE e LB), tudo guardado no dispositivo — sem conta e sem sincronização obrigatória.</p>
           </article>
           <article class="card">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 16 0M7 15a5 5 0 0 1 10 0M12 19h.01"/></svg></div>
             <h3>Notícias reais já hoje (M1)</h3>
-            <p>Um serviço de referência em FastAPI recolhe cinco feeds RSS portugueses, normaliza, deduplica e serve a API. A app liga-se com <code>--dart-define</code> e recorre a conteúdo de demonstração identificado se a API falhar.</p>
+            <p>Um serviço de referência em FastAPI recolhe <strong>28 feeds RSS curados em seis línguas</strong>, filtra por idioma, normaliza, deduplica e serve a API. A app escolhe o conjunto da língua ativa e recorre a conteúdo de demonstração identificado se a API falhar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated sources -->
+    <section class="section section-tight" id="fontes">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Curadoria editorial</p>
+          <h2>Só fontes reconhecidas. <em>Em cada língua.</em></h2>
+          <p>A app consulta online, de hora a hora, os feeds públicos de um conjunto revisto de publicações com redação profissional, histórico verificável e critérios editoriais claros. Escolher uma língua muda o briefing e as fontes — nunca se misturam idiomas. <a href="https://github.com/rooneypinto/farol/blob/main/docs/SOURCES.md" target="_blank" rel="noopener">Ver critérios e lista completa</a>.</p>
+        </div>
+        <div class="source-grid">
+          <article class="source-card">
+            <span class="source-code">PT · PORTUGUÊS</span>
+            <h3>Portugal</h3>
+            <p><strong>Público</strong> · Expresso · Observador · RTP Notícias · ECO · Jornal de Negócios</p>
+          </article>
+          <article class="source-card">
+            <span class="source-code">EN · ENGLISH</span>
+            <h3>International</h3>
+            <p><strong>The Guardian</strong> · BBC News · Financial Times · The Economist · The New York Times</p>
+          </article>
+          <article class="source-card">
+            <span class="source-code">FR · FRANÇAIS</span>
+            <h3>France</h3>
+            <p><strong>Le Monde</strong> · Le Figaro · Le Point · France 24 · Euronews France · RFI</p>
+          </article>
+          <article class="source-card">
+            <span class="source-code">ES · ESPAÑOL</span>
+            <h3>España</h3>
+            <p><strong>El País</strong> · El Mundo · La Vanguardia · elDiario.es</p>
+          </article>
+          <article class="source-card">
+            <span class="source-code">DE · DEUTSCH</span>
+            <h3>Deutschland</h3>
+            <p><strong>DER SPIEGEL</strong> · DIE ZEIT · FAZ · Süddeutsche Zeitung · tagesschau</p>
+          </article>
+          <article class="source-card">
+            <span class="source-code">LB · LËTZEBUERGESCH</span>
+            <h3>Lëtzebuerg</h3>
+            <p><strong>RTL Lëtzebuerg</strong> · National · International</p>
           </article>
         </div>
       </div>
@@ -729,7 +786,7 @@
           <article class="step">
             <div class="num">1</div>
             <h3>Recolha</h3>
-            <p>Cinco feeds RSS públicos portugueses são obtidos com ETag/Last-Modified. Um erro numa fonte não impede as restantes.</p>
+            <p>28 feeds RSS públicos de fontes curadas em seis línguas são obtidos com ETag/Last-Modified. Um erro numa fonte não impede as restantes.</p>
           </article>
           <article class="step">
             <div class="num">2</div>
@@ -768,13 +825,13 @@
           <div class="arch-node">
             <span class="tag">Serviço</span>
             <h3>FastAPI + SQLite</h3>
-            <p>Recolha RSS, normalização, deduplicação, clusters, ranking e estado das fontes. API só de leitura em JSON camelCase.</p>
+            <p>Recolha RSS, filtragem por língua, normalização, deduplicação, clusters, ranking e estado das fontes. API só de leitura em JSON camelCase.</p>
           </div>
           <div class="arch-arrow" aria-hidden="true">→</div>
           <div class="arch-node">
             <span class="tag">Fontes</span>
-            <h3>Feeds RSS públicos</h3>
-            <p>Observador, RTP Notícias, ECO, Dinheiro Vivo e Pplware. Só título, resumo, ligação e metadados; o artigo fica no editor.</p>
+            <h3>28 feeds curados</h3>
+            <p>Publicações reconhecidas em PT, EN, FR, ES, DE e LB, com um conjunto por língua. Só título, resumo, ligação e metadados; o artigo fica no editor.</p>
           </div>
         </div>
         <div class="arch-future">
@@ -924,6 +981,7 @@ uvicorn farol_api.main:create_app --factory --host 127.0.0.1 --port 8000</pre>
         </div>
         <div class="footer-col">
           <h4>Documentação</h4>
+          <a href="https://github.com/rooneypinto/farol/blob/main/docs/SOURCES.md" target="_blank" rel="noopener">Fontes curadas</a>
           <a href="https://github.com/rooneypinto/farol/blob/main/docs/INSTALL.md" target="_blank" rel="noopener">Guia de instalação</a>
           <a href="https://github.com/rooneypinto/farol/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Arquitetura</a>
           <a href="https://github.com/rooneypinto/farol/blob/main/docs/TRUST_MODEL.md" target="_blank" rel="noopener">Modelo de confiança</a>

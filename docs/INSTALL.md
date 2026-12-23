@@ -15,8 +15,10 @@ release for Android, Windows and macOS.
 | Linux | Web app in Chrome, Chromium or Edge | [Open the web app](https://rooneypinto.github.io/farol/app/) |
 
 All routes give you the same six-language interface, voice reading and demo
-data. The web app additionally receives real public-RSS stories through a
-static M1 snapshot refreshed every three hours by GitHub Actions.
+data. The web app and native release builds receive real public-RSS stories
+from a static M1 snapshot refreshed hourly by GitHub Actions. Choosing a
+language changes the source set: only curated publications in that language
+are used.
 
 ## Option 1 — Install the web app (recommended)
 
@@ -33,6 +35,10 @@ static M1 snapshot refreshed every three hours by GitHub Actions.
 No Flutter SDK, account or store is required. The app opens in its own window
 without browser chrome, supports light and dark themes, and keeps preferences
 on the device.
+
+Choose the language from the menu on the briefing screen or the first card in
+**Preferences**. Changing language switches both the interface and the curated
+source set for that language. The full reviewed list is in [SOURCES.md](SOURCES.md).
 
 The first launch needs a network connection to fetch the latest briefing
 snapshot. If that request fails, Farol stays honest and falls back to its

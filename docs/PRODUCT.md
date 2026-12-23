@@ -34,6 +34,16 @@ dates, trust labels, demo content and voice scripts are translated; live RSS
 headlines and summaries stay in the publisher's language. The website and
 README.pt remain Portuguese; technical documentation is en-GB.
 
+Choosing a language also switches the source set. Farol uses 28 curated public
+RSS feeds from recognised newsrooms and public-service broadcasters — Público
+and Expresso alongside Observador/RTP/ECO/Jornal de Negócios for PT; The
+Guardian, BBC, Financial Times, The Economist and NYT for EN; Le Monde, Le
+Figaro, Le Point, France 24, Euronews France and RFI for FR; El País, El
+Mundo, La Vanguardia and elDiario.es for ES; DER SPIEGEL, DIE ZEIT, FAZ,
+Süddeutsche Zeitung and tagesschau for DE; RTL Lëtzebuerg for LB. Feeds are
+fetched online hourly, and each language gets its own briefing. There is no
+open-web search or unvetted publisher. See [SOURCES.md](SOURCES.md).
+
 ## Product principles
 
 1. **Evidence before verdict.** Never show a news label without its evidence
@@ -53,8 +63,9 @@ README.pt remain Portuguese; technical documentation is en-GB.
 ## MVP scope (current)
 
 - Demo briefing with seven stories and seven fictional outlets.
-- M1 reference API: real public RSS ingestion (five Portuguese sources),
-  canonical URL dedupe, lexical story clusters, ranking and source health.
+- M1 reference API: curated public RSS ingestion (28 sources across PT, EN,
+  FR, ES, DE and LB), per-language briefings, canonical URL dedupe,
+  same-language lexical story clusters, ranking and source health.
 - Flutter API repository with demo fallback; live stories are labelled
   "Não avaliado" until the M2 trust pipeline exists.
 - Ranking by selected topics, corroboration and freshness (trust weighting

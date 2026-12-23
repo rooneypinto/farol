@@ -35,7 +35,9 @@ jobs:
 
       - name: Build Android APK
         working-directory: app
-        run: flutter build apk --release
+        run: >
+          flutter build apk --release
+          --dart-define=FAROL_API_BASE_URL=https://rooneypinto.github.io/farol/app/
 
       - name: Prepare artifact
         run: |
@@ -67,7 +69,9 @@ jobs:
 
       - name: Build Windows app
         working-directory: app
-        run: flutter build windows --release
+        run: >
+          flutter build windows --release
+          --dart-define=FAROL_API_BASE_URL=https://rooneypinto.github.io/farol/app/
 
       - name: Package Windows zip
         shell: pwsh
@@ -101,7 +105,9 @@ jobs:
 
       - name: Build macOS app
         working-directory: app
-        run: flutter build macos --release
+        run: >
+          flutter build macos --release
+          --dart-define=FAROL_API_BASE_URL=https://rooneypinto.github.io/farol/app/
 
       - name: Package macOS app
         run: |

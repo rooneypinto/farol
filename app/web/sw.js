@@ -4,7 +4,7 @@
 // service worker is deprecated (it unregisters itself), so we register this
 // fetch-capable worker instead. Network-first keeps deploys fresh; the cache
 // is the fallback when offline.
-const CACHE = 'farol-shell-v1';
+const CACHE = 'farol-shell-v2';
 const CORE = [
   './',
   './index.html',

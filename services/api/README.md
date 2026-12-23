@@ -16,15 +16,23 @@ the root [roadmap](../../ROADMAP.md) for what comes next.
 
 ## Sources
 
-Default sources are listed in [`farol_api/sources.py`](farol_api/sources.py):
+The reviewed catalog contains **28 curated public feeds across six languages**.
+The full list, selection principles and licence notes are in
+[`docs/SOURCES.md`](../../docs/SOURCES.md); the code is
+[`farol_api/sources.py`](farol_api/sources.py).
 
-| Id | Publisher | Language | Default topic |
-|---|---|---|---|
-| `observador` | Observador | pt-PT | Sociedade (fallback) |
-| `rtp` | RTP Notícias | pt-PT | Sociedade (fallback) |
-| `eco` | ECO | pt-PT | Economia (fallback) |
-| `dinheirovivo` | Dinheiro Vivo | pt-PT | Economia (fallback) |
-| `pplware` | Pplware | pt-PT | Tecnologia (fallback) |
+| Code | Publications |
+|---|---|
+| `pt` | Público, Expresso, Observador, RTP Notícias, ECO, Jornal de Negócios |
+| `en` | The Guardian, BBC News, Financial Times, The Economist, The New York Times |
+| `fr` | Le Monde, Le Figaro, Le Point, France 24, Euronews France, RFI |
+| `es` | El País, El Mundo, La Vanguardia, elDiario.es |
+| `de` | DER SPIEGEL, DIE ZEIT, FAZ, Süddeutsche Zeitung, tagesschau |
+| `lb` | RTL Lëtzebuerg · National and International |
+
+The list replaced the original Pplware and Dinheiro Vivo feeds. Source
+selection is human curation and is not a truth score; the M1 trust signal
+stays `unassessed`.
 
 Only public feeds are used. The service stores title, short summary, canonical
 link and metadata; **full article bodies are never stored**. The article
@@ -53,8 +61,8 @@ Then:
 
 ```bash
 curl http://127.0.0.1:8000/healthz
-curl 'http://127.0.0.1:8000/v1/briefings/today?limit=10'
-curl http://127.0.0.1:8000/v1/sources
+curl 'http://127.0.0.1:8000/v1/briefings/fr/today?limit=10'
+curl 'http://127.0.0.1:8000/v1/sources?language=fr'
 curl http://127.0.0.1:8000/v1/health/sources
 ```
 
@@ -87,22 +95,26 @@ site can serve the current briefing without a hosted API:
 
 ```bash
 python -m farol_api.ingest
-python -m farol_api.static_export --output _site/app/v1/briefings/today
+python -m farol_api.static_export --language pt --output _site/app/v1/briefings/today
+python -m farol_api.static_export --language fr --output _site/app/v1/briefings/fr/today
 ```
 
 The output is the same camelCase `BriefingOut` payload as
-`GET /v1/briefings/today?limit=100`, written as JSON. The Pages workflow runs
-this on every deployment and on a three-hourly schedule. The web app uses
-`https://rooneypinto.github.io/farol/app/` as its base URL.
+`GET /v1/briefings/{language}/today?limit=100`, written as JSON. The Pages
+workflow writes one file for each of the six languages and the legacy
+`v1/briefings/today` (pt) file, on every deployment and on an hourly schedule.
+The web and native release apps use
+`https://rooneypinto.github.io/farol/app/` as their base URL.
 
 ## API
 
 | Method | Path | Description |
 |---|---|---|
 | `GET` | `/healthz` | Liveness + number of stored stories |
-| `GET` | `/v1/briefings/today?topics=&excludeSources=&limit=` | Ranked stories from the last 72 hours |
+| `GET` | `/v1/briefings/{language}/today?topics=&excludeSources=&limit=` | Ranked stories from the last 72 hours, filtered by language |
+| `GET` | `/v1/briefings/today?language=&topics=&excludeSources=&limit=` | Legacy route; `language` defaults to `pt` |
 | `GET` | `/v1/stories/{id}` | A story with provenance and evidence |
-| `GET` | `/v1/sources` | Curated sources, default topics and licence notes |
+| `GET` | `/v1/sources?language=` | Curated sources for a language, default topics and licence notes |
 | `GET` | `/v1/health/sources` | Last status, error, item/new counts and ETag freshness per source |
 
 Query parameters:
@@ -110,6 +122,8 @@ Query parameters:
 - `topics` — comma-separated, e.g. `Economia,Tecnologia`.
 - `excludeSources` — comma-separated source ids.
 - `limit` — 1..100, default 20.
+- `language` — `pt`, `en`, `fr`, `es`, `de` or `lb`. Path routes are the
+  canonical form; the legacy query defaults to `pt`.
 
 All responses use camelCase to match the Flutter client. Datetimes are UTC
 ISO 8601. Example story payload:
@@ -179,17 +193,19 @@ ruff format --check .
 python -m pytest
 ```
 
-15 tests cover link canonicalisation, HTML cleaning, topic classification,
-date handling, clustering, ETag/304 idempotency, source failures, ranking,
-API response shape, source health, 404s and the static briefing export. Live
+18 tests cover link canonicalisation, HTML cleaning, topic classification,
+date handling, same-language clustering, ETag/304 idempotency, source
+failures, ranking, language filters, the source catalogue, API response shape,
+source health, 404s and the static briefing export. Live
 network calls are mocked in CI; the maintainer also ran a real ingestion
-against the five feeds during development.
+against all 28 curated feeds during development.
 
 ## Known limitations (M1)
 
 - SQLite, not Postgres/pgvector; no horizontal scale or vector search yet.
-- Lexical clustering can group similar headlines across outlets and will
-  occasionally miss or over-merge; human review and embeddings come in M2.
+- Lexical clustering can group similar headlines across outlets in the same
+  language and will occasionally miss or over-merge; human review and
+  embeddings come in M2.
 - Muting a source in the app filters the representative story; alternate
   sources inside the same cluster are not yet selectable in the client.
 - Topic classification is keyword/category based, not semantic.

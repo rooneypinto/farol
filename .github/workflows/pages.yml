@@ -5,8 +5,8 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Refresh the static web briefing every three hours (UTC).
-    - cron: "17 */3 * * *"
+    # Refresh the static briefing and deploy every hour (UTC).
+    - cron: "17 * * * *"
 
 permissions:
   contents: read
@@ -60,7 +60,12 @@ jobs:
           mkdir -p _site/app
           cp -R docs/. _site/
           cp -R app/build/web/. _site/app/
-          python -m farol_api.static_export --output _site/app/v1/briefings/today
+          # Keep the legacy single-file endpoint for older clients.
+          python -m farol_api.static_export --language pt --output _site/app/v1/briefings/today
+          for lang in pt en fr es de lb; do
+            python -m farol_api.static_export --language "$lang" \
+              --output "_site/app/v1/briefings/$lang/today"
+          done
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

@@ -154,7 +154,7 @@ class Database:
         with closing(self.connect()) as connection:
             rows = connection.execute(
                 """
-                SELECT cluster_id, title, source_id
+                SELECT cluster_id, title, source_id, language
                 FROM stories
                 WHERE published_at >= ?
                 ORDER BY published_at DESC

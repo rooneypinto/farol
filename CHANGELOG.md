@@ -5,6 +5,62 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-23
+
+### Added
+
+- **Curated quality-source catalog, 28 public feeds across six languages.** PT:
+  Público, Expresso, Observador, RTP Notícias, ECO, Jornal de Negócios. EN:
+  The Guardian, BBC News, Financial Times, The Economist, The New York Times.
+  FR: Le Monde, Le Figaro, Le Point, France 24, Euronews France, RFI. ES: El
+  País, El Mundo, La Vanguardia, elDiario.es. DE: DER SPIEGEL, DIE ZEIT, FAZ,
+  Süddeutsche Zeitung, tagesschau. LB: RTL Lëtzebuerg · National and
+  International. Removed Pplware and Dinheiro Vivo from the catalog.
+- `docs/SOURCES.md` documents the review principles, full feed list, RTL
+  licence note, limitations and how to suggest a source. All 28 feeds were
+  verified with the production ingestion code.
+- Choosing a language now changes the briefing and source set:
+  `GET /v1/briefings/{language}/today`, `GET /v1/sources?language=`,
+  per-language static snapshot files and Flutter's language-specific fetch.
+  Titles are clustered only inside one language so a same-titled story cannot
+  hide another language's lead.
+- The language selector is now the first Preferences card and also appears as
+  a direct language menu on the briefing header (mobile) and sidebar
+  (desktop). A language switch stops speech, shows a loading state and fetches
+  the new language's sources.
+- Native release builds (Android, Windows, macOS) now pass the hosted curated
+  snapshot base URL to Flutter, so installed builds receive live RSS stories
+  instead of only demo data. The Pages workflow refreshes snapshots hourly
+  (previously every three hours).
+- New website "Fontes curadas" section with all six source sets and a footer
+  link to the source policy.
+
+### Fixed
+
+- **Web reading controls:** a new `WebSpeechService` calls the browser
+  SpeechSynthesis API directly instead of the flutter_tts web adapter, whose
+  state guards could leave pause/stop as no-ops. Pause, resume and stop now
+  work on the PWA; when an engine ignores pause, Farol cancels and restarts on
+  resume. The briefing hero now also exposes a Pause/Resume button alongside
+  Stop. The service worker cache was bumped to `farol-shell-v2`.
+- A stale or visually hidden language selector: Preferences now puts Language
+  first, and the home screen has its own language menu with the selected
+  language name.
+- Language switches no longer leave the old language's stories visible while
+  the new briefing is loading.
+
+### Changed
+
+- Six-language copy for the curated-sources note, language subtitles and the
+  source list; source entries now show "curated source" alongside the neutral
+  reputation-not-scored label.
+- App version advanced to `0.4.0+5`; the test badge now reads 28 Flutter + 18
+  API tests (46 total), including briefing pause/stop, direct language-menu
+  switching, language API filtering and cross-language clustering tests.
+- Privacy and architecture docs describe browser TTS (some browser voices may
+  be cloud-backed), hourly snapshots, per-language source routing and the web
+  speech implementation.
+
 ## [0.3.0] - 2026-12-23
 
 ### Added

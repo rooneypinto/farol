@@ -11,7 +11,8 @@ const Map<String, Map<String, String>> uiTranslations = {
     'nav_today': 'Hoje',
     'nav_preferences': 'Preferências',
     'side_demo': 'Protótipo de código aberto.\nDados de demonstração.',
-    'side_live': 'M1 · feeds RSS públicos.\nSem avaliação de risco automática.',
+    'side_live':
+        'Fontes curadas · feeds RSS públicos.\nSem avaliação de risco automática.',
     'briefing_subtitle': 'O seu briefing de hoje, sem ruído.',
     'hero_eyebrow': 'Briefing diário',
     'hero_summary_one': '1 história,\n{minutes} min de leitura',
@@ -20,7 +21,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'hero_demo_tagline':
         'Factos corroborados, contexto em vez de ruído e voz para ouvir onde quiser.',
     'hero_live_tagline':
-        'Títulos e resumos de feeds públicos, com ligação ao artigo original e voz para ouvir onde quiser.',
+        'Títulos e resumos de fontes curadas, com ligação ao artigo original e voz para ouvir onde quiser.',
     'listen_briefing': 'Ouvir briefing',
     'stop': 'Parar',
     'featured': 'Em destaque',
@@ -29,7 +30,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'demo_footer':
         'Modo de demonstração: histórias, fontes e fact-checks fictícios.',
     'live_footer':
-        'Títulos e resumos de feeds RSS públicos. Leia sempre o artigo original na fonte.',
+        'Títulos e resumos de feeds RSS públicos de fontes curadas. Leia sempre o artigo original na fonte.',
     'error_title': 'Não foi possível carregar o briefing',
     'retry': 'Tentar novamente',
     'empty_title': 'Nada para mostrar com estes filtros',
@@ -58,6 +59,8 @@ const Map<String, Map<String, String>> uiTranslations = {
     'reading_aloud': 'A ler em voz alta',
     'device_voice_rate': 'Voz do dispositivo · ritmo {rate}',
     'listen': 'Ouvir',
+    'pause': 'Pausa',
+    'resume': 'Retomar',
     'resume_reading': 'Retomar leitura',
     'pause_reading': 'Pausar leitura',
     'stop_reading': 'Parar leitura',
@@ -86,15 +89,15 @@ const Map<String, Map<String, String>> uiTranslations = {
     'pref_eyebrow': 'Personalização',
     'pref_title': 'Um briefing\nà sua medida.',
     'pref_subtitle':
-        'Escolha os temas, as fontes e a voz. Tudo fica guardado neste dispositivo.',
+        'Escolha a língua, os temas, as fontes e a voz. Tudo fica guardado neste dispositivo.',
     'topics_title': 'Temas',
     'topics_subtitle': 'O briefing dá prioridade às histórias destes temas.',
     'topics_empty': 'Os temas aparecem depois de carregar as histórias.',
     'sources_title': 'Fontes',
     'sources_subtitle':
-        'Desligue uma fonte para a excluir do briefing. A procedência e a reputação ficam sempre visíveis.',
-    'sources_empty': 'Ainda não há fontes carregadas.',
-    'reputation_unrated': 'reputação não avaliada',
+        'Só entram publicações curadas para este idioma. Desligue uma fonte para a excluir do briefing; a procedência fica sempre visível.',
+    'sources_empty': 'Ainda não há fontes curadas carregadas para este idioma.',
+    'reputation_unrated': 'fonte curada · reputação não avaliada',
     'reputation_score': 'reputação {score}/100',
     'include_source': 'Incluir {name}',
     'voice_title': 'Voz',
@@ -106,7 +109,8 @@ const Map<String, Map<String, String>> uiTranslations = {
     'voice_note':
         'A voz é gerada no próprio dispositivo. Nenhum áudio é enviado para servidores.',
     'language_title': 'Idioma',
-    'language_subtitle': 'Escolha a língua da interface.',
+    'language_subtitle':
+        'Escolha a língua da interface e das notícias. As fontes são atualizadas para esse idioma.',
     'appearance_title': 'Aparência',
     'appearance_subtitle': 'Escolha o tema claro, escuro ou siga o sistema.',
     'theme_light': 'Claro',
@@ -145,7 +149,8 @@ const Map<String, Map<String, String>> uiTranslations = {
     'nav_today': 'Today',
     'nav_preferences': 'Preferences',
     'side_demo': 'Open-source prototype.\nDemo data.',
-    'side_live': 'M1 · public RSS feeds.\nNo automatic risk assessment.',
+    'side_live':
+        'Curated sources · public RSS feeds.\nNo automatic risk assessment.',
     'briefing_subtitle': 'Your briefing for today, without the noise.',
     'hero_eyebrow': 'Daily briefing',
     'hero_summary_one': '1 story,\n{minutes} min read',
@@ -154,7 +159,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'hero_demo_tagline':
         'Corroborated facts, context instead of noise and voice to listen wherever you are.',
     'hero_live_tagline':
-        'Headlines and summaries from public feeds, with links to the original article and voice.',
+        'Headlines and summaries from curated sources, with links to the original article and voice.',
     'listen_briefing': 'Listen to briefing',
     'stop': 'Stop',
     'featured': 'Featured',
@@ -162,7 +167,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'stories_many': '{count} stories',
     'demo_footer': 'Demo mode: fictional stories, sources and fact-checks.',
     'live_footer':
-        'Headlines and summaries from public RSS feeds. Always read the original article at the source.',
+        'Headlines and summaries from curated public RSS feeds. Always read the original article at the source.',
     'error_title': 'Could not load the briefing',
     'retry': 'Try again',
     'empty_title': 'Nothing to show with these filters',
@@ -191,6 +196,8 @@ const Map<String, Map<String, String>> uiTranslations = {
     'reading_aloud': 'Reading aloud',
     'device_voice_rate': 'Device voice · rate {rate}',
     'listen': 'Listen',
+    'pause': 'Pause',
+    'resume': 'Resume',
     'resume_reading': 'Resume reading',
     'pause_reading': 'Pause reading',
     'stop_reading': 'Stop reading',
@@ -219,15 +226,15 @@ const Map<String, Map<String, String>> uiTranslations = {
     'pref_eyebrow': 'Personalisation',
     'pref_title': 'A briefing\ntailored to you.',
     'pref_subtitle':
-        'Choose topics, sources and voice. Everything is stored on this device.',
+        'Choose the language, topics, sources and voice. Everything is stored on this device.',
     'topics_title': 'Topics',
     'topics_subtitle': 'The briefing prioritises stories in these topics.',
     'topics_empty': 'Topics appear after stories are loaded.',
     'sources_title': 'Sources',
     'sources_subtitle':
-        'Turn off a source to exclude it from the briefing. Provenance and reputation are always visible.',
-    'sources_empty': 'No sources loaded yet.',
-    'reputation_unrated': 'reputation not assessed',
+        'Only curated publications in this language are included. Turn off a source to exclude it from the briefing; provenance is always visible.',
+    'sources_empty': 'No curated sources loaded for this language yet.',
+    'reputation_unrated': 'curated source · reputation not scored',
     'reputation_score': 'reputation {score}/100',
     'include_source': 'Include {name}',
     'voice_title': 'Voice',
@@ -238,7 +245,8 @@ const Map<String, Map<String, String>> uiTranslations = {
     'voice_note':
         'The voice is generated on this device. No audio is sent to servers.',
     'language_title': 'Language',
-    'language_subtitle': 'Choose the interface language.',
+    'language_subtitle':
+        'Choose the interface and news language. Sources refresh for that language.',
     'appearance_title': 'Appearance',
     'appearance_subtitle': 'Choose light, dark or follow the system.',
     'theme_light': 'Light',
@@ -278,7 +286,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'nav_preferences': 'Préférences',
     'side_demo': 'Prototype open source.\nDonnées de démonstration.',
     'side_live':
-        "M1 · flux RSS publics.\nAucune évaluation automatique du risque.",
+        "Sources sélectionnées · flux RSS publics.\nAucune évaluation automatique du risque.",
     'briefing_subtitle': "Votre briefing du jour, sans le bruit.",
     'hero_eyebrow': 'Briefing quotidien',
     'hero_summary_one': '1 article,\n{minutes} min de lecture',
@@ -287,7 +295,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'hero_demo_tagline':
         "Des faits recoupés, du contexte plutôt que du bruit et une voix pour écouter où que vous soyez.",
     'hero_live_tagline':
-        "Titres et résumés issus de flux publics, avec un lien vers l’article original et la lecture à voix haute.",
+        "Titres et résumés de sources sélectionnées, avec un lien vers l’article original et la lecture à voix haute.",
     'listen_briefing': 'Écouter le briefing',
     'stop': 'Arrêter',
     'featured': 'À la une',
@@ -295,7 +303,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'stories_many': '{count} articles',
     'demo_footer': 'Mode démo : articles, sources et fact-checks fictifs.',
     'live_footer':
-        "Titres et résumés issus de flux RSS publics. Lisez toujours l’article original chez la source.",
+        "Titres et résumés issus de flux RSS publics de sources sélectionnées. Lisez toujours l’article original chez la source.",
     'error_title': 'Impossible de charger le briefing',
     'retry': 'Réessayer',
     'empty_title': 'Rien à afficher avec ces filtres',
@@ -325,6 +333,8 @@ const Map<String, Map<String, String>> uiTranslations = {
     'reading_aloud': 'Lecture à voix haute',
     'device_voice_rate': "Voix de l’appareil · débit {rate}",
     'listen': 'Écouter',
+    'pause': 'Pause',
+    'resume': 'Reprendre',
     'resume_reading': 'Reprendre la lecture',
     'pause_reading': 'Mettre la lecture en pause',
     'stop_reading': 'Arrêter la lecture',
@@ -353,15 +363,16 @@ const Map<String, Map<String, String>> uiTranslations = {
     'pref_eyebrow': 'Personnalisation',
     'pref_title': 'Un briefing\nà votre mesure.',
     'pref_subtitle':
-        "Choisissez les thèmes, les sources et la voix. Tout est enregistré sur cet appareil.",
+        "Choisissez la langue, les thèmes, les sources et la voix. Tout est enregistré sur cet appareil.",
     'topics_title': 'Thèmes',
     'topics_subtitle': 'Le briefing privilégie les articles de ces thèmes.',
     'topics_empty': 'Les thèmes apparaissent une fois les articles chargés.',
     'sources_title': 'Sources',
     'sources_subtitle':
-        "Désactivez une source pour l’exclure du briefing. La provenance et la réputation restent toujours visibles.",
-    'sources_empty': 'Aucune source chargée pour le moment.',
-    'reputation_unrated': 'réputation non évaluée',
+        "Seules des publications sélectionnées dans cette langue sont incluses. Désactivez une source pour l’exclure du briefing. La provenance reste toujours visible.",
+    'sources_empty':
+        'Aucune source sélectionnée chargée pour cette langue pour le moment.',
+    'reputation_unrated': 'source sélectionnée · réputation non évaluée',
     'reputation_score': 'réputation {score}/100',
     'include_source': 'Inclure {name}',
     'voice_title': 'Voix',
@@ -372,7 +383,8 @@ const Map<String, Map<String, String>> uiTranslations = {
     'voice_note':
         "La voix est générée sur cet appareil. Aucun audio n’est envoyé à des serveurs.",
     'language_title': 'Langue',
-    'language_subtitle': "Choisissez la langue de l’interface.",
+    'language_subtitle':
+        "Choisissez la langue de l’interface et des actualités. Les sources sont actualisées pour cette langue.",
     'appearance_title': 'Apparence',
     'appearance_subtitle':
         'Choisissez le thème clair, sombre ou suivez le système.',
@@ -413,7 +425,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'nav_preferences': 'Preferencias',
     'side_demo': 'Prototipo de código abierto.\nDatos de demostración.',
     'side_live':
-        'M1 · fuentes RSS públicas.\nSin evaluación automática de riesgo.',
+        'Fuentes seleccionadas · feeds RSS públicos.\nSin evaluación automática de riesgo.',
     'briefing_subtitle': 'Tu briefing de hoy, sin ruido.',
     'hero_eyebrow': 'Briefing diario',
     'hero_summary_one': '1 noticia,\n{minutes} min de lectura',
@@ -422,7 +434,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'hero_demo_tagline':
         'Hechos contrastados, contexto en lugar de ruido y voz para escuchar donde quieras.',
     'hero_live_tagline':
-        'Titulares y resúmenes de fuentes públicas, con enlace al artículo original y lectura en voz alta.',
+        'Titulares y resúmenes de fuentes seleccionadas, con enlace al artículo original y lectura en voz alta.',
     'listen_briefing': 'Escuchar briefing',
     'stop': 'Detener',
     'featured': 'Destacadas',
@@ -430,7 +442,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'stories_many': '{count} noticias',
     'demo_footer': 'Modo demo: historias, fuentes y verificaciones ficticias.',
     'live_footer':
-        'Titulares y resúmenes de fuentes RSS públicas. Lee siempre el artículo original en la fuente.',
+        'Titulares y resúmenes de fuentes RSS públicas seleccionadas. Lee siempre el artículo original en la fuente.',
     'error_title': 'No se pudo cargar el briefing',
     'retry': 'Reintentar',
     'empty_title': 'Nada que mostrar con estos filtros',
@@ -459,6 +471,8 @@ const Map<String, Map<String, String>> uiTranslations = {
     'reading_aloud': 'Leyendo en voz alta',
     'device_voice_rate': 'Voz del dispositivo · ritmo {rate}',
     'listen': 'Escuchar',
+    'pause': 'Pausar',
+    'resume': 'Reanudar',
     'resume_reading': 'Reanudar lectura',
     'pause_reading': 'Pausar lectura',
     'stop_reading': 'Detener lectura',
@@ -487,15 +501,16 @@ const Map<String, Map<String, String>> uiTranslations = {
     'pref_eyebrow': 'Personalización',
     'pref_title': 'Un briefing\na tu medida.',
     'pref_subtitle':
-        'Elige temas, fuentes y voz. Todo se guarda en este dispositivo.',
+        'Elige el idioma, los temas, las fuentes y la voz. Todo se guarda en este dispositivo.',
     'topics_title': 'Temas',
     'topics_subtitle': 'El briefing prioriza las historias de estos temas.',
     'topics_empty': 'Los temas aparecen después de cargar las historias.',
     'sources_title': 'Fuentes',
     'sources_subtitle':
-        'Desactiva una fuente para excluirla del briefing. La procedencia y la reputación siguen siempre visibles.',
-    'sources_empty': 'Aún no hay fuentes cargadas.',
-    'reputation_unrated': 'reputación no evaluada',
+        'Solo se incluyen publicaciones seleccionadas en este idioma. Desactiva una fuente para excluirla del briefing; la procedencia sigue siempre visible.',
+    'sources_empty':
+        'Aún no hay fuentes seleccionadas cargadas para este idioma.',
+    'reputation_unrated': 'fuente seleccionada · reputación no evaluada',
     'reputation_score': 'reputación {score}/100',
     'include_source': 'Incluir {name}',
     'voice_title': 'Voz',
@@ -506,7 +521,8 @@ const Map<String, Map<String, String>> uiTranslations = {
     'voice_note':
         'La voz se genera en este dispositivo. No se envía audio a ningún servidor.',
     'language_title': 'Idioma',
-    'language_subtitle': 'Elige el idioma de la interfaz.',
+    'language_subtitle':
+        'Elige el idioma de la interfaz y de las noticias. Las fuentes se actualizan para ese idioma.',
     'appearance_title': 'Apariencia',
     'appearance_subtitle': 'Elige el tema claro, oscuro o sigue el sistema.',
     'theme_light': 'Claro',
@@ -547,7 +563,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'nav_preferences': 'Einstellungen',
     'side_demo': 'Open-Source-Prototyp.\nDemo-Daten.',
     'side_live':
-        'M1 · öffentliche RSS-Feeds.\nKeine automatische Risikobewertung.',
+        'Kuratierte Quellen · öffentliche RSS-Feeds.\nKeine automatische Risikobewertung.',
     'briefing_subtitle': 'Ihr Briefing für heute, ohne Lärm.',
     'hero_eyebrow': 'Tägliches Briefing',
     'hero_summary_one': '1 Meldung,\n{minutes} Min. Lesezeit',
@@ -556,7 +572,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'hero_demo_tagline':
         'Bestätigte Fakten, Kontext statt Lärm und eine Stimme zum Zuhören, wo immer Sie sind.',
     'hero_live_tagline':
-        'Schlagzeilen und Zusammenfassungen aus öffentlichen Feeds, mit Links zum Originalartikel und Vorlesefunktion.',
+        'Schlagzeilen und Zusammenfassungen aus kuratierten Quellen, mit Links zum Originalartikel und Vorlesefunktion.',
     'listen_briefing': 'Briefing anhören',
     'stop': 'Stopp',
     'featured': 'Im Fokus',
@@ -564,7 +580,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'stories_many': '{count} Meldungen',
     'demo_footer': 'Demo-Modus: fiktive Meldungen, Quellen und Faktenchecks.',
     'live_footer':
-        'Schlagzeilen und Zusammenfassungen aus öffentlichen RSS-Feeds. Lesen Sie den Originalartikel immer bei der Quelle.',
+        'Schlagzeilen und Zusammenfassungen aus kuratierten öffentlichen RSS-Feeds. Lesen Sie den Originalartikel immer bei der Quelle.',
     'error_title': 'Briefing konnte nicht geladen werden',
     'retry': 'Erneut versuchen',
     'empty_title': 'Mit diesen Filtern gibt es nichts anzuzeigen',
@@ -594,6 +610,8 @@ const Map<String, Map<String, String>> uiTranslations = {
     'reading_aloud': 'Wird vorgelesen',
     'device_voice_rate': 'Gerätestimme · Tempo {rate}',
     'listen': 'Anhören',
+    'pause': 'Pause',
+    'resume': 'Fortsetzen',
     'resume_reading': 'Lesen fortsetzen',
     'pause_reading': 'Lesen pausieren',
     'stop_reading': 'Lesen stoppen',
@@ -622,15 +640,16 @@ const Map<String, Map<String, String>> uiTranslations = {
     'pref_eyebrow': 'Personalisierung',
     'pref_title': 'Ein Briefing\nnach Ihrem Geschmack.',
     'pref_subtitle':
-        'Wählen Sie Themen, Quellen und Stimme. Alles wird auf diesem Gerät gespeichert.',
+        'Wählen Sie Sprache, Themen, Quellen und Stimme. Alles wird auf diesem Gerät gespeichert.',
     'topics_title': 'Themen',
     'topics_subtitle': 'Das Briefing bevorzugt Meldungen aus diesen Themen.',
     'topics_empty': 'Themen erscheinen, sobald Meldungen geladen sind.',
     'sources_title': 'Quellen',
     'sources_subtitle':
-        'Schalten Sie eine Quelle aus, um sie vom Briefing auszuschließen. Herkunft und Reputation bleiben immer sichtbar.',
-    'sources_empty': 'Noch keine Quellen geladen.',
-    'reputation_unrated': 'Reputation nicht bewertet',
+        'Es werden nur kuratierte Publikationen in dieser Sprache berücksichtigt. Schalten Sie eine Quelle aus, um sie vom Briefing auszuschließen; die Herkunft bleibt immer sichtbar.',
+    'sources_empty':
+        'Für diese Sprache sind noch keine kuratierten Quellen geladen.',
+    'reputation_unrated': 'kuratierte Quelle · Reputation nicht bewertet',
     'reputation_score': 'Reputation {score}/100',
     'include_source': '{name} einschließen',
     'voice_title': 'Stimme',
@@ -641,7 +660,8 @@ const Map<String, Map<String, String>> uiTranslations = {
     'voice_note':
         'Die Stimme wird auf diesem Gerät erzeugt. Es werden keine Audiodaten an Server gesendet.',
     'language_title': 'Sprache',
-    'language_subtitle': 'Wählen Sie die Sprache der Oberfläche.',
+    'language_subtitle':
+        'Wählen Sie die Sprache der Oberfläche und der Nachrichten. Die Quellen werden für diese Sprache aktualisiert.',
     'appearance_title': 'Darstellung',
     'appearance_subtitle':
         'Wählen Sie hell, dunkel oder folgen Sie dem System.',
@@ -683,7 +703,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'nav_preferences': 'Astellungen',
     'side_demo': 'Open-Source-Prototyp.\nDemodaten.',
     'side_live':
-        'M1 · ëffentlech RSS-Feeds.\nKeng automatesch Risikobewäertung.',
+        'Ausgewielt Quellen · ëffentlech RSS-Feeds.\nKeng automatesch Risikobewäertung.',
     'briefing_subtitle': 'Däin Briefing fir haut, ouni Kaméidi.',
     'hero_eyebrow': 'Deeglech Briefing',
     'hero_summary_one': '1 Geschicht,\n{minutes} Min. Liesenzäit',
@@ -692,7 +712,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'hero_demo_tagline':
         'Bestätegt Fakten, Kontext amplaz Kaméidi a Stëmm fir iwwerall nolauschteren.',
     'hero_live_tagline':
-        'Titelen a Resümées aus ëffentleche Feeds, mat Link zum Originalartikel a Virliesfunktioun.',
+        'Titelen a Resümées aus ausgewielte Quellen, mat Link zum Originalartikel a Virliesfunktioun.',
     'listen_briefing': 'Briefing nolauschteren',
     'stop': 'Stopp',
     'featured': 'Am Fokus',
@@ -700,7 +720,7 @@ const Map<String, Map<String, String>> uiTranslations = {
     'stories_many': '{count} Geschichten',
     'demo_footer': 'Demo-Modus: fiktiv Geschichten, Quellen a Fact-Checks.',
     'live_footer':
-        'Titelen a Resümées aus ëffentleche RSS-Feeds. Lies ëmmer den Originalartikel bei der Quell.',
+        'Titelen a Resümées aus ausgewielten ëffentleche RSS-Feeds. Lies ëmmer den Originalartikel bei der Quell.',
     'error_title': 'Briefing konnt net geluede ginn',
     'retry': 'Nach eng Kéier probéieren',
     'empty_title': 'Mat dëse Filter gëtt et näischt ze weisen',
@@ -730,6 +750,8 @@ const Map<String, Map<String, String>> uiTranslations = {
     'reading_aloud': 'Gëtt virgelies',
     'device_voice_rate': 'Stëmm vum Apparat · Tempo {rate}',
     'listen': 'Nolauschteren',
+    'pause': 'Paus',
+    'resume': 'Weider',
     'resume_reading': 'Liese weiderféieren',
     'pause_reading': 'Liese pauséieren',
     'stop_reading': 'Liese stoppen',
@@ -758,16 +780,16 @@ const Map<String, Map<String, String>> uiTranslations = {
     'pref_eyebrow': 'Personaliséierung',
     'pref_title': 'E Briefing\nop däi Mooss.',
     'pref_subtitle':
-        'Wiel Theemen, Quellen a Stëmm. Alles gëtt op dësem Apparat gespäichert.',
+        'Wiel Sprooch, Theemen, Quellen a Stëmm. Alles gëtt op dësem Apparat gespäichert.',
     'topics_title': 'Theemen',
     'topics_subtitle':
         "D'Briefing gëtt Geschichten aus dësen Theemen Prioritéit.",
     'topics_empty': "D'Theemen erschéngen, wann d'Geschichte geluede sinn.",
     'sources_title': 'Quellen',
     'sources_subtitle':
-        "Maach eng Quell aus, fir se aus dem Briefing auszeschléissen. Hierkunft a Reputatioun bleiwen ëmmer sichtbar.",
-    'sources_empty': 'Nach keng Quelle gelueden.',
-    'reputation_unrated': 'Reputatioun net bewäert',
+        "Et ginn nëmmen ausgewielt Publikatiounen an dëser Sprooch berücksichtigt. Maach eng Quell aus, fir se aus dem Briefing auszeschléissen; d'Hierkunft bleift ëmmer sichtbar.",
+    'sources_empty': 'Fir dës Sprooch si nach keng ausgewielt Quelle gelueden.',
+    'reputation_unrated': 'ausgewielt Quell · Reputatioun net bewäert',
     'reputation_score': 'Reputatioun {score}/100',
     'include_source': '{name} abezéien',
     'voice_title': 'Stëmm',
@@ -778,7 +800,8 @@ const Map<String, Map<String, String>> uiTranslations = {
     'voice_note':
         'D\'Stëmm gëtt op dësem Apparat generéiert. Et gëtt keen Audio un Server geschéckt.',
     'language_title': 'Sprooch',
-    'language_subtitle': "Wiel d'Sprooch vun der Benotzeroberfläch.",
+    'language_subtitle':
+        "Wiel d'Sprooch vun der Benotzeroberfläch an den Noriichten. D'Quelle ginn fir dës Sprooch aktualiséiert.",
     'appearance_title': 'Ausgesinn',
     'appearance_subtitle': 'Wiel hell, däischter oder folleg dem System.',
     'theme_light': 'Hell',

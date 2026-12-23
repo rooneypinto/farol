@@ -1,7 +1,7 @@
 {
   "name": "Farol — Briefing diário",
   "short_name": "Farol",
-  "description": "O seu briefing diário, com procedência, contexto e voz. Disponível em PT, EN, FR, ES, DE e LB.",
+  "description": "O seu briefing diário com fontes curadas: procedência, contexto e voz. Disponível em PT, EN, FR, ES, DE e LB.",
   "lang": "pt-PT",
   "dir": "ltr",
   "start_url": "./",

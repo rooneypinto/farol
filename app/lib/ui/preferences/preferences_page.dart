@@ -57,6 +57,23 @@ class PreferencesPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
                     _PreferenceCard(
+                      title: s.t('language_title'),
+                      subtitle: s.t('language_subtitle'),
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final code in FarolStrings.supportedCodes)
+                            _TopicChip(
+                              label: FarolStrings.languageNames[code] ?? code,
+                              selected: state.languageCode == code,
+                              onToggle: () => state.setLanguage(code),
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    _PreferenceCard(
                       title: s.t('topics_title'),
                       subtitle: s.t('topics_subtitle'),
                       child: topics.isEmpty
@@ -145,23 +162,6 @@ class PreferencesPage extends StatelessWidget {
                                 ],
                               ],
                             ),
-                    ),
-                    const SizedBox(height: 14),
-                    _PreferenceCard(
-                      title: s.t('language_title'),
-                      subtitle: s.t('language_subtitle'),
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (final code in FarolStrings.supportedCodes)
-                            _TopicChip(
-                              label: FarolStrings.languageNames[code] ?? code,
-                              selected: state.languageCode == code,
-                              onToggle: () => state.setLanguage(code),
-                            ),
-                        ],
-                      ),
                     ),
                     const SizedBox(height: 14),
                     _PreferenceCard(

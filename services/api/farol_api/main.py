@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -16,6 +18,9 @@ from .schemas import (
     SourceOut,
     StoryOut,
 )
+
+LanguageCode = Literal["pt", "en", "fr", "es", "de", "lb"]
+LANGUAGE_PATTERN = "^(pt|en|fr|es|de|lb)$"
 
 
 def _split_csv(value: str | None) -> set[str]:
@@ -65,6 +70,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             description="Comma-separated source ids to exclude",
         ),
         limit: int = Query(default=20, ge=1, le=100),
+        language: str = Query(
+            default="pt",
+            pattern=LANGUAGE_PATTERN,
+            description="Briefing language: pt, en, fr, es, de or lb (default pt).",
+        ),
     ) -> BriefingOut:
         return get_briefing(
             db,
@@ -72,6 +82,33 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             exclude_sources=_split_csv(exclude_sources),
             limit=limit,
             window_hours=resolved.briefing_window_hours,
+            language=language,
+        )
+
+    @app.get(
+        "/v1/briefings/{language}/today",
+        response_model=BriefingOut,
+        tags=["briefing"],
+    )
+    def today_by_language(
+        language: LanguageCode,
+        topics: str | None = Query(
+            default=None, description="Comma-separated topics, e.g. Mundo,Política"
+        ),
+        exclude_sources: str | None = Query(
+            default=None,
+            alias="excludeSources",
+            description="Comma-separated source ids to exclude",
+        ),
+        limit: int = Query(default=20, ge=1, le=100),
+    ) -> BriefingOut:
+        return get_briefing(
+            db,
+            topics=_split_csv(topics),
+            exclude_sources=_split_csv(exclude_sources),
+            limit=limit,
+            window_hours=resolved.briefing_window_hours,
+            language=language,
         )
 
     @app.get(
@@ -87,8 +124,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return result
 
     @app.get("/v1/sources", response_model=list[SourceOut], tags=["sources"])
-    def sources() -> list[SourceOut]:
-        return list_sources()
+    def sources(
+        language: str | None = Query(
+            default=None,
+            pattern=LANGUAGE_PATTERN,
+            description="Filter sources by language code.",
+        ),
+    ) -> list[SourceOut]:
+        return list_sources(language)
 
     @app.get(
         "/v1/health/sources",

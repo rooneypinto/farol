@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from farol_api.db import Database
 from farol_api.ingest import FeedItem, store_items
 from farol_api.main import create_app
-from farol_api.sources import SOURCE_BY_ID
+from farol_api.sources import DEFAULT_SOURCES, SOURCE_BY_ID, sources_for_language
 from farol_api.static_export import export_briefing
 
 
@@ -17,6 +17,7 @@ def _item(
     url: str,
     topics: tuple[str, ...],
     published: datetime,
+    language: str = "pt-PT",
 ) -> FeedItem:
     return FeedItem(
         canonical_url=url,
@@ -25,7 +26,7 @@ def _item(
         published_at=published,
         topics=topics,
         reading_minutes=3,
-        language="pt-PT",
+        language=language,
     )
 
 
@@ -61,13 +62,27 @@ def _seed(settings) -> datetime:
     )
     store_items(
         db,
-        SOURCE_BY_ID["pplware"],
+        SOURCE_BY_ID["publico"],
         [
             _item(
                 "Novo robô doméstico chega a Portugal",
-                "https://pplware.sapo.pt/robo",
+                "https://www.publico.pt/robo",
                 ("Tecnologia",),
                 now - timedelta(hours=1),
+            )
+        ],
+        now,
+    )
+    store_items(
+        db,
+        SOURCE_BY_ID["lepoint"],
+        [
+            _item(
+                "Nouveau parc technologique inauguré à Paris",
+                "https://www.lepoint.fr/technologie/parc",
+                ("Tecnologia",),
+                now - timedelta(hours=1),
+                language="fr-FR",
             )
         ],
         now,
@@ -121,7 +136,7 @@ def test_briefing_api_returns_honest_unassessed_stories(settings) -> None:
             "Novo robô doméstico chega a Portugal"
         ]
 
-        excluded = client.get("/v1/briefings/today", params={"excludeSources": "pplware"})
+        excluded = client.get("/v1/briefings/today", params={"excludeSources": "publico"})
         assert [story["source"]["id"] for story in excluded.json()["stories"]] == ["observador"]
 
         limited = client.get("/v1/briefings/today", params={"limit": 1})
@@ -129,6 +144,17 @@ def test_briefing_api_returns_honest_unassessed_stories(settings) -> None:
 
         invalid = client.get("/v1/briefings/today", params={"limit": 0})
         assert invalid.status_code == 422
+
+        french = client.get("/v1/briefings/fr/today")
+        assert french.status_code == 200
+        assert [story["source"]["id"] for story in french.json()["stories"]] == ["lepoint"]
+        assert french.json()["stories"][0]["source"]["language"] == "fr-FR"
+        assert (
+            client.get("/v1/briefings/today", params={"language": "fr"}).json()["stories"]
+            == french.json()["stories"]
+        )
+        assert client.get("/v1/briefings/de/today").json()["stories"] == []
+        assert client.get("/v1/briefings/zz/today").status_code == 422
 
 
 def test_story_by_id_and_not_found(settings) -> None:
@@ -150,16 +176,40 @@ def test_sources_and_health_endpoints(settings) -> None:
     with TestClient(app) as client:
         health = client.get("/healthz")
         assert health.status_code == 200
-        assert health.json() == {"status": "ok", "stories": 4}
+        assert health.json() == {"status": "ok", "stories": 5}
 
         sources = client.get("/v1/sources")
         assert sources.status_code == 200
         payload = sources.json()
-        assert len(payload) == 5
-        assert payload[0]["id"] == "observador"
-        assert payload[0]["reputation"] is None
-        assert payload[0]["defaultTopics"] == ["Sociedade"]
-        assert "licenseNotes" in payload[0]
+        assert len(payload) == len(DEFAULT_SOURCES)
+        by_id = {row["id"]: row for row in payload}
+        assert by_id["observador"]["reputation"] is None
+        assert by_id["observador"]["defaultTopics"] == ["Sociedade"]
+        assert "licenseNotes" in by_id["observador"]
+        assert by_id["rtl_national"]["language"] == "lb-LU"
+        assert sources_for_language("fr") == tuple(
+            source for source in DEFAULT_SOURCES if source.language_code == "fr"
+        )
+
+        french_sources = client.get("/v1/sources", params={"language": "fr"})
+        assert french_sources.status_code == 200
+        assert {row["id"] for row in french_sources.json()} == {
+            "lemonde",
+            "lefigaro",
+            "lepoint",
+            "france24",
+            "euronews_fr",
+            "rfi",
+        }
+        english_sources = client.get("/v1/sources", params={"language": "en"}).json()
+        assert {row["id"] for row in english_sources} == {
+            "guardian",
+            "bbc",
+            "ft",
+            "economist",
+            "nytimes",
+        }
+        assert "pplware" not in by_id
 
         source_health = client.get("/v1/health/sources")
         assert source_health.status_code == 200
@@ -175,9 +225,26 @@ def test_static_export_writes_briefing_json_for_the_pwa(settings, tmp_path) -> N
         output,
         window_hours=72,
         now=now,
+        language="pt",
     )
     assert count == 2
     payload = json.loads(output.read_text(encoding="utf-8"))
     assert payload["isDemo"] is False
     assert len(payload["stories"]) == 2
     assert payload["stories"][0]["verification"]["risk"] == "unassessed"
+
+    french_output = tmp_path / "app" / "v1" / "briefings" / "fr" / "today"
+    assert (
+        export_briefing(
+            Database(settings.database_path),
+            french_output,
+            window_hours=72,
+            now=now,
+            language="fr",
+        )
+        == 1
+    )
+    assert (
+        json.loads(french_output.read_text(encoding="utf-8"))["stories"][0]["source"]["language"]
+        == "fr-FR"
+    )

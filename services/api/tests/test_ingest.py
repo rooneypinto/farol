@@ -5,11 +5,13 @@ from datetime import UTC, datetime
 import httpx
 
 from farol_api.ingest import (
+    FeedItem,
     canonicalize_url,
     classify_topics,
     estimate_reading_minutes,
     ingest_all,
     parse_feed,
+    store_items,
     title_similarity,
 )
 from farol_api.sources import SourceConfig
@@ -17,13 +19,17 @@ from farol_api.sources import SourceConfig
 NOW = datetime(2026, 12, 23, 16, 0, tzinfo=UTC)
 
 
-def _source(source_id: str = "alpha", feed_url: str | None = None) -> SourceConfig:
+def _source(
+    source_id: str = "alpha",
+    feed_url: str | None = None,
+    language: str = "pt-PT",
+) -> SourceConfig:
     return SourceConfig(
         id=source_id,
         name=f"Fonte {source_id}",
         domain=f"{source_id}.example",
         feed_url=feed_url or f"https://{source_id}.example/feed.xml",
-        language="pt-PT",
+        language=language,
         homepage=f"https://{source_id}.example",
         default_topics=("Sociedade",),
         license_notes="Teste",
@@ -86,6 +92,28 @@ def test_classification_ignores_late_wordpress_tags() -> None:
 def test_classification_falls_back_to_source_default() -> None:
     topics = classify_topics("Título sem palavras-chave", "", "", (), _source("eco"))
     assert topics == ("Sociedade",)
+
+
+def test_same_title_in_different_languages_does_not_merge_clusters(database) -> None:
+    pt_source = _source("alpha")
+    fr_source = _source("fr-source", language="fr-FR")
+
+    def item(language: str) -> FeedItem:
+        return FeedItem(
+            canonical_url=f"https://{language}.example/energy",
+            title="Europe agrees clean energy deal",
+            summary="Summary.",
+            published_at=NOW,
+            topics=("Mundo",),
+            reading_minutes=2,
+            language=language,
+        )
+
+    store_items(database, pt_source, [item("en-GB")], NOW)
+    store_items(database, fr_source, [item("fr-FR")], NOW)
+    leads = database.lead_rows(NOW)
+    assert len(leads) == 2
+    assert {row["language"] for row in leads} == {"en-GB", "fr-FR"}
 
 
 def test_title_similarity_clusters_same_event() -> None:

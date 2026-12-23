@@ -240,3 +240,87 @@ class Eyebrow extends StatelessWidget {
     );
   }
 }
+
+/// A compact language menu for the home header and desktop sidebar.
+class LanguageMenuButton extends StatelessWidget {
+  const LanguageMenuButton({
+    super.key,
+    required this.languageCode,
+    required this.onSelected,
+  });
+
+  final String languageCode;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final name = FarolStrings.languageNames[languageCode] ?? languageCode;
+    return PopupMenuButton<String>(
+      tooltip: context.l10n.t('language_title'),
+      initialValue: languageCode,
+      onSelected: onSelected,
+      position: PopupMenuPosition.under,
+      itemBuilder: (context) => [
+        for (final code in FarolStrings.supportedCodes)
+          PopupMenuItem<String>(
+            value: code,
+            height: 42,
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 24,
+                  child: code == languageCode
+                      ? Icon(
+                          Icons.check_rounded,
+                          size: 18,
+                          color: scheme.primary,
+                        )
+                      : null,
+                ),
+                Text(
+                  FarolStrings.languageNames[code] ?? code,
+                  style: TextStyle(
+                    fontWeight: code == languageCode
+                        ? FontWeight.w700
+                        : FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.language_rounded,
+              size: 16,
+              color: scheme.onSurfaceVariant,
+            ),
+            const SizedBox(width: 6),
+            Text(
+              name,
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(width: 2),
+            Icon(
+              Icons.expand_more_rounded,
+              size: 16,
+              color: scheme.onSurfaceVariant,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
