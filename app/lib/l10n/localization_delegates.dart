@@ -1,3 +1,8 @@
+// Flutter 3.47+ deprecates these SDK-localization APIs in favour of the
+// standalone material_ui/cupertino_ui packages, while the local validation
+// SDK (3.44.x) predates that split. Keep one implementation for both lines.
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/cupertino.dart' show CupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart';
 
