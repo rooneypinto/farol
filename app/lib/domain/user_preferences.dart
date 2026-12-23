@@ -12,11 +12,15 @@ class UserPreferences {
   factory UserPreferences.defaults() => const UserPreferences(
     topics: {
       'Mundo',
-      'Tecnologia',
+      'Política',
       'Economia',
+      'Tecnologia',
       'Ciência',
-      'Cultura',
+      'Saúde',
       'Ambiente',
+      'Cultura',
+      'Sociedade',
+      'Desporto',
     },
     mutedSourceIds: {},
     speechRate: 0.5,

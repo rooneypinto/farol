@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Beta Diário</title>
+    <link>https://beta.example</link>
+    <description>Feed de teste</description>
+    <item>
+      <title>Governo aprova Orçamento para a energia e clima</title>
+      <link>https://beta.example/orcamento-energia</link>
+      <description>O parlamento discute o pacote energético na próxima semana.</description>
+      <pubDate>Wed, 23 Dec 2026 13:30:00 GMT</pubDate>
+      <category>Economia</category>
+    </item>
+    <item>
+      <title>Novo robô doméstico chega a Portugal</title>
+      <link>https://beta.example/robo</link>
+      <description>O aparelho promete ajudar nas tarefas da casa.</description>
+      <pubDate>Wed, 23 Dec 2026 13:00:00 GMT</pubDate>
+      <category>Tecnologia</category>
+    </item>
+  </channel>
+</rss>

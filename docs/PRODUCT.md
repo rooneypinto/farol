@@ -48,6 +48,10 @@ language-agnostic and additional locales are welcome.
 ## MVP scope (current)
 
 - Demo briefing with seven stories and seven fictional outlets.
+- M1 reference API: real public RSS ingestion (5 pt-PT sources),
+  canonical-URL dedupe, lexical story clusters, ranking and source health.
+- Flutter API repository with demo fallback; live stories are labelled
+  "Não avaliado" until the M2 trust pipeline exists.
 - Ranking by selected topics, risk/corroboration and freshness.
 - Preferences persisted locally: topics, muted sources, voice speed and
   theme.

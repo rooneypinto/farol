@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Legacy</title>
+    <link>https://legacy.example</link>
+    <description>Feed com <![CDATA[<tags>]]> no título</description>
+    <item>
+      <title><![CDATA[F%C3%A9rias]]></title>
+      <link>https://legacy.example/ferias</link>
+      <description>Sem data; usa o instante da recolha.</description>
+    </item>
+  </channel>
+</rss>

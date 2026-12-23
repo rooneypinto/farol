@@ -23,12 +23,15 @@ dispositivo.
 Um único código Flutter para **iOS, Android, macOS e Windows**.
 
 > [!IMPORTANT]
-> **Estado honesto.** Este repositório é um **protótipo de produto** polido e
-> totalmente testável, mas funciona offline com conteúdo de demonstração
-> claramente identificado. Ainda não tem recolha de notícias reais, nem
-> fact-checking real, nem backend de produção. Todas as fontes, histórias e
-> fact-checks são fictícios e usam domínios `.example` reservados. Os próximos
-> passos estão no [roteiro](docs/ROADMAP.md).
+> **Estado honesto.** O repositório tem agora duas partes: um cliente Flutter
+> polido (M0) e uma **API de referência para recolha RSS + briefing** (M1). A
+> app corre com conteúdo de demonstração fictício, ou com notícias reais quando
+> compilada com `--dart-define=FAROL_API_BASE_URL=http://127.0.0.1:8000`.
+> Nas histórias reais o estado é explicitamente **"Não avaliado"**: o pipeline
+> de confiança (cruzamento com fact-checks, risco calibrado) ainda é M2. Não
+> há implantação de produção. Todas as fontes, histórias e fact-checks da demo
+> são fictícios e usam domínios `.example` reservados. Ver o
+> [roteiro](docs/ROADMAP.md).
 
 ![Farol no desktop](docs/assets/screenshots/desktop.png)
 
@@ -46,9 +49,9 @@ uma pontuação opaca. O Farol segue outro caminho:
 - **Procedência desde o primeiro ecrã.** Fonte, domínio, data e ligação ao
   artigo original sempre à vista.
 - **Evidência antes de veredicto.** Cada história tem um sinal de risco
-  explicável (`Risco baixo`, `Incerto` ou `Risco elevado`) com os factos que
-  conhecemos, os que faltam e a data da avaliação. Nunca é apresentado como
-  uma máquina da verdade.
+  explicável (`Risco baixo`, `Incerto`, `Risco elevado` ou `Não avaliado`) com
+  os factos que conhecemos, os que faltam e a data da avaliação. Nunca é
+  apresentado como uma máquina da verdade.
 - **O áudio é parte central.** Ouça o resumo do dia ou um artigo, com controlo
   de velocidade, usando text-to-speech do próprio dispositivo. Nenhum áudio
   sai do aparelho.
@@ -66,9 +69,12 @@ uma pontuação opaca. O Farol segue outro caminho:
 | Preferências: temas, fontes excluídas, velocidade da voz, tema claro/escuro/sistema | ✅ (guarda local) |
 | Text-to-speech nativo: briefing, artigos, pausa/retomar/parar | ✅ (`flutter_tts`) |
 | Repositório de demonstração claramente fictício | ✅ |
-| Testes automáticos (domínio, estado, widgets móvel e desktop) | ✅ 14 testes |
+| Recolha RSS real de 5 fontes públicas pt-PT, deduplicação por URL canónica e clusters lexicais | ✅ API de referência |
+| Serviço FastAPI: briefing rankeado, detalhe, fontes, saúde das fontes, confiança `unassessed` | ✅ 14 testes de API |
+| Repositório HTTP Flutter com fallback automático para demo identificada | ✅ (`--dart-define=FAROL_API_BASE_URL=…`) |
+| Testes Flutter (domínio, estado, parsing de API, widgets móvel e desktop) | ✅ 19 testes |
 | Marca: ícone original, tipografia editorial, temas claro/escuro | ✅ |
-| Notícias reais, contas, notificações, pipeline de confiança real | ⏳ [Roteiro](docs/ROADMAP.md) |
+| Pipeline de confiança real (fact-checks, risco calibrado), contas, notificações | ⏳ [Roteiro](docs/ROADMAP.md) |
 | Publicação nas lojas e instaladores | ⏳ [Roteiro](docs/ROADMAP.md) |
 
 ## Arranque rápido
@@ -102,27 +108,68 @@ Experimente **Ouvir briefing** no cartão principal, ou abra uma história e use
 o botão **Ouvir** na barra inferior. O feed, as fontes e os fact-checks são
 fictícios; a etiqueta `DEMO` está sempre visível.
 
+### Correr com notícias reais (API de referência M1)
+
+Requer Python 3.11+. Detalhes de fontes, agendamento e endpoints em
+[services/api/README.md](services/api/README.md).
+
+```bash
+# Terminal 1 — recolher os feeds RSS públicos e iniciar a API
+cd services/api
+python3.11 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+python -m farol_api.ingest
+uvicorn farol_api.main:create_app --factory --host 127.0.0.1 --port 8000
+
+# Terminal 2 — apontar a app Flutter à API
+cd app
+flutter run --dart-define=FAROL_API_BASE_URL=http://127.0.0.1:8000
+```
+
+O emulador Android acede ao anfitrião em `http://10.0.2.2:8000`; em
+dispositivos físicos use um endereço da rede local ou um túnel HTTPS. HTTP
+local só é permitido em compilações de debug. Sem o dart-define a app usa a
+demo; se a API configurada estiver inacessível, cai para a demo e mantém a
+etiqueta `DEMO` visível.
+
+Verificações da API:
+
+```bash
+cd services/api
+ruff check .
+ruff format --check .
+python -m pytest
+```
+
+![Farol com notícias reais dos feeds RSS](docs/assets/screenshots/desktop-live.png)
+
+*Dados reais M1 através da API de referência: histórias de feeds RSS públicos
+etiquetadas "Não avaliado" porque o pipeline de confiança ainda é M2.*
+
 ## Arquitetura em resumo
 
 ```
-┌────────────────────────── App Flutter ───────────────────────────┐
-│  Apresentação   briefing · artigo · preferências                  │
-│  Estado         FarolAppState (ChangeNotifier)                    │
-│  Domínio        modelos · regras de ranking · preferências        │
-│  Dados          BriefingRepository → repo demo (futura API)       │
-│  Serviços       SpeechService → TTS nativo · shared_preferences   │
-└───────────────────────────────────────────────────────────────────┘
-                              │ futuro
-                              ▼
-        Workers de recolha → deduplicação / clusters de histórias
-        Pipeline de confiança (APIs de fact-check, corroboração, reputação)
-        API + Postgres/pgvector → briefing diário por utilizador
+┌───────────────────────────── App Flutter ──────────────────────────┐
+│  Apresentação   briefing · artigo · preferências                   │
+│  Estado         FarolAppState (ChangeNotifier)                     │
+│  Domínio        modelos · regras de ranking · preferências         │
+│  Dados          BriefingRepository → API → fallback demo           │
+│  Serviços       SpeechService → TTS nativo · shared_preferences    │
+└────────────────────────────────────────────────────────────────────┘
+                         │ GET /v1/briefings/today
+                         ▼
+┌──────────────── services/api — referência M1 ──────────────────────┐
+│  FastAPI · SQLite · httpx · feedparser                             │
+│  feeds RSS públicos → normalizar → dedupe URL → clusters           │
+│  ranking por temas, atualidade e corroboração                      │
+│  confiança: unassessed / unverified (pipeline M2 pendente)         │
+└────────────────────────────────────────────────────────────────────┘
 ```
 
-O cliente foi construído atrás de fronteiras (`BriefingRepository`,
-`PreferencesStore`, `SpeechService`) para que notícias reais e um pipeline de
-confiança alojado possam entrar sem reescrever a UI. O plano completo, com o
-contrato de API proposto, está em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+O cliente está construído atrás de fronteiras (`BriefingRepository`,
+`PreferencesStore`, `SpeechService`), o que permite o repositório HTTP M1 e o
+fallback demo coexisterem sem alterar a UI. O plano completo, com o contrato
+de API de produção, está em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ### Estrutura do projeto
 
@@ -131,7 +178,7 @@ farol/
 ├── app/                      Aplicação Flutter (todas as plataformas)
 │   ├── lib/
 │   │   ├── core/             tema, etiquetas e datas
-│   │   ├── data/             repositório demo, preferências
+│   │   ├── data/             repositórios API + demo, preferências
 │   │   ├── domain/           modelos, ranking, preferências, portas
 │   │   ├── services/         serviço de TTS nativo
 │   │   ├── state/            estado da aplicação e casos de uso
@@ -139,6 +186,7 @@ farol/
 │   ├── assets/               fontes (OFL), ícones da marca
 │   └── test/                 testes unitários e de widgets
 ├── docs/                     produto, arquitetura, confiança, privacidade, roteiro
+├── services/api/             recolha RSS + serviço FastAPI de referência (M1)
 ├── tools/                    gerador dos ícones da marca
 └── .github/                  CI, modelos de issues e PRs
 ```
@@ -150,6 +198,7 @@ avaliação futura:
 
 | Sinal de risco | Significado no produto | Exemplo na demo |
 |---|---|---|
+| `Não avaliado` | História real M1 ainda sem avaliação de confiança — neutro, nunca um julgamento | notícias RSS reais |
 | `Risco baixo` | Factos centrais confirmados por várias redações independentes e/ou documentos oficiais | acordo energético europeu |
 | `Incerto` | A fonte existe mas falta verificação independente, ou é um rumor/pré-publicação | app de resumos com IA |
 | `Risco elevado` | Uma alegação central é contestada por fact-checkers, ou assenta em publicações anónimas e linguagem sensacionalista | vídeo viral sobre o gelo do Ártico |
@@ -164,8 +213,11 @@ avaliação e ética em [docs/TRUST_MODEL.md](docs/TRUST_MODEL.md).
 
 - **M0 — Protótipo open-source** ✅: app nas quatro plataformas, procedência,
   painel de confiança, preferências, TTS, testes, CI e documentação.
-- **M1 — Notícias reais**: recolha licenciada, normalização, deduplicação e
-  clusters de histórias.
+- **M1 — Notícias reais e API de referência** 🟡: recolha RSS pública de 5
+  fontes pt-PT, normalização, deduplicação por URL canónica, clusters lexicais,
+  ranking, saúde das fontes, repositório HTTP Flutter com fallback e 14 testes
+  de API. Falta: adaptador Postgres/pgvector, API de notícias licenciada,
+  painel de saúde das fontes e endurecimento para produção.
 - **M2 — Camada de confiança**: cruzamento com fact-checks, corroboração,
   reputação de fontes, revisão humana e metodologia pública.
 - **M3 — Áudio e briefing**: notificação diária, fila do briefing em áudio,

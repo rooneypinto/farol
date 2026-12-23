@@ -122,8 +122,7 @@ class PreferencesPage extends StatelessWidget {
                                               const SizedBox(height: 2),
                                               Text(
                                                 '${sources[i].domain} · '
-                                                'reputação '
-                                                '${sources[i].reputation}/100',
+                                                '${sources[i].reputation == null ? 'reputação não avaliada' : 'reputação ${sources[i].reputation}/100'}',
                                                 style: theme.textTheme.bodySmall
                                                     ?.copyWith(fontSize: 11.5),
                                               ),

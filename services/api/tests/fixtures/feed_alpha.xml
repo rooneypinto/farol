@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Alpha Notícias</title>
+    <link>https://alpha.example</link>
+    <description>Feed de teste</description>
+    <item>
+      <title>Governo aprova orçamento para a energia</title>
+      <link>https://alpha.example/energia?utm_source=newsletter&amp;id=7</link>
+      <description><![CDATA[<p>O <strong>governo</strong> aprovou o novo orçamento para a energia. O texto segue agora para o parlamento.</p>]]></description>
+      <pubDate>Wed, 23 Dec 2026 14:00:00 GMT</pubDate>
+      <category>Economia</category>
+      <category>Política</category>
+      <content:encoded><![CDATA[<p>O governo aprovou hoje o novo orçamento para a energia depois de semanas de negociações com os parceiros sociais. O diploma inclui apoios à eficiência energética, medidas para famílias e empresas e um reforço do investimento em redes elétricas. O texto final segue agora para votação no parlamento, onde a maioria ainda não garantiu apoio suficiente para todas as propostas. Os partidos da oposição anunciaram que vão apresentar alterações aoarticulado, sobretudo nas regras de acesso aos apoios e nos prazos de execução. Associações empresariais pediram previsibilidade e criticaram o atraso na publicação das tabelas de retribuição. Para o sector das renováveis, a principal dúvida está no financiamento dos projectos de grande escala, que dependem de licenças ambientais e de ligação à rede. O executivo promete um calendário detalhado até ao final do próximo mês, mas não apresentou ainda números definitivos sobre o impacto na factura dos consumidores. Especialistas ouvidos esta semana consideram que o custo das medidas só será conhecido depois da publicação dos regulamentos. Entretanto, as empresas continuam a aguardar instruções para submeter candidaturas. A discussão pública deverá prolongar-se pelas próximas semanas.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Governo aprova orçamento para a energia (atualização)</title>
+      <link>https://www.alpha.example/energia?id=7&amp;utm_medium=social</link>
+      <description>Atualização do mesmo artigo.</description>
+      <pubDate>Wed, 23 Dec 2026 14:05:00 GMT</pubDate>
+      <category>Economia</category>
+    </item>
+    <item>
+      <title>Estudo revela nova espécie de peixe no Algarve</title>
+      <link>https://alpha.example/peixe</link>
+      <description><![CDATA[<p>Uma equipa da <em>Universidade</em> descreveu uma nova espécie em águas profundas.</p>]]></description>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Ciência</category>
+    </item>
+    <item>
+      <title>Notícia demasiado antiga para o briefing</title>
+      <link>https://alpha.example/antiga</link>
+      <description>Deve ser ignorada por antiguidade.</description>
+      <pubDate>Mon, 01 Dec 2026 10:00:00 GMT</pubDate>
+      <category>Mundo</category>
+    </item>
+  </channel>
+</rss>

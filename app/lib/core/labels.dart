@@ -55,6 +55,7 @@ class Labels {
     RiskLevel.low => 'Risco baixo',
     RiskLevel.uncertain => 'Incerto',
     RiskLevel.high => 'Risco elevado',
+    RiskLevel.unassessed => 'Não avaliado',
   };
 
   static String status(FactCheckStatus status) => switch (status) {

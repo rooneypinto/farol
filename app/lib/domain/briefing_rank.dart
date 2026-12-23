@@ -58,6 +58,9 @@ class BriefingRank {
         value += 0.5;
       case RiskLevel.high:
         value -= 2.0;
+      case RiskLevel.unassessed:
+        // M1 live stories have no trust assessment yet; stay neutral.
+        value += 0.0;
     }
     value += story.verification.corroboratingSources.clamp(0, 8) * 0.25;
 

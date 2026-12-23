@@ -28,54 +28,63 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final wide = constraints.maxWidth >= 1080;
-        final pages = IndexedStack(
-          index: _index,
-          children: [
-            BriefingPage(
-              state: widget.state,
-              wide: wide,
-              onOpenPreferences: _openPreferences,
-            ),
-            PreferencesPage(state: widget.state, showBrand: !wide),
-          ],
-        );
-
-        if (wide) {
-          return Scaffold(
-            body: Row(
+    return ListenableBuilder(
+      listenable: widget.state,
+      builder: (context, _) {
+        return LayoutBuilder(
+          builder: (context, constraints) {
+            final wide = constraints.maxWidth >= 1080;
+            final pages = IndexedStack(
+              index: _index,
               children: [
-                _SideNav(selectedIndex: _index, onSelected: _select),
-                VerticalDivider(
-                  width: 1,
-                  color: scheme.outlineVariant.withValues(alpha: 0.5),
+                BriefingPage(
+                  state: widget.state,
+                  wide: wide,
+                  onOpenPreferences: _openPreferences,
                 ),
-                Expanded(child: pages),
+                PreferencesPage(state: widget.state, showBrand: !wide),
               ],
-            ),
-          );
-        }
+            );
 
-        return Scaffold(
-          body: pages,
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: _index,
-            onDestinationSelected: _select,
-            destinations: const [
-              NavigationDestination(
-                icon: Icon(Icons.wb_sunny_outlined),
-                selectedIcon: Icon(Icons.wb_sunny_rounded),
-                label: 'Hoje',
+            if (wide) {
+              return Scaffold(
+                body: Row(
+                  children: [
+                    _SideNav(
+                      selectedIndex: _index,
+                      onSelected: _select,
+                      isDemoMode: widget.state.isDemoMode,
+                    ),
+                    VerticalDivider(
+                      width: 1,
+                      color: scheme.outlineVariant.withValues(alpha: 0.5),
+                    ),
+                    Expanded(child: pages),
+                  ],
+                ),
+              );
+            }
+
+            return Scaffold(
+              body: pages,
+              bottomNavigationBar: NavigationBar(
+                selectedIndex: _index,
+                onDestinationSelected: _select,
+                destinations: const [
+                  NavigationDestination(
+                    icon: Icon(Icons.wb_sunny_outlined),
+                    selectedIcon: Icon(Icons.wb_sunny_rounded),
+                    label: 'Hoje',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.tune_outlined),
+                    selectedIcon: Icon(Icons.tune_rounded),
+                    label: 'Preferências',
+                  ),
+                ],
               ),
-              NavigationDestination(
-                icon: Icon(Icons.tune_outlined),
-                selectedIcon: Icon(Icons.tune_rounded),
-                label: 'Preferências',
-              ),
-            ],
-          ),
+            );
+          },
         );
       },
     );
@@ -83,10 +92,15 @@ class _HomeShellState extends State<HomeShell> {
 }
 
 class _SideNav extends StatelessWidget {
-  const _SideNav({required this.selectedIndex, required this.onSelected});
+  const _SideNav({
+    required this.selectedIndex,
+    required this.onSelected,
+    required this.isDemoMode,
+  });
 
   final int selectedIndex;
   final ValueChanged<int> onSelected;
+  final bool isDemoMode;
 
   @override
   Widget build(BuildContext context) {
@@ -125,12 +139,22 @@ class _SideNav extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const DemoPill(),
-                    const SizedBox(height: 10),
-                    Text(
-                      'Protótipo open-source.\nDados de demonstração.',
-                      style: theme.textTheme.bodySmall?.copyWith(fontSize: 11),
-                    ),
+                    if (isDemoMode) ...[
+                      const DemoPill(),
+                      const SizedBox(height: 10),
+                      Text(
+                        'Protótipo open-source.\nDados de demonstração.',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontSize: 11,
+                        ),
+                      ),
+                    ] else
+                      Text(
+                        'M1 · feeds RSS públicos.\nSem verificação automática.',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontSize: 11,
+                        ),
+                      ),
                   ],
                 ),
               ),

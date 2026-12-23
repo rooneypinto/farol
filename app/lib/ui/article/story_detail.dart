@@ -45,7 +45,7 @@ class StoryDetail extends StatelessWidget {
                         Eyebrow(story.topics.first, color: scheme.primary),
                         for (final topic in story.topics.skip(1))
                           Eyebrow('· $topic'),
-                        const DemoPill(),
+                        if (state.isDemoMode) const DemoPill(),
                       ],
                     ),
                     const SizedBox(height: 16),
@@ -133,9 +133,15 @@ class StoryDetail extends StatelessWidget {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'Conteúdo de demonstração. Fontes, histórias e '
-                            'fact-checks são fictícios e usam domínios '
-                            '.example reservados para documentação.',
+                            state.isDemoMode
+                                ? 'Conteúdo de demonstração. Fontes, histórias '
+                                      'e fact-checks são fictícios e usam '
+                                      'domínios .example reservados para '
+                                      'documentação.'
+                                : 'Título e resumo recolhidos automaticamente '
+                                      'do feed público do editor. O artigo '
+                                      'completo pertence ao editor; abra a '
+                                      'fonte para ler.',
                             style: theme.textTheme.bodySmall,
                           ),
                         ),

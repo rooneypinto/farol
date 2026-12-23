@@ -5,6 +5,35 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-23
+
+### Added
+
+- Reference M1 backend in `services/api`: FastAPI + SQLite + httpx +
+  feedparser ingestion of five public pt-PT RSS feeds.
+- Idempotent ingestion CLI with conditional requests (ETag/Last-Modified),
+  canonical URL deduplication, lexical story clusters, topic classification,
+  72-hour briefing window, ranking and per-source health state.
+- API endpoints: `/healthz`, `/v1/briefings/today`, `/v1/stories/{id}`,
+  `/v1/sources`, `/v1/health/sources` with camelCase JSON.
+- Flutter `ApiBriefingRepository` and `FallbackBriefingRepository`; build with
+  `--dart-define=FAROL_API_BASE_URL=...` to use real stories, with automatic
+  fallback to labelled demo content.
+- Neutral `RiskLevel.unassessed` ("Não avaliado") for live M1 stories, with
+  `status: unverified` and evidence explaining the lack of verification.
+- Source reputation is nullable for unassessed live outlets.
+- 14 Python API tests and 19 Flutter tests; CI now runs Flutter and API jobs.
+- Android INTERNET permission, debug-only cleartext for local API testing,
+  macOS network-client entitlement and iOS local-networking ATS allowance.
+- Roadmap, architecture, trust model, privacy and API documentation updated
+  with honest M1 status and remaining production work.
+
+### Notes
+
+- No trust scoring, fact-check matching or LLM classification yet (M2).
+- M1 clustering is lexical, not semantic embeddings; storage is SQLite rather
+  than Postgres/pgvector. Both are explicit roadmap items.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added

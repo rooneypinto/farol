@@ -153,6 +153,16 @@ TrustPalette trustPalette(BuildContext context, RiskLevel risk) {
               foreground: Color(0xFFA43728),
               background: Color(0xFFF9E3DE),
             );
+    case RiskLevel.unassessed:
+      return dark
+          ? const TrustPalette(
+              foreground: Color(0xFFB7C4CC),
+              background: Color(0xFF24323A),
+            )
+          : const TrustPalette(
+              foreground: Color(0xFF52616B),
+              background: Color(0xFFE8EDF0),
+            );
   }
 }
 
@@ -180,6 +190,7 @@ class TrustBadge extends StatelessWidget {
             RiskLevel.low => Icons.verified_rounded,
             RiskLevel.uncertain => Icons.help_outline_rounded,
             RiskLevel.high => Icons.report_gmailerrorred_rounded,
+            RiskLevel.unassessed => Icons.horizontal_rule_rounded,
           };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
