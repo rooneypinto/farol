@@ -8,7 +8,11 @@ abstract interface class SpeechService {
   /// Called on the platform thread when speech finishes or fails.
   set onComplete(void Function()? callback);
 
-  Future<void> speak(String text, {required double rate});
+  Future<void> speak(
+    String text, {
+    required double rate,
+    required String languageCode,
+  });
   Future<void> pause();
   Future<void> resume();
   Future<void> stop();
@@ -22,6 +26,7 @@ class DeviceSpeechService implements SpeechService {
   bool _configured = false;
   String? _lastText;
   double _lastRate = 0.5;
+  String _lastLanguageCode = 'pt';
 
   @override
   set onComplete(void Function()? callback) {
@@ -34,17 +39,6 @@ class DeviceSpeechService implements SpeechService {
     await _tts.awaitSpeakCompletion(false);
     await _tts.setPitch(1.0);
     await _tts.setVolume(1.0);
-    try {
-      final available = await _tts.isLanguageAvailable('pt-PT');
-      if (available == true) {
-        await _tts.setLanguage('pt-PT');
-      } else {
-        await _tts.setLanguage('pt-BR');
-      }
-    } catch (_) {
-      // Some desktop engines reject language probing; the default voice is
-      // still usable, so do not block playback.
-    }
     _tts.setCompletionHandler(() {
       _onComplete?.call();
     });
@@ -53,12 +47,53 @@ class DeviceSpeechService implements SpeechService {
     });
   }
 
+  Future<void> _applyLanguage(String languageCode) async {
+    final primary = switch (languageCode) {
+      'pt' => 'pt-PT',
+      'en' => 'en-GB',
+      'fr' => 'fr-FR',
+      'es' => 'es-ES',
+      'de' => 'de-DE',
+      'lb' => 'lb-LU',
+      _ => 'en-GB',
+    };
+    final fallback = switch (languageCode) {
+      'pt' => 'pt-BR',
+      'en' => 'en-US',
+      'fr' => 'fr-CA',
+      'es' => 'es-MX',
+      'de' => 'de-AT',
+      'lb' => 'de-DE',
+      _ => 'en-US',
+    };
+    try {
+      final available = await _tts.isLanguageAvailable(primary);
+      if (available == true) {
+        await _tts.setLanguage(primary);
+        return;
+      }
+    } catch (_) {
+      // Some desktop engines reject language probing; try the fallback.
+    }
+    try {
+      await _tts.setLanguage(fallback);
+    } catch (_) {
+      // The default system voice remains usable if no locale matches.
+    }
+  }
+
   @override
-  Future<void> speak(String text, {required double rate}) async {
+  Future<void> speak(
+    String text, {
+    required double rate,
+    required String languageCode,
+  }) async {
     await _configure();
     _lastText = text;
     _lastRate = rate;
+    _lastLanguageCode = languageCode;
     await _tts.stop();
+    await _applyLanguage(languageCode);
     await _tts.setSpeechRate(rate);
     await _tts.speak(text);
   }
@@ -74,6 +109,7 @@ class DeviceSpeechService implements SpeechService {
     // platform channel wrapper and is tracked in the roadmap.
     final text = _lastText;
     if (text == null) return;
+    await _applyLanguage(_lastLanguageCode);
     await _tts.setSpeechRate(_lastRate);
     await _tts.speak(text);
   }

@@ -1,5 +1,7 @@
 import 'core/material.dart';
 import 'core/theme.dart';
+import 'l10n/farol_strings.dart';
+import 'l10n/localization_delegates.dart';
 import 'state/app_state.dart';
 import 'ui/home_shell.dart';
 import 'ui/widgets/farol_widgets.dart';
@@ -38,6 +40,9 @@ class _FarolAppState extends State<FarolApp> {
           theme: buildFarolTheme(Brightness.light),
           darkTheme: buildFarolTheme(Brightness.dark),
           themeMode: state.preferences.themeMode,
+          locale: Locale(state.languageCode),
+          supportedLocales: FarolStrings.supportedLocales,
+          localizationsDelegates: farolLocalizationsDelegates,
           home: state.isLoading
               ? const _SplashScreen()
               : HomeShell(state: state),
@@ -67,7 +72,7 @@ class _SplashScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'A preparar o seu briefing.',
+              context.l10n.t('boot_preparing'),
               style: theme.textTheme.bodySmall,
             ),
           ],

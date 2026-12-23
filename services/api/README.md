@@ -80,6 +80,21 @@ The command is idempotent: existing canonical URLs are skipped, conditional
 requests avoid re-downloading unchanged feeds, and the source health table is
 updated on every run. A failing source never stops the other sources.
 
+### Static briefing for the hosted PWA
+
+The GitHub Pages workflow builds the web app and calls the exporter so the
+site can serve the current briefing without a hosted API:
+
+```bash
+python -m farol_api.ingest
+python -m farol_api.static_export --output _site/app/v1/briefings/today
+```
+
+The output is the same camelCase `BriefingOut` payload as
+`GET /v1/briefings/today?limit=100`, written as JSON. The Pages workflow runs
+this on every deployment and on a three-hourly schedule. The web app uses
+`https://rooneypinto.github.io/farol/app/` as its base URL.
+
 ## API
 
 | Method | Path | Description |
@@ -164,11 +179,11 @@ ruff format --check .
 python -m pytest
 ```
 
-14 tests cover link canonicalisation, HTML cleaning, topic classification,
+15 tests cover link canonicalisation, HTML cleaning, topic classification,
 date handling, clustering, ETag/304 idempotency, source failures, ranking,
-API response shape, source health and 404s. Live network calls are mocked in
-CI; the maintainer also ran a real ingestion against the five feeds during
-development.
+API response shape, source health, 404s and the static briefing export. Live
+network calls are mocked in CI; the maintainer also ran a real ingestion
+against the five feeds during development.
 
 ## Known limitations (M1)
 

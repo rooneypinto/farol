@@ -1,25 +1,72 @@
 # Language and style guide
 
-Farol is a bilingual project: **European Portuguese (pt-PT)** is the language
-of the product and the website, while **English (en-GB)** is the language of
-the technical documentation and the primary README. Good language is part of
-the product quality — labels about trust and news must be precise, calm and
-easy to understand.
+Farol's app speaks **six languages** — the same set as its sibling projects:
+**Português (pt-PT), English (en-GB), Français (fr), Español (es), Deutsch (de)
+and Lëtzebuergesch (lb)**. European Portuguese remains the source language
+for product copy, the website and the Portuguese README; English (en-GB)
+remains the language of technical documentation. Good language is part of the
+product quality — labels about trust and news must be precise, calm and easy
+to understand in every language.
 
 ## Language matrix
 
 | Surface | Language | Notes |
 |---|---|---|
-| App interface and user-facing copy | European Portuguese (pt-PT) | `app/lib/core/labels.dart`, UI widgets, demo data, API trust copy |
+| App interface, demo data and voice scripts | pt-PT, en-GB, fr, es, de, lb | Source of truth: `app/lib/l10n/translations.dart`, `demo_translations.dart`, `farol_strings.dart` |
 | Primary README and technical docs | English (en-GB) | `README.md`, `docs/*.md`, `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md` |
 | Portuguese README | European Portuguese (pt-PT) | `README.pt.md` — full translation, not a summary |
 | Project website | European Portuguese (pt-PT) | `docs/index.html`; technical terms stay recognisable |
 | Code, identifiers, comments | English | Keep API field names in camelCase |
-| Additional app languages | Future | French, German, English and Portuguese variants are on the roadmap |
+| App language list | PT, EN, FR, ES, DE, LB | Same order as the sibling apps; do not add or rename one silently |
 
 Do not mix languages inside a sentence. English commands and identifiers may
 appear in Portuguese prose when they are literal values (for example
 `flutter run`, `--dart-define`, `unassessed`, `"Não avaliado"`).
+
+## The six app languages
+
+| Code | Display name | Address / tone | Notes |
+|---|---|---|---|
+| `pt` | Português | formal (“pode”, “escolha”) | European Portuguese source copy; fallback when the device language is not supported |
+| `en` | English | neutral “you” | British spelling in UI, e.g. “personalisation”, “prioritises” |
+| `fr` | Français | **vous** | Use French typographic spacing in prose; UI keeps a non-breaking space before `:` where practical |
+| `es` | Español | **tú** | Neutral Spanish; “Medio ambiente”, “Deporte”, “Ordenador” style terms avoided when a simpler label fits |
+| `de` | Deutsch | **Sie** | Formal address throughout; “Meldung” for a story, “Faktencheck” for a fact-check |
+| `lb` | Lëtzebuergesch | **du** | Everyday Luxembourgish, as used by the sibling apps; no machine-like word-for-word German |
+
+Rules for translators and reviewers:
+
+- Only translate the app's own copy. Real RSS titles, summaries and source
+  names stay in the publisher's language; never pretend they were translated.
+- The English map is the fallback when a key is missing. Every key, value and
+  `{placeholder}` must exist in all six maps; `app/test/l10n_test.dart`
+  enforces parity. Do not leave a string only in Portuguese or only in English.
+- Keep trust vocabulary calibrated in every language. “Não avaliado” becomes
+  “Not assessed”, “Non évalué”, “No evaluado”, “Nicht bewertet” and “Net
+  bewäert”. Do not upgrade a risk label to “false” or “true”.
+- The fictional demo stories and their evidence are translated too. Their
+  `.example` domains and proper source names stay unchanged.
+- For M1 live stories the API still returns Portuguese explanatory text. The
+  UI builds the unassessed summary and evidence locally from the structured
+  fields using the selected language; do not display the Portuguese API copy
+  to a non-Portuguese reader.
+- Dates, relative time, themes and voice-speed decimals are formatted per
+  language by `FarolStrings` (for example `0,5` in Portuguese/French/Spanish/
+  German/Luxembourgish and `0.5` in English).
+- The speech service asks for `pt-PT`, `en-GB`, `fr-FR`, `es-ES`, `de-DE` and
+  `lb-LU` in that order, then regional/German fallbacks. Note the fallback in
+  translations of the voice note when relevant; never claim a Luxembourgish
+  voice exists on a device that does not provide one.
+- Flutter provides framework strings for the first five languages but not for
+  Luxembourgish. `lib/l10n/localization_delegates.dart` therefore loads the
+  English Material/Widgets/Cupertino strings for `lb`; Farol's own copy is
+  fully Luxembourgish. Do not describe this as a missing translation.
+- The website is currently Portuguese only; the **app** is multilingual. A
+  translated website would be a separate task, not a reason to omit app copy.
+- `tools/check_language.py` checks Portuguese-facing files and en-GB spelling
+  in English Markdown; its Portuguese globs intentionally exclude the
+  multilingual string tables. Rely on the parity test and review for other
+  languages.
 
 ## European Portuguese (pt-PT)
 
@@ -96,6 +143,10 @@ Before opening a PR that changes text:
 - [ ] The language of the file matches the table above.
 - [ ] Portuguese uses pt-PT vocabulary, accents and agreement.
 - [ ] English uses en-GB spelling outside code.
+- [ ] New app copy exists in all six languages; `app/test/l10n_test.dart`
+      passes and no `{placeholder}` is missing.
+- [ ] Live RSS content was not translated and live trust copy is built
+      locally for non-Portuguese readers.
 - [ ] The Demo Data Notice still identifies fictional content and `.example`
       domains.
 - [ ] Trust labels and uncertainty language were not strengthened or weakened.

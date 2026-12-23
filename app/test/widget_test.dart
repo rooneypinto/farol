@@ -5,12 +5,17 @@ import 'package:farol/core/material.dart';
 import 'package:farol/data/api_briefing_repository.dart';
 import 'package:farol/data/demo_briefing_repository.dart';
 import 'package:farol/data/preferences_store.dart';
+import 'package:farol/domain/user_preferences.dart';
 import 'package:farol/state/app_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 import 'support/fakes.dart';
+
+MemoryPreferencesStore _ptStore() => MemoryPreferencesStore(
+  UserPreferences.defaults().copyWith(languageCode: 'pt'),
+);
 
 void main() {
   testWidgets('opens the daily briefing, shows provenance and reads aloud', (
@@ -24,7 +29,7 @@ void main() {
     final speech = FakeSpeechService();
     final state = FarolAppState(
       repository: DemoBriefingRepository(),
-      store: MemoryPreferencesStore(),
+      store: _ptStore(),
       speech: speech,
     );
 
@@ -61,7 +66,7 @@ void main() {
 
       final state = FarolAppState(
         repository: DemoBriefingRepository(),
-        store: MemoryPreferencesStore(),
+        store: _ptStore(),
         speech: FakeSpeechService(),
       );
 
@@ -89,7 +94,7 @@ void main() {
 
     final state = FarolAppState(
       repository: DemoBriefingRepository(),
-      store: MemoryPreferencesStore(),
+      store: _ptStore(),
       speech: FakeSpeechService(),
     );
 
@@ -168,7 +173,7 @@ void main() {
           ),
         ),
       ),
-      store: MemoryPreferencesStore(),
+      store: _ptStore(),
       speech: FakeSpeechService(),
     );
 
@@ -179,5 +184,34 @@ void main() {
     expect(find.text('História real de teste'), findsOneWidget);
     expect(find.text('Não avaliado'), findsOneWidget);
     expect(state.isDemoMode, isFalse);
+  });
+
+  testWidgets('preferences language chips switch the whole interface', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1290, 2796);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final state = FarolAppState(
+      repository: DemoBriefingRepository(),
+      store: _ptStore(),
+      speech: FakeSpeechService(),
+    );
+
+    await tester.pumpWidget(FarolApp(state: state));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Preferências'));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Français'));
+    await tester.tap(find.text('Français'));
+    await tester.pumpAndSettle();
+
+    expect(state.languageCode, 'fr');
+    expect(state.preferences.languageCode, 'fr');
+    expect(find.text('Un briefing\nà votre mesure.'), findsOneWidget);
+    expect(find.text('Préférences'), findsOneWidget);
   });
 }

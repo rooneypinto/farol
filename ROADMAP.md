@@ -14,8 +14,11 @@ this is an open-source project and priorities are discussed in issues.
 - Story detail with provenance, trust panel, evidence, original-source link
   and on-device TTS.
 - Preferences (topics, muted sources, voice rate, appearance) stored locally.
+- Six-language interface and translated demo content (pt-PT, en-GB, fr, es,
+  de, lb), language preference and matching on-device voice scripts.
 - Responsive mobile and desktop layouts.
-- Unit, state and widget tests plus CI and documentation (20 Flutter tests
+- Installable PWA shell with manifest, icons and service worker.
+- Unit, state and widget tests plus CI and documentation (26 Flutter tests
   after the M1 integration).
 
 **Acceptance**: `flutter analyze` clean, `flutter test` green, app runs on a
@@ -42,8 +45,10 @@ supported local target and shows the demo end to end.
   "Não avaliado".
 - Source health state (last status/error/items/new, ETag/Last-Modified
   conditional requests) and per-source failure isolation.
-- 14 API tests plus expanded Flutter tests; CI now has Flutter and Python
+- 15 API tests plus expanded Flutter tests; CI now has Flutter and Python
   jobs.
+- Static M1 briefing export (`farol-export-static`) consumed by the hosted
+  PWA; GitHub Pages workflow refreshes it every three hours.
 
 **Remaining for production**
 
@@ -81,7 +86,6 @@ and measured before real-world deployment.
   lock-screen controls via `audio_service`.
 - Saved stories/offline reading.
 - Optional higher-quality cloud voices with cached audio and clear consent.
-- Internationalisation (Portuguese variants, French, German, English).
 
 **Acceptance**: background audio keeps playing with screen locked; voice
 settings persist; offline demo and saved stories work; no autoplay.
@@ -96,15 +100,22 @@ settings persist; offline demo and saved stories work; no autoplay.
 - Public methodology, incident/correction policy and monthly metrics.
 - Community governance: maintainers, review paths, release checklist.
 
+**Available now (pre-release):** installable PWA at
+<https://rooneypinto.github.io/farol/app/>, plus unsigned
+`Farol-android.apk`, `Farol-windows-x64.zip` and
+`Farol-macos-universal.zip` with `SHA256SUMS.txt` from the Release workflow.
+Signed store builds and notarised installers remain the remaining M4 work.
+
 **Acceptance**: signed builds for all four platforms, store policies met,
 privacy docs updated, release notes published.
 
 ## Good first issues
 
-- Add Portuguese pluralisation/date formatting tests.
+- Add per-language pluralisation edge-case tests for larger counts.
 - Improve TTS pause/resume fidelity with a platform channel wrapper.
 - Add a widget test for the empty state and dark theme.
-- Localise UI strings into a proper ARB/`gen_l10n` setup.
+- Migrate the custom six-language string tables to ARB/`gen_l10n` while
+  keeping the key/placeholder parity test.
 - Add a "copy source link" action and keyboard shortcuts on desktop.
 - Improve icon generator or add SVG brand marks.
 - Write an ADR for the future trust API.

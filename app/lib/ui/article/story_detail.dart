@@ -1,8 +1,58 @@
-import '../../core/labels.dart';
 import '../../core/material.dart';
 import '../../domain/models.dart';
+import '../../l10n/farol_strings.dart';
 import '../../state/app_state.dart';
 import '../widgets/farol_widgets.dart';
+
+bool _needsLiveLocalization(Story story, bool isDemoMode) {
+  return !isDemoMode &&
+      story.verification.risk == RiskLevel.unassessed &&
+      story.verification.status == FactCheckStatus.unverified;
+}
+
+String _verificationSummary(
+  BuildContext context,
+  Story story,
+  bool isDemoMode,
+) {
+  return _needsLiveLocalization(story, isDemoMode)
+      ? context.l10n.t('live_verification_summary')
+      : story.verification.summary;
+}
+
+List<EvidenceItem> _verificationEvidence(
+  BuildContext context,
+  Story story,
+  bool isDemoMode,
+) {
+  if (!_needsLiveLocalization(story, isDemoMode)) {
+    return story.verification.evidence;
+  }
+  final s = context.l10n;
+  final items = [
+    EvidenceItem(
+      label: s.t('live_evidence_source'),
+      detail: s.t('live_evidence_source_detail', {
+        'name': story.source.name,
+        'domain': story.source.domain,
+      }),
+    ),
+    EvidenceItem(
+      label: s.t('live_evidence_no_check'),
+      detail: s.t('live_evidence_no_check_detail'),
+    ),
+  ];
+  final count = story.verification.corroboratingSources;
+  if (count > 1) {
+    items.add(
+      EvidenceItem(
+        label: s.t('live_evidence_corroboration', {'count': '$count'}),
+        detail: s.t('live_evidence_corroboration_detail'),
+      ),
+    );
+  }
+  return items;
+}
 
 /// Full reading view shared by the desktop two-pane layout and the mobile route.
 class StoryDetail extends StatelessWidget {
@@ -15,7 +65,7 @@ class StoryDetail extends StatelessWidget {
     final ok = await state.openExternal(url);
     if (!ok && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Não foi possível abrir a ligação.')),
+        SnackBar(content: Text(context.l10n.t('open_link_error'))),
       );
     }
   }
@@ -25,6 +75,7 @@ class StoryDetail extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final report = story.verification;
+    final s = context.l10n;
 
     return Column(
       children: [
@@ -42,9 +93,12 @@ class StoryDetail extends StatelessWidget {
                       runSpacing: 8,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        Eyebrow(story.topics.first, color: scheme.primary),
+                        Eyebrow(
+                          s.topicLabel(story.topics.first),
+                          color: scheme.primary,
+                        ),
                         for (final topic in story.topics.skip(1))
-                          Eyebrow('· $topic'),
+                          Eyebrow('· ${s.topicLabel(topic)}'),
                         if (state.isDemoMode) const DemoPill(),
                       ],
                     ),
@@ -85,7 +139,7 @@ class StoryDetail extends StatelessWidget {
                               const SizedBox(height: 2),
                               Text(
                                 '${story.source.domain} · '
-                                '${Labels.relativeTime(story.publishedAt)}',
+                                '${s.relativeTime(story.publishedAt)}',
                                 style: theme.textTheme.bodySmall,
                               ),
                             ],
@@ -105,8 +159,8 @@ class StoryDetail extends StatelessWidget {
                           isOpinion: story.isOpinion,
                         ),
                         Text(
-                          '${Labels.readTime(story.readingMinutes)} · '
-                          '${Labels.status(report.status)}',
+                          '${s.readTime(story.readingMinutes)} · '
+                          '${s.statusLabel(report.status)}',
                           style: theme.textTheme.bodySmall,
                         ),
                       ],
@@ -119,7 +173,7 @@ class StoryDetail extends StatelessWidget {
                     OutlinedButton.icon(
                       onPressed: () => _open(context, story.url),
                       icon: const Icon(Icons.open_in_new_rounded, size: 17),
-                      label: const Text('Ler na fonte original'),
+                      label: Text(s.t('read_source')),
                     ),
                     const SizedBox(height: 18),
                     Row(
@@ -133,15 +187,7 @@ class StoryDetail extends StatelessWidget {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            state.isDemoMode
-                                ? 'Conteúdo de demonstração. Fontes, histórias '
-                                      'e fact-checks são fictícios e usam '
-                                      'domínios .example reservados para '
-                                      'documentação.'
-                                : 'Título e resumo recolhidos automaticamente '
-                                      'do feed público do editor. O artigo '
-                                      'completo pertence ao editor; abra a '
-                                      'fonte para ler.',
+                            s.t(state.isDemoMode ? 'demo_note' : 'live_note'),
                             style: theme.textTheme.bodySmall,
                           ),
                         ),
@@ -169,7 +215,7 @@ class _TrustPanel extends StatelessWidget {
     final ok = await state.openExternal(url);
     if (!ok && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Não foi possível abrir a ligação.')),
+        SnackBar(content: Text(context.l10n.t('open_link_error'))),
       );
     }
   }
@@ -180,6 +226,9 @@ class _TrustPanel extends StatelessWidget {
     final scheme = theme.colorScheme;
     final report = story.verification;
     final palette = trustPalette(context, report.risk);
+    final s = context.l10n;
+    final summary = _verificationSummary(context, story, state.isDemoMode);
+    final evidence = _verificationEvidence(context, story, state.isDemoMode);
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -203,28 +252,28 @@ class _TrustPanel extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Confiança explicada',
+                  s.t('trust_explained'),
                   style: theme.textTheme.titleMedium,
                 ),
               ),
               Text(
-                Labels.relativeTime(report.checkedAt),
+                s.relativeTime(report.checkedAt),
                 style: theme.textTheme.bodySmall,
               ),
             ],
           ),
           const SizedBox(height: 6),
           Text(
-            Labels.status(report.status),
+            s.statusLabel(report.status),
             style: theme.textTheme.bodySmall?.copyWith(
               color: palette.foreground,
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 10),
-          Text(report.summary, style: theme.textTheme.bodyMedium),
+          Text(summary, style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),
-          for (var i = 0; i < report.evidence.length; i++) ...[
+          for (var i = 0; i < evidence.length; i++) ...[
             if (i > 0)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
@@ -252,14 +301,14 @@ class _TrustPanel extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        report.evidence[i].label,
+                        evidence[i].label,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        report.evidence[i].detail,
+                        evidence[i].detail,
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontSize: 13,
                           height: 1.5,
@@ -276,7 +325,7 @@ class _TrustPanel extends StatelessWidget {
             TextButton.icon(
               onPressed: () => _open(context, report.factCheckUrl!),
               icon: const Icon(Icons.verified_outlined, size: 17),
-              label: const Text('Ver fact-check original'),
+              label: Text(s.t('fact_check_original')),
               style: TextButton.styleFrom(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
               ),
@@ -300,8 +349,7 @@ class _TrustPanel extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Indicador automático e explicável. Não é um veredicto '
-                    'de verdade nem substitui a leitura da fonte.',
+                    s.t('trust_disclaimer'),
                     style: theme.textTheme.bodySmall?.copyWith(fontSize: 12),
                   ),
                 ),
@@ -324,17 +372,14 @@ class _WhyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final s = context.l10n;
     final selectedTopics = state.preferences.topics;
     final matched = story.topics.where(selectedTopics.contains).toList();
     final message = selectedTopics.isEmpty
-        ? 'Não tem temas restringidos: todas as histórias são elegíveis '
-              'para o briefing de hoje.'
+        ? s.t('why_all_topics')
         : matched.isNotEmpty
-        ? 'Corresponde aos temas que escolheu: ${matched.join(', ')}. '
-              'O ranking dá prioridade a temas escolhidos, notícias '
-              'recentes e histórias cobertas por várias fontes.'
-        : 'Este tema não está nos seus interesses. Ajuste os temas em '
-              'Preferências para refinar o briefing.';
+        ? s.t('why_matched', {'topics': matched.map(s.topicLabel).join(', ')})
+        : s.t('why_not_matched');
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -352,7 +397,7 @@ class _WhyCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Porque está a ver isto',
+                  s.t('why_title'),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -386,9 +431,8 @@ class _AudioDock extends StatelessWidget {
     final scheme = theme.colorScheme;
     final speaking = state.isSpeakingStory(story.id);
     final paused = state.speechPaused;
-    final rate = state.preferences.speechRate
-        .toStringAsFixed(1)
-        .replaceAll('.', ',');
+    final s = context.l10n;
+    final rate = s.formatRate(state.preferences.speechRate);
 
     return Container(
       decoration: BoxDecoration(
@@ -431,8 +475,10 @@ class _AudioDock extends StatelessWidget {
                   children: [
                     Text(
                       speaking
-                          ? (paused ? 'Leitura em pausa' : 'A ler em voz alta')
-                          : 'Ouça este artigo',
+                          ? (paused
+                                ? s.t('reading_paused')
+                                : s.t('reading_aloud'))
+                          : s.t('listen_article'),
                       style: const TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w600,
@@ -440,7 +486,7 @@ class _AudioDock extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Voz do dispositivo · ritmo $rate',
+                      s.t('device_voice_rate', {'rate': rate}),
                       style: theme.textTheme.bodySmall?.copyWith(
                         fontSize: 11.5,
                       ),
@@ -451,21 +497,23 @@ class _AudioDock extends StatelessWidget {
               if (speaking) ...[
                 IconButton(
                   onPressed: () => state.toggleSpeechPause(),
-                  tooltip: paused ? 'Retomar leitura' : 'Pausar leitura',
+                  tooltip: paused
+                      ? s.t('resume_reading')
+                      : s.t('pause_reading'),
                   icon: Icon(
                     paused ? Icons.play_arrow_rounded : Icons.pause_rounded,
                   ),
                 ),
                 IconButton(
                   onPressed: () => state.stopSpeech(),
-                  tooltip: 'Parar leitura',
+                  tooltip: s.t('stop_reading'),
                   icon: const Icon(Icons.stop_rounded),
                 ),
               ] else
                 FilledButton.icon(
                   onPressed: () => state.speakStory(story),
                   icon: const Icon(Icons.volume_up_rounded, size: 18),
-                  label: const Text('Ouvir'),
+                  label: Text(s.t('listen')),
                   style: FilledButton.styleFrom(
                     minimumSize: const Size(0, 42),
                     padding: const EdgeInsets.symmetric(
@@ -502,7 +550,7 @@ class ArticlePage extends StatelessWidget {
             elevation: 0,
             scrolledUnderElevation: 0,
             leading: IconButton(
-              tooltip: 'Voltar',
+              tooltip: context.l10n.t('back'),
               icon: const Icon(Icons.arrow_back_rounded),
               onPressed: () => Navigator.of(context).maybePop(),
             ),

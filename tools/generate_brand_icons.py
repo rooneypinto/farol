@@ -144,9 +144,21 @@ def build_foreground() -> Image.Image:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    build_icon().convert("RGB").resize((SIZE, SIZE)).save(OUT / "icon.png", optimize=True)
-    build_icon().resize((512, 512)).save(OUT / "icon-512.png", optimize=True)
+    icon = build_icon().convert("RGB")
+    icon.save(OUT / "icon.png", optimize=True)
+    icon.resize((512, 512)).save(OUT / "icon-512.png", optimize=True)
     build_foreground().save(OUT / "icon_foreground.png", optimize=True)
+    web = ROOT / "app" / "web"
+    if web.exists():
+        web_icons = web / "icons"
+        web_icons.mkdir(parents=True, exist_ok=True)
+        for size in (192, 512):
+            resized = icon.resize((size, size), Image.LANCZOS)
+            resized.save(web_icons / f"Icon-{size}.png", optimize=True)
+            resized.save(web_icons / f"Icon-maskable-{size}.png", optimize=True)
+        icon.resize((32, 32), Image.LANCZOS).save(
+            web / "favicon.png", optimize=True
+        )
     print(f"Wrote icons to {OUT}")
 
 

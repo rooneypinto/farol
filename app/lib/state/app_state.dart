@@ -8,6 +8,7 @@ import '../domain/briefing_rank.dart';
 import '../domain/briefing_repository.dart';
 import '../domain/models.dart';
 import '../domain/user_preferences.dart';
+import '../l10n/farol_strings.dart';
 import '../services/speech_service.dart';
 
 /// Application state and use cases.
@@ -45,17 +46,39 @@ class FarolAppState extends ChangeNotifier {
   /// A calm briefing: the feed is capped even if the API returns more.
   static const int maxBriefingStories = 20;
 
+  /// Explicit preference, or the device language when it is one of the six
+  /// supported languages; otherwise European Portuguese.
+  String get languageCode {
+    final explicit = preferences.languageCode;
+    if (explicit != null && FarolStrings.supportedCodes.contains(explicit)) {
+      return explicit;
+    }
+    final system = WidgetsBinding
+        .instance
+        .platformDispatcher
+        .locale
+        .languageCode
+        .toLowerCase();
+    return FarolStrings.supportedCodes.contains(system) ? system : 'pt';
+  }
+
+  String _errorText(Object error) {
+    return FarolStrings(
+      languageCode,
+    ).t('error_load_message', {'error': '$error'});
+  }
+
   Future<void> init() async {
     if (_initialized) return;
     _initialized = true;
     try {
       preferences = await store.load();
-      final snapshot = await repository.fetchToday();
+      final snapshot = await repository.fetchToday(languageCode);
       allStories = snapshot.stories;
       isDemoMode = snapshot.isDemo;
       errorMessage = null;
     } catch (error) {
-      errorMessage = 'Não foi possível carregar o briefing. ($error)';
+      errorMessage = _errorText(error);
     } finally {
       isLoading = false;
       _notify();
@@ -67,12 +90,12 @@ class FarolAppState extends ChangeNotifier {
     errorMessage = null;
     _notify();
     try {
-      final snapshot = await repository.fetchToday();
+      final snapshot = await repository.fetchToday(languageCode);
       allStories = snapshot.stories;
       isDemoMode = snapshot.isDemo;
       errorMessage = null;
     } catch (error) {
-      errorMessage = 'Não foi possível carregar o briefing. ($error)';
+      errorMessage = _errorText(error);
     } finally {
       isLoading = false;
       _notify();
@@ -139,6 +162,23 @@ class FarolAppState extends ChangeNotifier {
     await _persist();
   }
 
+  Future<void> setLanguage(String code) async {
+    if (!FarolStrings.supportedCodes.contains(code)) return;
+    if (preferences.languageCode == code) return;
+    await stopSpeech();
+    _updatePreferences(preferences.copyWith(languageCode: code));
+    await _persist();
+    try {
+      final snapshot = await repository.fetchToday(languageCode);
+      allStories = snapshot.stories;
+      isDemoMode = snapshot.isDemo;
+      errorMessage = null;
+    } catch (error) {
+      errorMessage = _errorText(error);
+    }
+    _notify();
+  }
+
   void _updatePreferences(UserPreferences next) {
     preferences = next;
     _notify();
@@ -162,18 +202,21 @@ class FarolAppState extends ChangeNotifier {
     }
     final top = stories.take(3).toList();
     if (top.isEmpty) return;
+    final strings = FarolStrings(languageCode);
     final buffer = StringBuffer(
-      'Bom dia. Este é o seu briefing Farol de hoje, com '
-      '${top.length} notícias em destaque.',
+      strings.t('tts_briefing_intro', {
+        'greeting': strings.greeting(DateTime.now()),
+        'count': '${top.length}',
+      }),
     );
     for (var i = 0; i < top.length; i++) {
       final story = top[i];
       buffer.write(
         ' ${i + 1}. ${story.title}. ${story.summary} '
-        'Fonte: ${story.source.name}.',
+        '${strings.t('tts_source', {'source': story.source.name})}',
       );
     }
-    buffer.write(' Fim do briefing. Bom dia e boas leituras.');
+    buffer.write(' ${strings.t('tts_outro')}');
     await _startSpeaking(briefingVoiceId, buffer.toString());
   }
 
@@ -182,10 +225,18 @@ class FarolAppState extends ChangeNotifier {
       await toggleSpeechPause();
       return;
     }
+    final strings = FarolStrings(languageCode);
+    final needsLiveCopy =
+        !isDemoMode &&
+        story.verification.risk == RiskLevel.unassessed &&
+        story.verification.status == FactCheckStatus.unverified;
+    final verification = needsLiveCopy
+        ? strings.t('live_verification_summary')
+        : story.verification.summary;
     final buffer = StringBuffer(
       '${story.title}. ${story.summary} '
-      'Notícia de ${story.source.name}. '
-      '${story.verification.summary}',
+      '${strings.t('tts_article_source', {'source': story.source.name})} '
+      '$verification',
     );
     await _startSpeaking(story.id, buffer.toString());
   }
@@ -196,7 +247,11 @@ class FarolAppState extends ChangeNotifier {
     speechPaused = false;
     _notify();
     try {
-      await speech.speak(text, rate: preferences.speechRate);
+      await speech.speak(
+        text,
+        rate: preferences.speechRate,
+        languageCode: languageCode,
+      );
     } catch (_) {
       speakingId = null;
       speechPaused = false;

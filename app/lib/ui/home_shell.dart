@@ -1,4 +1,5 @@
 import '../core/material.dart';
+import '../l10n/farol_strings.dart';
 import '../state/app_state.dart';
 import 'briefing/briefing_page.dart';
 import 'preferences/preferences_page.dart';
@@ -70,16 +71,16 @@ class _HomeShellState extends State<HomeShell> {
               bottomNavigationBar: NavigationBar(
                 selectedIndex: _index,
                 onDestinationSelected: _select,
-                destinations: const [
+                destinations: [
                   NavigationDestination(
                     icon: Icon(Icons.wb_sunny_outlined),
                     selectedIcon: Icon(Icons.wb_sunny_rounded),
-                    label: 'Hoje',
+                    label: context.l10n.t('nav_today'),
                   ),
                   NavigationDestination(
                     icon: Icon(Icons.tune_outlined),
                     selectedIcon: Icon(Icons.tune_rounded),
-                    label: 'Preferências',
+                    label: context.l10n.t('nav_preferences'),
                   ),
                 ],
               ),
@@ -122,14 +123,14 @@ class _SideNav extends StatelessWidget {
               const SizedBox(height: 34),
               _SideNavItem(
                 icon: Icons.wb_sunny_outlined,
-                label: 'Hoje',
+                label: context.l10n.t('nav_today'),
                 selected: selectedIndex == 0,
                 onTap: () => onSelected(0),
               ),
               const SizedBox(height: 6),
               _SideNavItem(
                 icon: Icons.tune_rounded,
-                label: 'Preferências',
+                label: context.l10n.t('nav_preferences'),
                 selected: selectedIndex == 1,
                 onTap: () => onSelected(1),
               ),
@@ -143,15 +144,14 @@ class _SideNav extends StatelessWidget {
                       const DemoPill(),
                       const SizedBox(height: 10),
                       Text(
-                        'Protótipo open-source.\nDados de demonstração.',
+                        context.l10n.t('side_demo'),
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontSize: 11,
                         ),
                       ),
                     ] else
                       Text(
-                        'M1 · feeds RSS públicos.\n'
-                        'Sem avaliação de risco automática.',
+                        context.l10n.t('side_live'),
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontSize: 11,
                         ),

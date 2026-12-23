@@ -1,7 +1,7 @@
-import '../../core/labels.dart';
 import '../../core/material.dart';
 import '../../core/theme.dart';
 import '../../domain/models.dart';
+import '../../l10n/farol_strings.dart';
 import '../../state/app_state.dart';
 import '../article/story_detail.dart';
 import '../widgets/farol_widgets.dart';
@@ -125,6 +125,7 @@ class _BriefingFeed extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final now = DateTime.now();
+    final s = context.l10n;
 
     return SafeArea(
       bottom: false,
@@ -140,15 +141,15 @@ class _BriefingFeed extends StatelessWidget {
                   const BrandWordmark(size: 32),
                   const SizedBox(height: 24),
                 ],
-                Eyebrow(Labels.longDate(now), color: scheme.primary),
+                Eyebrow(s.longDate(now), color: scheme.primary),
                 const SizedBox(height: 10),
                 Text(
-                  '${Labels.greeting(now)}.',
+                  '${s.greeting(now)}.',
                   style: theme.textTheme.displayMedium?.copyWith(fontSize: 38),
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'O seu briefing de hoje, sem ruído.',
+                  s.t('briefing_subtitle'),
                   style: theme.textTheme.bodyLarge?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),
@@ -159,16 +160,17 @@ class _BriefingFeed extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      'Em destaque',
+                      s.t('featured'),
                       style: theme.textTheme.headlineSmall?.copyWith(
                         fontSize: 21,
                       ),
                     ),
                     const Spacer(),
                     Text(
-                      stories.length == 1
-                          ? '1 história'
-                          : '${stories.length} histórias',
+                      s.t(
+                        stories.length == 1 ? 'stories_one' : 'stories_many',
+                        {'count': '${stories.length}'},
+                      ),
                       style: theme.textTheme.bodySmall,
                     ),
                   ],
@@ -198,11 +200,7 @@ class _BriefingFeed extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        state.isDemoMode
-                            ? 'Modo de demonstração: histórias, fontes e '
-                                  'fact-checks fictícios.'
-                            : 'Títulos e resumos de feeds RSS públicos. Leia '
-                                  'sempre o artigo original na fonte.',
+                        s.t(state.isDemoMode ? 'demo_footer' : 'live_footer'),
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontSize: 11.5,
                         ),
@@ -230,6 +228,7 @@ class _BriefingHero extends StatelessWidget {
     final stories = state.stories;
     final minutes = state.totalReadingMinutes;
     final reading = state.isReadingBriefing;
+    final s = context.l10n;
 
     return Container(
       padding: const EdgeInsets.all(22),
@@ -268,7 +267,7 @@ class _BriefingHero extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 9),
-              const Eyebrow('Briefing diário', color: FarolColors.beaconSoft),
+              Eyebrow(s.t('hero_eyebrow'), color: FarolColors.beaconSoft),
               const Spacer(),
               if (state.isDemoMode) const DemoPill(onDark: true),
             ],
@@ -276,8 +275,13 @@ class _BriefingHero extends StatelessWidget {
           const SizedBox(height: 18),
           Text(
             stories.isEmpty
-                ? 'O seu briefing está vazio'
-                : '${stories.length} histórias,\n$minutes min de leitura',
+                ? s.t('hero_empty_title')
+                : s.t(
+                    stories.length == 1
+                        ? 'hero_summary_one'
+                        : 'hero_summary_many',
+                    {'count': '${stories.length}', 'minutes': '$minutes'},
+                  ),
             style: theme.textTheme.headlineMedium?.copyWith(
               color: const Color(0xFFFFF7EA),
               height: 1.15,
@@ -285,11 +289,7 @@ class _BriefingHero extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            state.isDemoMode
-                ? 'Factos corroborados, contexto em vez de ruído e voz para '
-                      'ouvir onde quiser.'
-                : 'Títulos e resumos de feeds públicos, com ligação ao artigo '
-                      'original e voz para ouvir onde quiser.',
+            s.t(state.isDemoMode ? 'hero_demo_tagline' : 'hero_live_tagline'),
             style: theme.textTheme.bodySmall?.copyWith(
               color: const Color(0xFFB9D4CF),
               fontSize: 13,
@@ -302,7 +302,7 @@ class _BriefingHero extends StatelessWidget {
               reading ? Icons.stop_rounded : Icons.volume_up_rounded,
               size: 18,
             ),
-            label: Text(reading ? 'Parar' : 'Ouvir briefing'),
+            label: Text(reading ? s.t('stop') : s.t('listen_briefing')),
             style: FilledButton.styleFrom(
               backgroundColor: FarolColors.beaconSoft,
               foregroundColor: const Color(0xFF2A1A05),
@@ -340,6 +340,7 @@ class _StoryCard extends StatelessWidget {
     final border = selected
         ? scheme.primary.withValues(alpha: 0.55)
         : scheme.outlineVariant.withValues(alpha: 0.45);
+    final s = context.l10n;
 
     return Material(
       color: background,
@@ -404,8 +405,8 @@ class _StoryCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      '${story.topics.first} · '
-                      '${Labels.relativeTime(story.publishedAt)} · '
+                      '${s.topicLabel(story.topics.first)} · '
+                      '${s.relativeTime(story.publishedAt)} · '
                       '${story.readingMinutes} min',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -439,6 +440,7 @@ class _EmptyFeed extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final s = context.l10n;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(24),
@@ -452,20 +454,20 @@ class _EmptyFeed extends StatelessWidget {
           Icon(Icons.tune_rounded, size: 28, color: scheme.onSurfaceVariant),
           const SizedBox(height: 12),
           Text(
-            'Nada para mostrar com estes filtros',
+            s.t('empty_title'),
             textAlign: TextAlign.center,
             style: theme.textTheme.titleMedium,
           ),
           const SizedBox(height: 6),
           Text(
-            'Ative mais temas ou fontes para voltar a ver histórias.',
+            s.t('empty_body'),
             textAlign: TextAlign.center,
             style: theme.textTheme.bodySmall,
           ),
           const SizedBox(height: 16),
           FilledButton(
             onPressed: onOpenPreferences,
-            child: const Text('Ajustar preferências'),
+            child: Text(s.t('adjust_preferences')),
           ),
         ],
       ),
@@ -480,6 +482,7 @@ class _BlankDetail extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final s = context.l10n;
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -490,15 +493,9 @@ class _BlankDetail extends StatelessWidget {
             color: scheme.onSurfaceVariant,
           ),
           const SizedBox(height: 12),
-          Text(
-            'Selecione uma história para a ler',
-            style: theme.textTheme.titleMedium,
-          ),
+          Text(s.t('blank_title'), style: theme.textTheme.titleMedium),
           const SizedBox(height: 4),
-          Text(
-            'A procedência e o contexto aparecem aqui.',
-            style: theme.textTheme.bodySmall,
-          ),
+          Text(s.t('blank_body'), style: theme.textTheme.bodySmall),
         ],
       ),
     );
@@ -513,6 +510,7 @@ class _ErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final s = context.l10n;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -526,7 +524,7 @@ class _ErrorView extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'Não foi possível carregar o briefing',
+              s.t('error_title'),
               textAlign: TextAlign.center,
               style: theme.textTheme.titleMedium,
             ),
@@ -540,7 +538,7 @@ class _ErrorView extends StatelessWidget {
             FilledButton.icon(
               onPressed: state.retry,
               icon: const Icon(Icons.refresh_rounded, size: 18),
-              label: const Text('Tentar novamente'),
+              label: Text(s.t('retry')),
             ),
           ],
         ),

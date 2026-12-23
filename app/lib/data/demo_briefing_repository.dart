@@ -1,22 +1,23 @@
 import '../domain/briefing_repository.dart';
 import '../domain/models.dart';
+import '../l10n/farol_strings.dart';
 
 /// Offline sample content used by the open-source demo.
 ///
 /// Every source, story and fact-check below is fictional and uses reserved
-/// `.example` domains. The dates are generated relative to "now" so the demo
-/// always looks like a fresh daily briefing. Never present this data as real
-/// news.
+/// `.example` domains. The texts are translated in `lib/l10n/` for pt, en, fr,
+/// es, de and lb. Never present this data as real news.
 class DemoBriefingRepository implements BriefingRepository {
   DemoBriefingRepository({DateTime? now}) : _now = now ?? DateTime.now();
 
   final DateTime _now;
 
   @override
-  Future<BriefingSnapshot> fetchToday() async {
+  Future<BriefingSnapshot> fetchToday(String languageCode) async {
     // A tiny delay makes the loading state visible and mirrors a network call.
     await Future<void>.delayed(const Duration(milliseconds: 250));
     final now = _now;
+    final s = FarolStrings(languageCode);
 
     const atlas = NewsSource(
       id: 'atlas',
@@ -61,16 +62,23 @@ class DemoBriefingRepository implements BriefingRepository {
       reputation: 70,
     );
 
+    Iterable<EvidenceItem> evidence(String prefix) sync* {
+      for (final n in [1, 2, 3]) {
+        final label = s.t('$prefix.e$n.label');
+        final detail = s.t('$prefix.e$n.detail');
+        if (label != '$prefix.e$n.label') {
+          yield EvidenceItem(label: label, detail: detail);
+        }
+      }
+    }
+
     return BriefingSnapshot(
       isDemo: true,
       stories: [
         Story(
           id: 'energia-europa',
-          title: 'Europa fecha acordo para acelerar a energia limpa até 2040',
-          summary:
-              'Os Estados-membros chegaram a um entendimento sobre metas comuns e '
-              'fundos para regiões ainda dependentes de combustíveis fósseis. O '
-              'texto final segue agora para votação.',
+          title: s.t('energia.title'),
+          summary: s.t('energia.summary'),
           url: 'https://example.org/farol/demo/energia-europa',
           source: atlas,
           publishedAt: now.subtract(const Duration(hours: 2)),
@@ -79,41 +87,16 @@ class DemoBriefingRepository implements BriefingRepository {
           verification: VerificationReport(
             risk: RiskLevel.low,
             status: FactCheckStatus.verified,
-            summary:
-                'Os factos principais são confirmados por várias redações '
-                'independentes e pelo documento oficial.',
-            evidence: const [
-              EvidenceItem(
-                label: '5 redações independentes',
-                detail:
-                    'O acordo foi noticiado por cinco meios nacionais e '
-                    'internacionais, incluindo duas agências de notícias.',
-              ),
-              EvidenceItem(
-                label: 'Documento oficial',
-                detail:
-                    'O texto está publicado no site do Conselho da UE e o Farol '
-                    'confirmou a ligação.',
-              ),
-              EvidenceItem(
-                label: 'Sem contradição conhecida',
-                detail:
-                    'Não foi encontrada nenhuma verificação que contrarie os '
-                    'factos principais.',
-              ),
-            ],
+            summary: s.t('energia.verification'),
+            evidence: evidence('energia').toList(),
             checkedAt: now.subtract(const Duration(hours: 1)),
             corroboratingSources: 5,
           ),
         ),
         Story(
           id: 'app-resumos-ia',
-          title:
-              'App promete resumir notícias com IA e já soma um milhão de downloads',
-          summary:
-              'A empresa diz que a ferramenta condensa artigos em segundos. Os '
-              'números de utilizadores e o funcionamento do modelo não foram '
-              'confirmados de forma independente.',
+          title: s.t('app.title'),
+          summary: s.t('app.summary'),
           url: 'https://example.org/farol/demo/app-resumos-ia',
           source: nexo,
           publishedAt: now.subtract(const Duration(hours: 3)),
@@ -122,37 +105,16 @@ class DemoBriefingRepository implements BriefingRepository {
           verification: VerificationReport(
             risk: RiskLevel.uncertain,
             status: FactCheckStatus.unverified,
-            summary:
-                'A notícia baseia-se no comunicado da própria empresa. Não há '
-                'confirmação independente nem metodologia pública.',
-            evidence: const [
-              EvidenceItem(
-                label: 'Comunicação da empresa',
-                detail:
-                    'Os números vêm de um comunicado da empresa e não foram '
-                    'confirmados por terceiros.',
-              ),
-              EvidenceItem(
-                label: 'Sem metodologia pública',
-                detail:
-                    'A empresa não detalhou como os resumos são gerados nem como '
-                    'os erros são corrigidos.',
-              ),
-              EvidenceItem(
-                label: 'Fonte única',
-                detail: 'Nenhuma outra redação confirmou os números até agora.',
-              ),
-            ],
+            summary: s.t('app.verification'),
+            evidence: evidence('app').toList(),
             checkedAt: now.subtract(const Duration(hours: 2)),
             corroboratingSources: 1,
           ),
         ),
         Story(
           id: 'inflacao-zona-euro',
-          title: 'Inflação na zona euro desce pelo terceiro mês consecutivo',
-          summary:
-              'A estimativa rápida do Eurostat aponta para uma descida '
-              'influenciada pelos preços da energia e dos bens alimentares.',
+          title: s.t('inflacao.title'),
+          summary: s.t('inflacao.summary'),
           url: 'https://example.org/farol/demo/inflacao-zona-euro',
           source: eco,
           publishedAt: now.subtract(const Duration(hours: 5)),
@@ -161,29 +123,8 @@ class DemoBriefingRepository implements BriefingRepository {
           verification: VerificationReport(
             risk: RiskLevel.low,
             status: FactCheckStatus.verified,
-            summary:
-                'Os números coincidem com a publicação estatística oficial e '
-                'com o relato de outras redações.',
-            evidence: const [
-              EvidenceItem(
-                label: 'Dados oficiais',
-                detail:
-                    'A estimativa está publicada no portal de estatísticas da '
-                    'União Europeia, ligado a partir da notícia original.',
-              ),
-              EvidenceItem(
-                label: '4 redações independentes',
-                detail:
-                    'Quatro meios económicos noticiam os mesmos valores e o '
-                    'mesmo período de referência.',
-              ),
-              EvidenceItem(
-                label: 'Verificação disponível',
-                detail:
-                    'Uma agência de verificação confirmou os números e as '
-                    'comparações usadas no título.',
-              ),
-            ],
+            summary: s.t('inflacao.verification'),
+            evidence: evidence('inflacao').toList(),
             checkedAt: now.subtract(const Duration(hours: 4)),
             corroboratingSources: 4,
             factCheckUrl: 'https://example.org/farol/demo/factcheck/inflacao',
@@ -191,12 +132,8 @@ class DemoBriefingRepository implements BriefingRepository {
         ),
         Story(
           id: 'gelo-artico-viral',
-          title:
-              'Vídeo viral afirma que o gelo do Ártico desapareceu em 24 horas',
-          summary:
-              'Uma publicação muito partilhada usa imagens de satélite para '
-              'defender que a calota polar derreteu de um dia para o outro. '
-              'Especialistas e agências de verificação dizem que é falso.',
+          title: s.t('gelo.title'),
+          summary: s.t('gelo.summary'),
           url: 'https://example.org/farol/demo/gelo-artico-viral',
           source: viral,
           publishedAt: now.subtract(const Duration(hours: 1)),
@@ -205,29 +142,8 @@ class DemoBriefingRepository implements BriefingRepository {
           verification: VerificationReport(
             risk: RiskLevel.high,
             status: FactCheckStatus.disputed,
-            summary:
-                'A alegação central já foi desmentida. As imagens são antigas e '
-                'o título usa linguagem sensacionalista.',
-            evidence: const [
-              EvidenceItem(
-                label: 'Fact-check: falso',
-                detail:
-                    'Agências de verificação confirmaram que as imagens são de '
-                    '2019 e mostram outra região do Ártico.',
-              ),
-              EvidenceItem(
-                label: 'Sem corroboração',
-                detail:
-                    'Nenhuma redação credível publicou a mesma afirmação sobre '
-                    'um desaparecimento em 24 horas.',
-              ),
-              EvidenceItem(
-                label: 'Sinais de alarme',
-                detail:
-                    'O texto não indica autor nem data e usa linguagem '
-                    'alarmista no título.',
-              ),
-            ],
+            summary: s.t('gelo.verification'),
+            evidence: evidence('gelo').toList(),
             checkedAt: now.subtract(const Duration(minutes: 25)),
             corroboratingSources: 0,
             factCheckUrl: 'https://example.org/farol/demo/factcheck/artico',
@@ -235,12 +151,8 @@ class DemoBriefingRepository implements BriefingRepository {
         ),
         Story(
           id: 'sono-memoria',
-          title:
-              'Estudo sugere ligação entre sono irregular e perda de memória',
-          summary:
-              'Uma equipa de investigadores encontrou uma associação entre '
-              'horários de sono irregulares e quebras de desempenho em testes '
-              'de memória. O trabalho ainda não foi revisto por pares.',
+          title: s.t('sono.title'),
+          summary: s.t('sono.summary'),
           url: 'https://example.org/farol/demo/sono-memoria',
           source: ciencia,
           publishedAt: now.subtract(const Duration(hours: 7)),
@@ -249,40 +161,16 @@ class DemoBriefingRepository implements BriefingRepository {
           verification: VerificationReport(
             risk: RiskLevel.uncertain,
             status: FactCheckStatus.unverified,
-            summary:
-                'O estudo existe, mas está em pré-publicação e não estabelece '
-                'uma relação de causa e efeito.',
-            evidence: const [
-              EvidenceItem(
-                label: 'Pré-publicação',
-                detail:
-                    'O artigo ainda não foi revisto por pares; os autores '
-                    'descrevem-no como exploratório.',
-              ),
-              EvidenceItem(
-                label: 'Sem consenso',
-                detail:
-                    'Outros investigadores pedem cautela antes de generalizar '
-                    'os resultados.',
-              ),
-              EvidenceItem(
-                label: 'Fonte identificada',
-                detail:
-                    'O artigo científico está ligado a partir da notícia '
-                    'original.',
-              ),
-            ],
+            summary: s.t('sono.verification'),
+            evidence: evidence('sono').toList(),
             checkedAt: now.subtract(const Duration(hours: 6)),
             corroboratingSources: 1,
           ),
         ),
         Story(
           id: 'festival-cinema',
-          title:
-              'Festival de cinema anuncia programação dedicada a novos realizadores',
-          summary:
-              'A seleção inclui estreias de curtas-metragens de oito países e '
-              'uma secção competitiva aberta a projetos estudantis.',
+          title: s.t('festival.title'),
+          summary: s.t('festival.summary'),
           url: 'https://example.org/farol/demo/festival-cinema',
           source: gazeta,
           publishedAt: now.subtract(const Duration(hours: 9)),
@@ -291,35 +179,16 @@ class DemoBriefingRepository implements BriefingRepository {
           verification: VerificationReport(
             risk: RiskLevel.low,
             status: FactCheckStatus.verified,
-            summary:
-                'A programação está publicada no site oficial do festival e foi '
-                'confirmada por outros meios culturais.',
-            evidence: const [
-              EvidenceItem(
-                label: 'Programação oficial',
-                detail:
-                    'A lista de filmes e as datas estão no site do festival, '
-                    'ligado a partir da notícia original.',
-              ),
-              EvidenceItem(
-                label: '2 redações independentes',
-                detail:
-                    'Dois meios culturais confirmaram a seleção e a abertura '
-                    'da secção competitiva.',
-              ),
-            ],
+            summary: s.t('festival.verification'),
+            evidence: evidence('festival').toList(),
             checkedAt: now.subtract(const Duration(hours: 8)),
             corroboratingSources: 2,
           ),
         ),
         Story(
           id: 'cimeira-clima-rumores',
-          title:
-              'Rumores sobre nova cimeira climática circulam sem confirmação oficial',
-          summary:
-              'Mensagens partilhadas em redes sociais falam de uma reunião de '
-              'emergência na próxima semana, mas não há comunicado oficial que '
-              'a confirme.',
+          title: s.t('cimeira.title'),
+          summary: s.t('cimeira.summary'),
           url: 'https://example.org/farol/demo/cimeira-clima-rumores',
           source: horizonte,
           publishedAt: now.subtract(const Duration(hours: 4)),
@@ -328,23 +197,8 @@ class DemoBriefingRepository implements BriefingRepository {
           verification: VerificationReport(
             risk: RiskLevel.uncertain,
             status: FactCheckStatus.unverified,
-            summary:
-                'As fontes oficiais consultadas não confirmam nem desmentem a '
-                'reunião. A informação baseia-se em fontes secundárias.',
-            evidence: const [
-              EvidenceItem(
-                label: 'Sem confirmação oficial',
-                detail:
-                    'Nem o gabinete de imprensa nem as organizações envolvidas '
-                    'publicaram um comunicado sobre a suposta cimeira.',
-              ),
-              EvidenceItem(
-                label: 'Fonte secundária',
-                detail:
-                    'A notícia cita uma mensagem partilhada em redes sociais, '
-                    'sem identificar a origem original.',
-              ),
-            ],
+            summary: s.t('cimeira.verification'),
+            evidence: evidence('cimeira').toList(),
             checkedAt: now.subtract(const Duration(hours: 3)),
             corroboratingSources: 1,
           ),

@@ -1,11 +1,19 @@
 # Farol app
 
-The Flutter client for [Farol](../README.md). It targets iOS, Android, macOS
-and Windows from one codebase.
+The Flutter client for [Farol](../README.md). It targets iOS, Android, macOS,
+Windows and the web from one codebase, and its interface is available in
+Portuguese, English, French, Spanish, German and Luxembourgish.
 
 ```bash
 flutter pub get
 flutter run
+```
+
+To run the web app or build the installable PWA:
+
+```bash
+flutter run -d chrome
+flutter build web --release --no-web-resources-cdn --base-href=/farol/app/
 ```
 
 To use real stories from the reference API instead of the demo:
@@ -31,6 +39,8 @@ Project-wide docs:
 - [Product brief](../docs/PRODUCT.md)
 - [Architecture](../docs/ARCHITECTURE.md)
 - [Trust model](../docs/TRUST_MODEL.md)
+- [Install guide](../docs/INSTALL.md)
+- [Language guide](../docs/LANGUAGE_GUIDE.md)
 - [Roadmap](../ROADMAP.md)
 
 All demo stories, sources and fact-checks are fictional and use `.example`

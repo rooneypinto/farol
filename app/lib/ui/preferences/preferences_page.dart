@@ -1,4 +1,5 @@
 import '../../core/material.dart';
+import '../../l10n/farol_strings.dart';
 import '../../state/app_state.dart';
 import '../widgets/farol_widgets.dart';
 
@@ -22,6 +23,7 @@ class PreferencesPage extends StatelessWidget {
         final preferences = state.preferences;
         final topics = state.allTopics;
         final sources = state.sources;
+        final s = context.l10n;
 
         return SafeArea(
           bottom: false,
@@ -37,10 +39,10 @@ class PreferencesPage extends StatelessWidget {
                       const BrandWordmark(size: 32),
                       const SizedBox(height: 24),
                     ],
-                    Eyebrow('Personalização', color: scheme.primary),
+                    Eyebrow(s.t('pref_eyebrow'), color: scheme.primary),
                     const SizedBox(height: 10),
                     Text(
-                      'Um briefing\nà sua medida.',
+                      s.t('pref_title'),
                       style: theme.textTheme.displayMedium?.copyWith(
                         fontSize: 38,
                         height: 1.05,
@@ -48,20 +50,18 @@ class PreferencesPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Escolha os temas, as fontes e a voz. Tudo fica guardado '
-                      'neste dispositivo.',
+                      s.t('pref_subtitle'),
                       style: theme.textTheme.bodyLarge?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
                     ),
                     const SizedBox(height: 24),
                     _PreferenceCard(
-                      title: 'Temas',
-                      subtitle:
-                          'O briefing dá prioridade às histórias destes temas.',
+                      title: s.t('topics_title'),
+                      subtitle: s.t('topics_subtitle'),
                       child: topics.isEmpty
                           ? Text(
-                              'Os temas aparecem depois de carregar as histórias.',
+                              s.t('topics_empty'),
                               style: theme.textTheme.bodySmall,
                             )
                           : Wrap(
@@ -70,7 +70,7 @@ class PreferencesPage extends StatelessWidget {
                               children: [
                                 for (final topic in topics)
                                   _TopicChip(
-                                    label: topic,
+                                    label: s.topicLabel(topic),
                                     selected: preferences.topics.contains(
                                       topic,
                                     ),
@@ -81,13 +81,11 @@ class PreferencesPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 14),
                     _PreferenceCard(
-                      title: 'Fontes',
-                      subtitle:
-                          'Desligue uma fonte para a excluir do briefing. A '
-                          'procedência e a reputação ficam sempre visíveis.',
+                      title: s.t('sources_title'),
+                      subtitle: s.t('sources_subtitle'),
                       child: sources.isEmpty
                           ? Text(
-                              'Ainda não há fontes carregadas.',
+                              s.t('sources_empty'),
                               style: theme.textTheme.bodySmall,
                             )
                           : Column(
@@ -122,7 +120,7 @@ class PreferencesPage extends StatelessWidget {
                                               const SizedBox(height: 2),
                                               Text(
                                                 '${sources[i].domain} · '
-                                                '${sources[i].reputation == null ? 'reputação não avaliada' : 'reputação ${sources[i].reputation}/100'}',
+                                                '${sources[i].reputation == null ? s.t('reputation_unrated') : s.t('reputation_score', {'score': '${sources[i].reputation}'})}',
                                                 style: theme.textTheme.bodySmall
                                                     ?.copyWith(fontSize: 11.5),
                                               ),
@@ -131,7 +129,9 @@ class PreferencesPage extends StatelessWidget {
                                         ),
                                         const SizedBox(width: 8),
                                         Semantics(
-                                          label: 'Incluir ${sources[i].name}',
+                                          label: s.t('include_source', {
+                                            'name': sources[i].name,
+                                          }),
                                           child: Switch.adaptive(
                                             value: !preferences.mutedSourceIds
                                                 .contains(sources[i].id),
@@ -148,20 +148,44 @@ class PreferencesPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 14),
                     _PreferenceCard(
-                      title: 'Voz',
-                      subtitle:
-                          'Velocidade da leitura em voz alta, do briefing e '
-                          'dos artigos.',
+                      title: s.t('language_title'),
+                      subtitle: s.t('language_subtitle'),
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final code in FarolStrings.supportedCodes)
+                            _TopicChip(
+                              label: FarolStrings.languageNames[code] ?? code,
+                              selected: state.languageCode == code,
+                              onToggle: () => state.setLanguage(code),
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    _PreferenceCard(
+                      title: s.t('voice_title'),
+                      subtitle: s.t('voice_subtitle'),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SegmentedButton<double>(
                             showSelectedIcon: false,
                             expandedInsets: EdgeInsets.zero,
-                            segments: const [
-                              ButtonSegment(value: 0.4, label: Text('Lenta')),
-                              ButtonSegment(value: 0.5, label: Text('Normal')),
-                              ButtonSegment(value: 0.6, label: Text('Rápida')),
+                            segments: [
+                              ButtonSegment(
+                                value: 0.4,
+                                label: Text(s.t('voice_slow')),
+                              ),
+                              ButtonSegment(
+                                value: 0.5,
+                                label: Text(s.t('voice_normal')),
+                              ),
+                              ButtonSegment(
+                                value: 0.6,
+                                label: Text(s.t('voice_fast')),
+                              ),
                             ],
                             selected: {_nearestRate(preferences.speechRate)},
                             onSelectionChanged: (values) =>
@@ -169,8 +193,7 @@ class PreferencesPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            'A voz é gerada no próprio dispositivo. Nenhum '
-                            'áudio é enviado para servidores.',
+                            s.t('voice_note'),
                             style: theme.textTheme.bodySmall?.copyWith(
                               fontSize: 12,
                             ),
@@ -180,24 +203,23 @@ class PreferencesPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 14),
                     _PreferenceCard(
-                      title: 'Aparência',
-                      subtitle:
-                          'Escolha o tema claro, escuro ou siga o sistema.',
+                      title: s.t('appearance_title'),
+                      subtitle: s.t('appearance_subtitle'),
                       child: SegmentedButton<ThemeMode>(
                         showSelectedIcon: false,
                         expandedInsets: EdgeInsets.zero,
-                        segments: const [
+                        segments: [
                           ButtonSegment(
                             value: ThemeMode.light,
-                            label: Text('Claro'),
+                            label: Text(s.t('theme_light')),
                           ),
                           ButtonSegment(
                             value: ThemeMode.dark,
-                            label: Text('Escuro'),
+                            label: Text(s.t('theme_dark')),
                           ),
                           ButtonSegment(
                             value: ThemeMode.system,
-                            label: Text('Sistema'),
+                            label: Text(s.t('theme_system')),
                           ),
                         ],
                         selected: {preferences.themeMode},
@@ -226,16 +248,14 @@ class PreferencesPage extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Privacidade por defeito',
+                                  s.t('privacy_title'),
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     fontSize: 14.5,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  'Sem conta, sem publicidade e sem rastreio '
-                                  'nesta versão. As preferências são guardadas '
-                                  'localmente no dispositivo.',
+                                  s.t('privacy_body'),
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     fontSize: 12.5,
                                   ),

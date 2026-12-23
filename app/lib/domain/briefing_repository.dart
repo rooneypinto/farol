@@ -14,5 +14,5 @@ class BriefingSnapshot {
 /// The demo implementation returns clearly labelled sample data. A future
 /// production implementation will call the Farol API instead.
 abstract interface class BriefingRepository {
-  Future<BriefingSnapshot> fetchToday();
+  Future<BriefingSnapshot> fetchToday(String languageCode);
 }
