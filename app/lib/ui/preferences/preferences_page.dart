@@ -1,10 +1,9 @@
 import '../../core/material.dart';
 import '../../domain/topics.dart';
-import '../../domain/user_preferences.dart';
 import '../../l10n/farol_strings.dart';
-import '../../services/speech_service.dart';
 import '../../state/app_state.dart';
 import '../widgets/farol_widgets.dart';
+import '../widgets/voice_controls.dart';
 
 class PreferencesPage extends StatelessWidget {
   const PreferencesPage({
@@ -27,14 +26,6 @@ class PreferencesPage extends StatelessWidget {
         final topics = canonicalTopics;
         final sources = state.sources;
         final s = context.l10n;
-        final selectedVoiceKey =
-            preferences.voiceName == null || preferences.voiceLocale == null
-            ? ''
-            : '${preferences.voiceName}|${preferences.voiceLocale}';
-        final voiceValue =
-            state.availableVoices.any((voice) => voice.key == selectedVoiceKey)
-            ? selectedVoiceKey
-            : '';
 
         return SafeArea(
           bottom: false,
@@ -178,105 +169,7 @@ class PreferencesPage extends StatelessWidget {
                     _PreferenceCard(
                       title: s.t('voice_title'),
                       subtitle: s.t('voice_subtitle'),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            s.t('speed_label'),
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: [
-                              for (final option
-                                  in UserPreferences.speechRateOptions)
-                                _TopicChip(
-                                  label: s.formatSpeed(option),
-                                  selected:
-                                      (preferences.speechRate - option).abs() <
-                                      0.001,
-                                  onToggle: () => state.setSpeechRate(option),
-                                ),
-                            ],
-                          ),
-                          const SizedBox(height: 16),
-                          Text(
-                            s.t('voice_choose'),
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          DropdownButtonFormField<String>(
-                            key: ValueKey(
-                              'voice-$voiceValue-${state.availableVoices.length}',
-                            ),
-                            initialValue: voiceValue,
-                            isExpanded: true,
-                            decoration: InputDecoration(
-                              isDense: true,
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 4,
-                              ),
-                            ),
-                            items: [
-                              DropdownMenuItem(
-                                value: '',
-                                child: Text(
-                                  s.t('voice_auto'),
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              for (final voice in state.availableVoices)
-                                DropdownMenuItem(
-                                  value: voice.key,
-                                  child: Text(
-                                    _voiceLabel(voice),
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                            ],
-                            onChanged: (value) {
-                              if (value == null) return;
-                              if (value.isEmpty) {
-                                state.setVoice(null);
-                              } else {
-                                for (final voice in state.availableVoices) {
-                                  if (voice.key == value) {
-                                    state.setVoice(voice);
-                                    break;
-                                  }
-                                }
-                              }
-                            },
-                          ),
-                          if (!state.isLoadingVoices &&
-                              state.availableVoices.isEmpty) ...[
-                            const SizedBox(height: 8),
-                            Text(
-                              s.t('voice_none'),
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                fontSize: 12,
-                              ),
-                            ),
-                          ],
-                          const SizedBox(height: 12),
-                          Text(
-                            s.t('voice_note'),
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
+                      child: VoiceSpeedControls(state: state),
                     ),
                     const SizedBox(height: 14),
                     _PreferenceCard(
@@ -353,15 +246,6 @@ class PreferencesPage extends StatelessWidget {
       },
     );
   }
-}
-
-String _voiceLabel(SpeechVoice voice) {
-  var quality = voice.quality.trim();
-  if (quality.isEmpty || quality == 'default' || quality == 'unknown') {
-    return '${voice.name} · ${voice.locale}';
-  }
-  quality = '${quality[0].toUpperCase()}${quality.substring(1)}';
-  return '${voice.name} · ${voice.locale} · $quality';
 }
 
 class _TopicChip extends StatelessWidget {

@@ -3,6 +3,7 @@ import '../../domain/models.dart';
 import '../../l10n/farol_strings.dart';
 import '../../state/app_state.dart';
 import '../widgets/farol_widgets.dart';
+import '../widgets/voice_controls.dart';
 
 bool _needsLiveLocalization(Story story, bool isDemoMode) {
   return !isDemoMode &&
@@ -490,10 +491,38 @@ class _AudioDock extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 2),
-                    Text(
-                      s.t('device_voice_rate', {'rate': rate}),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontSize: 11.5,
+                    Tooltip(
+                      message: s.t('voice_speed_title'),
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(8),
+                          onTap: () => showVoiceSpeedSheet(context, state),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 4),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    s.t('voice_speed_current', {'rate': rate}),
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      fontSize: 11.5,
+                                      color: scheme.primary,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                Icon(
+                                  Icons.tune_rounded,
+                                  size: 14,
+                                  color: scheme.primary,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ],

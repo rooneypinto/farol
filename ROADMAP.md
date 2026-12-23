@@ -19,7 +19,7 @@ this is an open-source project and priorities are discussed in issues.
   de, lb), language preference and matching on-device voice scripts.
 - Responsive mobile and desktop layouts.
 - Installable PWA shell with manifest, icons and service worker.
-- Unit, state and widget tests plus CI and documentation (32 Flutter tests
+- Unit, state and widget tests plus CI and documentation (33 Flutter tests
   after the M1 integration).
 
 **Acceptance**: `flutter analyze` clean, `flutter test` green, app runs on a
@@ -51,7 +51,7 @@ supported local target and shows the demo end to end.
   "Não avaliado".
 - Source health state (last status/error/items/new, ETag/Last-Modified
   conditional requests) and per-source failure isolation.
-- 20 API tests plus 32 Flutter tests; CI has Flutter, Python and language
+- 20 API tests plus 33 Flutter tests; CI has Flutter, Python and language
   jobs. The website is available in the same six languages.
 - Static M1 briefing export (`farol-export-static --language`) consumed by
   the hosted PWA and native release builds; GitHub Pages workflow refreshes
