@@ -332,7 +332,7 @@ class _WhyCard extends StatelessWidget {
         : matched.isNotEmpty
         ? 'Corresponde aos temas que escolheu: ${matched.join(', ')}. '
               'O ranking dá prioridade a temas escolhidos, notícias '
-              'recentes e factos corroborados por várias fontes.'
+              'recentes e histórias cobertas por várias fontes.'
         : 'Este tema não está nos seus interesses. Ajuste os temas em '
               'Preferências para refinar o briefing.';
 

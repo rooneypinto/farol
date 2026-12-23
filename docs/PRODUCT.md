@@ -26,8 +26,8 @@ calm layer between the reader and the day's reporting.
 3. **The newsroom nerd** — wants to understand how a story was selected and
    which evidence supports or contradicts it.
 
-The interface is in Portuguese in the first release. The data model is
-language-agnostic and additional locales are welcome.
+The interface is in European Portuguese (pt-PT) for the first release. The
+data model is language-agnostic and additional locales are welcome.
 
 ## Product principles
 
@@ -48,11 +48,12 @@ language-agnostic and additional locales are welcome.
 ## MVP scope (current)
 
 - Demo briefing with seven stories and seven fictional outlets.
-- M1 reference API: real public RSS ingestion (5 pt-PT sources),
-  canonical-URL dedupe, lexical story clusters, ranking and source health.
+- M1 reference API: real public RSS ingestion (five Portuguese sources),
+  canonical URL dedupe, lexical story clusters, ranking and source health.
 - Flutter API repository with demo fallback; live stories are labelled
   "Não avaliado" until the M2 trust pipeline exists.
-- Ranking by selected topics, risk/corroboration and freshness.
+- Ranking by selected topics, corroboration and freshness (trust weighting
+  activates in M2).
 - Preferences persisted locally: topics, muted sources, voice speed and
   theme.
 - Story detail with provenance, trust panel, evidence, external link and TTS.

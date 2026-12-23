@@ -169,8 +169,8 @@ class PreferencesPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            'A voz é gerada no próprio dispositivo. Não é '
-                            'enviado áudio para nenhum servidor.',
+                            'A voz é gerada no próprio dispositivo. Nenhum '
+                            'áudio é enviado para servidores.',
                             style: theme.textTheme.bodySmall?.copyWith(
                               fontSize: 12,
                             ),
@@ -233,7 +233,7 @@ class PreferencesPage extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  'Sem conta, sem publicidade e sem tracking '
+                                  'Sem conta, sem publicidade e sem rastreio '
                                   'nesta versão. As preferências são guardadas '
                                   'localmente no dispositivo.',
                                   style: theme.textTheme.bodySmall?.copyWith(

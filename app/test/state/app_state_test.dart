@@ -92,4 +92,12 @@ void main() {
     expect(state.preferences.themeMode, ThemeMode.dark);
     expect(state.preferences.speechRate, 0.6);
   });
+
+  test('rejects unsafe external link schemes', () async {
+    final state = await _createState(FakeSpeechService());
+    addTearDown(state.dispose);
+
+    expect(await state.openExternal('javascript:alert(1)'), isFalse);
+    expect(await state.openExternal('file:///etc/passwd'), isFalse);
+  });
 }

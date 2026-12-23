@@ -2,8 +2,8 @@
 
 ## Supported versions
 
-The repository is currently in prototype stage (`0.1.x`). Security fixes are
-applied to the `main` branch and the latest release only.
+The repository is currently at `0.2.x` (M0 Flutter client + M1 reference API).
+Security fixes are applied to the `main` branch and the latest release only.
 
 ## Reporting a vulnerability
 
@@ -24,10 +24,11 @@ disclosure timeline with you. Credit is given unless you prefer otherwise.
 
 ## Scope
 
-In scope for the current prototype:
+In scope:
 
 - the Flutter app in `app/`;
-- the brand icon generator in `tools/` (local tooling);
+- the reference API in `services/api/`;
+- the brand icon and social preview generators in `tools/` (local tooling);
 - dependency and supply-chain issues affecting the released app.
 
 Out of scope today: production backend (does not exist yet), third-party
@@ -36,15 +37,22 @@ affect developer machines without impacting users.
 
 ## Current threat notes
 
-- The demo app is offline, has no accounts and no server; it stores only
-  preferences locally.
-- The app opens external story/fact-check URLs in the system browser. URL
-  allowlisting and domain verification will be required before live feeds
-  are added.
+- The Flutter client has no accounts and stores only preferences locally.
+  On-device text-to-speech does not send audio to a server.
+- When built with `FAROL_API_BASE_URL`, the client makes read-only `GET`
+  requests to that API. It sends no preferences or device identifiers.
+- The M1 reference API stores public story metadata and source-health rows in
+  SQLite. It has no authentication and is intended for local/reference use;
+  do not expose it publicly without HTTPS, rate limiting, restricted CORS and
+  the production hardening listed in the roadmap.
+- External story and fact-check links are opened in the system browser. The
+  client accepts only `http`/`https` URLs; domain verification and allowlisting
+  remain production tasks.
 - No API keys or secrets belong in the Flutter binary. Future ingestion and
   fact-check credentials must stay server-side.
 
 ## Dependencies
 
 Dependabot is configured for GitHub Actions and Dart/Flutter packages under
-`app/`. Please keep the dependency surface small.
+`app/`. Python dependencies for the reference API are declared in
+`services/api/pyproject.toml`. Please keep the dependency surface small.

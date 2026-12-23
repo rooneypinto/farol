@@ -15,7 +15,7 @@ this is an open-source project and priorities are discussed in issues.
   and on-device TTS.
 - Preferences (topics, muted sources, voice rate, appearance) stored locally.
 - Responsive mobile and desktop layouts.
-- Unit, state and widget tests plus CI and documentation (19 Flutter tests
+- Unit, state and widget tests plus CI and documentation (20 Flutter tests
   after the M1 integration).
 
 **Acceptance**: `flutter analyze` clean, `flutter test` green, app runs on a
@@ -27,7 +27,7 @@ supported local target and shows the demo end to end.
 
 - Reference API in `services/api` (FastAPI + SQLite + httpx + feedparser) with
   an idempotent CLI worker and scheduled-run documentation.
-- Ingestion of 5 public pt-PT RSS feeds: Observador, RTP Notícias, ECO,
+- Ingestion of five public Portuguese RSS feeds: Observador, RTP Notícias, ECO,
   Dinheiro Vivo, Pplware; licence notes recorded per source in
   `farol_api/sources.py`.
 - Normalisation into the `Story` model: title, short summary, canonical URL,
@@ -48,7 +48,7 @@ supported local target and shows the demo end to end.
 **Remaining for production**
 
 - Postgres + pgvector adapter, migrations, backups and scaling beyond SQLite.
-- One licensed/news API integration and explicit source-licence records in
+- One licensed news API integration and explicit source-licence records in
   the database.
 - Multilingual sentence embeddings and a diversity pass in ranking.
 - Hosted source-health dashboard and alerting (the API endpoint exists).
