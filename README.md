@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/preview.svg" alt="Farol — O seu briefing diário, com procedência, contexto e voz." width="100%" />
+  <img src="./assets/preview.svg" alt="Farol — your daily briefing, with provenance, context and voice." width="100%" />
 </p>
 
 # Farol — Your daily briefing, with provenance, context and voice
@@ -11,7 +11,7 @@
 > ES, DE and LB**.
 
 [![CI](https://github.com/rooneypinto/farol/actions/workflows/ci.yml/badge.svg)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
-[![Release v0.6.0](https://img.shields.io/badge/Release-v0.6.0-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
+[![Release v0.6.1](https://img.shields.io/badge/Release-v0.6.1-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
 [![Website](https://img.shields.io/badge/Website-Interactive%20showcase-8b5cf6?logo=githubpages&logoColor=white)](https://rooneypinto.github.io/farol/)
 [![Platforms](https://img.shields.io/badge/Platforms-iOS%20%7C%20Android%20%7C%20macOS%20%7C%20Windows-5eead4.svg)](#quick-start)
 [![Languages](https://img.shields.io/badge/Languages-PT%20%7C%20EN%20%7C%20FR%20%7C%20ES%20%7C%20DE%20%7C%20LB-a78bfa.svg)](#languages)

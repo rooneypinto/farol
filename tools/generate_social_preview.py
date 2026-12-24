@@ -109,13 +109,13 @@ def main() -> None:
     word_width = draw.textlength("farol", font=word_font)
     draw.ellipse((186 + word_width + 6, 134, 186 + word_width + 24, 152), fill=AMBER)
 
-    draw.text((72, 218), "O seu briefing diário.", font=headline_font, fill=CREAM)
-    draw.text((72, 280), "Com procedência, contexto e voz.", font=sub_font, fill=MUTED)
+    draw.text((72, 218), "Your daily briefing.", font=headline_font, fill=CREAM)
+    draw.text((72, 280), "With provenance, context and voice.", font=sub_font, fill=MUTED)
 
     bullets = [
-        "Notícias reais com fonte e ligação ao original",
-        "Confiança explicável, sem veredictos opacos",
-        "Voz nativa no dispositivo · 0 rastreio",
+        "Real news with source and link to the original",
+        "Explainable trust, no opaque verdicts",
+        "Native voice on device · 0 tracking",
         "iOS · Android · macOS · Windows",
     ]
     y = 352
@@ -124,7 +124,7 @@ def main() -> None:
         draw.text((104, y), text, font=bullet_font, fill=SAND)
         y += 40
 
-    pill_text = "Código aberto · MIT · github.com/rooneypinto/farol"
+    pill_text = "Open source · MIT · github.com/rooneypinto/farol"
     pill_width = int(draw.textlength(pill_text, font=pill_font)) + 44
     draw.rounded_rectangle((72, 548, 72 + pill_width, 590), radius=21, fill=AMBER)
     draw.text((94, 569), pill_text, font=pill_font, fill=(42, 26, 5, 255), anchor="lm")

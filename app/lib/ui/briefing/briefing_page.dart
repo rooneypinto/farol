@@ -398,7 +398,7 @@ class _StoryCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       s.sourceLabel(story.source),
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: scheme.onSurface,

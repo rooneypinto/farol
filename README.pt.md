@@ -11,7 +11,7 @@
 > FR, ES, DE e LB**.
 
 [![CI](https://github.com/rooneypinto/farol/actions/workflows/ci.yml/badge.svg)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
-[![Release v0.6.0](https://img.shields.io/badge/Release-v0.6.0-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
+[![Release v0.6.1](https://img.shields.io/badge/Release-v0.6.1-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
 [![Site](https://img.shields.io/badge/Site-Demonstra%C3%A7%C3%A3o%20interativa-8b5cf6?logo=githubpages&logoColor=white)](https://rooneypinto.github.io/farol/)
 [![Plataformas](https://img.shields.io/badge/Plataformas-iOS%20%7C%20Android%20%7C%20macOS%20%7C%20Windows-5eead4.svg)](#arranque-r%C3%A1pido)
 [![Línguas](https://img.shields.io/badge/L%C3%ADnguas-PT%20%7C%20EN%20%7C%20FR%20%7C%20ES%20%7C%20DE%20%7C%20LB-a78bfa.svg)](#l%C3%ADnguas)
