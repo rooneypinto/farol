@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.6.1] - 2026-12-24
+
+### Changed
+
+- **Repository artwork is now in English** for a more neutral, international
+  landing: the README/hero banner (`assets/preview.svg`), the social preview
+  (`assets/social-preview.png` and its docs copy) and the live desktop/mobile
+  screenshots now use English copy. The preview generator was translated so
+  running it again reproduces the English version. Website alt text and
+  captions remain localised for the six site languages.
+- The screenshot build now shows the current app: English interface, weather
+  sidebar, source-country labels and the v0.6.1 trust wording. Source labels
+  may wrap to two lines on narrow story cards so the country is not clipped
+  behind the trust badge.
+- App version is `0.6.1+9`; API version is `0.6.1` (no API behaviour change).
+  Test totals remain **58: 38 Flutter + 20 API**.
+
 ## [0.6.0] - 2026-12-24
 
 ### Added
