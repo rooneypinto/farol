@@ -35,6 +35,10 @@ The list replaced the original Pplware and Dinheiro Vivo feeds. Source
 selection is human curation and is not a truth score; the M1 trust signal
 stays `unassessed`.
 
+Every source row includes a `countryCode` (ISO 3166-1 alpha-2) for the
+publisher's editorial country. The app renders it beside the source name,
+for example “SIC Notícias - Portugal” and “G1 (Globo) - Brasil”.
+
 Only public feeds are used. The service stores title, feed excerpt, canonical
 link and metadata; **full article bodies are never stored**. The article
 remains on the publisher's site. Adding a source is a reviewed change: include

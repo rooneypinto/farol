@@ -95,6 +95,87 @@ class FarolStrings {
 
   String readTime(int minutes) => t('read_time', {'minutes': '$minutes'});
 
+  static const Map<String, Map<String, String>> _countries = {
+    'pt': {
+      'PT': 'Portugal',
+      'BR': 'Brasil',
+      'GB': 'Reino Unido',
+      'US': 'Estados Unidos',
+      'FR': 'França',
+      'ES': 'Espanha',
+      'DE': 'Alemanha',
+      'LU': 'Luxemburgo',
+      'QA': 'Catar',
+    },
+    'en': {
+      'PT': 'Portugal',
+      'BR': 'Brazil',
+      'GB': 'United Kingdom',
+      'US': 'United States',
+      'FR': 'France',
+      'ES': 'Spain',
+      'DE': 'Germany',
+      'LU': 'Luxembourg',
+      'QA': 'Qatar',
+    },
+    'fr': {
+      'PT': 'Portugal',
+      'BR': 'Brésil',
+      'GB': 'Royaume-Uni',
+      'US': 'États-Unis',
+      'FR': 'France',
+      'ES': 'Espagne',
+      'DE': 'Allemagne',
+      'LU': 'Luxembourg',
+      'QA': 'Qatar',
+    },
+    'es': {
+      'PT': 'Portugal',
+      'BR': 'Brasil',
+      'GB': 'Reino Unido',
+      'US': 'Estados Unidos',
+      'FR': 'Francia',
+      'ES': 'España',
+      'DE': 'Alemania',
+      'LU': 'Luxemburgo',
+      'QA': 'Catar',
+    },
+    'de': {
+      'PT': 'Portugal',
+      'BR': 'Brasilien',
+      'GB': 'Vereinigtes Königreich',
+      'US': 'Vereinigte Staaten',
+      'FR': 'Frankreich',
+      'ES': 'Spanien',
+      'DE': 'Deutschland',
+      'LU': 'Luxemburg',
+      'QA': 'Katar',
+    },
+    'lb': {
+      'PT': 'Portugal',
+      'BR': 'Brasilien',
+      'GB': 'Vereenegt Kinnekräich',
+      'US': 'Vereenegt Staaten',
+      'FR': 'Frankräich',
+      'ES': 'Spuenien',
+      'DE': 'Däitschland',
+      'LU': 'Lëtzebuerg',
+      'QA': 'Katar',
+    },
+  };
+
+  String countryName(String code) {
+    final key = code.toUpperCase();
+    return _countries[languageCode]?[key] ?? _countries['en']?[key] ?? key;
+  }
+
+  /// Source name with its editorial country, as requested for live sources.
+  String sourceLabel(NewsSource source) {
+    final code = source.countryCode?.trim();
+    if (code == null || code.isEmpty) return source.name;
+    return '${source.name} - ${countryName(code)}';
+  }
+
   String formatSpeed(double rate) {
     final raw = rate.toStringAsFixed(2);
     return '${languageCode == 'en' ? raw : raw.replaceAll('.', ',')}×';
@@ -280,6 +361,13 @@ class FarolStrings {
       default:
         return '$weekday, ${date.day} $month';
     }
+  }
+
+  String shortWeekday(DateTime date) {
+    final weekdays = _weekdays[languageCode] ?? _weekdays['en']!;
+    final name = weekdays[date.weekday - 1];
+    final short = name.length > 3 ? name.substring(0, 3) : name;
+    return '${short[0].toUpperCase()}${short.substring(1)}';
   }
 }
 

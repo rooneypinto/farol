@@ -20,6 +20,7 @@ Map<String, dynamic> _briefingJson() => {
         'id': 'observador',
         'name': 'Observador',
         'domain': 'observador.pt',
+        'countryCode': 'PT',
         'reputation': null,
       },
       'publishedAt': '2026-12-23T14:00:00+00:00',
@@ -71,6 +72,7 @@ void main() {
       final story = snapshot.stories.single;
       expect(story.title, 'Acordo energético europeu avança');
       expect(story.source.name, 'Observador');
+      expect(story.source.countryCode, 'PT');
       expect(story.source.reputation, isNull);
       expect(story.topics, ['Economia', 'Tecnologia']);
       expect(story.publishedAt, DateTime.utc(2026, 12, 23, 14));

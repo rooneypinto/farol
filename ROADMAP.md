@@ -19,7 +19,7 @@ this is an open-source project and priorities are discussed in issues.
   de, lb), language preference and matching on-device voice scripts.
 - Responsive mobile and desktop layouts.
 - Installable PWA shell with manifest, icons and service worker.
-- Unit, state and widget tests plus CI and documentation (33 Flutter tests
+- Unit, state and widget tests plus CI and documentation (38 Flutter tests
   after the M1 integration).
 
 **Acceptance**: `flutter analyze` clean, `flutter test` green, app runs on a
@@ -51,13 +51,18 @@ supported local target and shows the demo end to end.
   "Não avaliado".
 - Source health state (last status/error/items/new, ETag/Last-Modified
   conditional requests) and per-source failure isolation.
-- 20 API tests plus 33 Flutter tests; CI has Flutter, Python and language
+- 20 API tests plus 38 Flutter tests; CI has Flutter, Python and language
   jobs. The website is available in the same six languages.
 - Static M1 briefing export (`farol-export-static --language`) consumed by
   the hosted PWA and native release builds; GitHub Pages workflow refreshes
   one snapshot per language every hour.
 - Six-language marketing site with auto-detection, persisted language and
   theme controls, and translations of the interactive trust demo.
+- Weather sidebar and detail sheet using approximate IP location and
+  Open-Meteo: current conditions, feels-like, five-day forecast, barometer,
+  wind, humidity, air quality, pollen, fire-weather risk and derived hazard
+  indicators; °C/°F is persisted locally.
+- Source country codes and country labels shown beside source names.
 
 **Remaining for production**
 

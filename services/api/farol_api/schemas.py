@@ -20,6 +20,7 @@ class SourceOut(APIModel):
     id: str
     name: str
     domain: str
+    country_code: str
     language: str
     homepage: str
     default_topics: list[str]

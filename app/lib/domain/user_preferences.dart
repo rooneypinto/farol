@@ -11,6 +11,7 @@ class UserPreferences {
     this.languageCode,
     this.voiceName,
     this.voiceLocale,
+    this.useFahrenheit = false,
   });
 
   factory UserPreferences.defaults() => const UserPreferences(
@@ -21,6 +22,7 @@ class UserPreferences {
     languageCode: null,
     voiceName: null,
     voiceLocale: null,
+    useFahrenheit: false,
   );
 
   /// Selectable voice speed multipliers. 1.0× is normal reading speed.
@@ -52,6 +54,9 @@ class UserPreferences {
   final String? voiceName;
   final String? voiceLocale;
 
+  /// Temperature display preference for the weather sidebar and sheet.
+  final bool useFahrenheit;
+
   UserPreferences copyWith({
     Set<String>? topics,
     Set<String>? mutedSourceIds,
@@ -61,6 +66,7 @@ class UserPreferences {
     String? voiceName,
     String? voiceLocale,
     bool clearVoice = false,
+    bool? useFahrenheit,
   }) {
     return UserPreferences(
       topics: topics ?? this.topics,
@@ -70,6 +76,7 @@ class UserPreferences {
       languageCode: languageCode ?? this.languageCode,
       voiceName: clearVoice ? null : (voiceName ?? this.voiceName),
       voiceLocale: clearVoice ? null : (voiceLocale ?? this.voiceLocale),
+      useFahrenheit: useFahrenheit ?? this.useFahrenheit,
     );
   }
 
@@ -81,6 +88,7 @@ class UserPreferences {
     'languageCode': languageCode,
     'voiceName': voiceName,
     'voiceLocale': voiceLocale,
+    'useFahrenheit': useFahrenheit,
   };
 
   factory UserPreferences.fromJson(Map<String, dynamic> json) {
@@ -108,6 +116,7 @@ class UserPreferences {
       languageCode: json['languageCode'] as String?,
       voiceName: json['voiceName'] as String?,
       voiceLocale: json['voiceLocale'] as String?,
+      useFahrenheit: json['useFahrenheit'] as bool? ?? false,
     );
   }
 

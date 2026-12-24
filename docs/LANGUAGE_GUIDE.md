@@ -71,6 +71,12 @@ Rules for translators and reviewers:
   `language_subtitle`, source copy or the source list, update all six
   languages and check `docs/SOURCES.md`; never imply that an arbitrary web
   search or an unvetted publisher is being used.
+- Source labels include the publisher's editorial country through
+  `FarolStrings.sourceLabel`; add the country code/name to the map in
+  `farol_strings.dart` when adding a source from a new country. The weather
+  sidebar translates WMO condition codes and risk levels instead of showing
+  raw codes; derived weather indicators must always keep the “not official
+  warnings” note.
 - Flutter provides framework strings for the first five languages but not for
   Luxembourgish. `lib/l10n/localization_delegates.dart` therefore loads the
   English Material/Widgets/Cupertino strings for `lb`; Farol's own copy is

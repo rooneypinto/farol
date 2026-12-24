@@ -75,7 +75,10 @@ unvetted publisher.
   voice choice and theme.
 - Story detail with provenance, trust panel, evidence, external link and TTS.
 - Responsive routes: bottom navigation on narrow layouts, sidebar and
-  two-pane reading on wide layouts.
+  two-pane reading on wide layouts. The sidebar includes a localized weather
+  card with a detailed forecast and derived hazard indicators.
+- Source names show their editorial country (for example “SIC Notícias -
+  Portugal” and “G1 (Globo) - Brasil”).
 - Light/dark/system themes.
 - Tests and CI.
 
@@ -109,7 +112,7 @@ Trust and quality:
 
 | Surface | Purpose |
 |---|---|
-| **Hoje** | Date, greeting, daily hero with audio button, ranked story cards |
+| **Hoje** | Date, greeting, daily hero with audio button, ranked story cards, weather sidebar on wide layouts |
 | **Leitura** | Summary, source/domain/recency, trust panel with evidence, "why this story", original link, TTS dock |
 | **Preferências** | Topics, source inclusion, voice speed and local voice choice, appearance, privacy note |
 | **Settings (future)** | Daily notification time, theme, language, data export |

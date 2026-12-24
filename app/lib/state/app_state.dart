@@ -8,8 +8,10 @@ import '../domain/briefing_rank.dart';
 import '../domain/briefing_repository.dart';
 import '../domain/models.dart';
 import '../domain/user_preferences.dart';
+import '../domain/weather.dart';
 import '../l10n/farol_strings.dart';
 import '../services/speech_service.dart';
+import '../services/weather_service.dart';
 
 /// Application state and use cases.
 ///
@@ -20,6 +22,7 @@ class FarolAppState extends ChangeNotifier {
     required this.repository,
     required this.store,
     required this.speech,
+    this.weather,
   }) {
     speech.onComplete = _handleSpeechComplete;
   }
@@ -30,6 +33,9 @@ class FarolAppState extends ChangeNotifier {
   final PreferencesStore store;
   final SpeechService speech;
 
+  /// Optional in tests; the production composition enables Open-Meteo.
+  final WeatherService? weather;
+
   UserPreferences preferences = UserPreferences.defaults();
   List<Story> allStories = const [];
   bool isDemoMode = true;
@@ -38,6 +44,12 @@ class FarolAppState extends ChangeNotifier {
   bool isLoadingVoices = false;
   String? errorMessage;
   List<SpeechVoice> availableVoices = const [];
+  WeatherReport? weatherReport;
+  bool isLoadingWeather = false;
+  bool weatherFailed = false;
+  int _weatherRequest = 0;
+
+  bool get weatherEnabled => weather != null;
 
   /// Story id (or [briefingVoiceId]) currently being read aloud.
   String? speakingId;
@@ -86,7 +98,7 @@ class FarolAppState extends ChangeNotifier {
       isLoading = false;
       _notify();
     }
-    await _loadVoices();
+    await Future.wait([_loadVoices(), _loadWeather()]);
   }
 
   Future<void> retry() async {
@@ -165,6 +177,36 @@ class FarolAppState extends ChangeNotifier {
   Future<void> setThemeMode(ThemeMode mode) async {
     _updatePreferences(preferences.copyWith(themeMode: mode));
     await _persist();
+  }
+
+  Future<void> setWeatherFahrenheit(bool value) async {
+    if (preferences.useFahrenheit == value) return;
+    _updatePreferences(preferences.copyWith(useFahrenheit: value));
+    await _persist();
+  }
+
+  Future<void> refreshWeather() => _loadWeather();
+
+  Future<void> _loadWeather() async {
+    final service = weather;
+    if (service == null) return;
+    final request = ++_weatherRequest;
+    isLoadingWeather = true;
+    weatherFailed = false;
+    _notify();
+    try {
+      final report = await service.fetch();
+      if (request != _weatherRequest || _disposed) return;
+      weatherReport = report;
+    } catch (_) {
+      if (request != _weatherRequest || _disposed) return;
+      weatherFailed = true;
+    } finally {
+      if (request == _weatherRequest) {
+        isLoadingWeather = false;
+        _notify();
+      }
+    }
   }
 
   Future<void> setLanguage(String code) async {
@@ -255,7 +297,7 @@ class FarolAppState extends ChangeNotifier {
       final story = top[i];
       buffer.write(
         ' ${i + 1}. ${story.title}. ${story.summary} '
-        '${strings.t('tts_source', {'source': story.source.name})}',
+        '${strings.t('tts_source', {'source': strings.sourceLabel(story.source)})}',
       );
     }
     buffer.write(' ${strings.t('tts_outro')}');
@@ -277,7 +319,7 @@ class FarolAppState extends ChangeNotifier {
         : story.verification.summary;
     final buffer = StringBuffer(
       '${story.title}. ${story.summary} '
-      '${strings.t('tts_article_source', {'source': story.source.name})} '
+      '${strings.t('tts_article_source', {'source': strings.sourceLabel(story.source)})} '
       '$verification',
     );
     await _startSpeaking(story.id, buffer.toString());
@@ -354,8 +396,10 @@ class FarolAppState extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _weatherRequest++;
     speech.onComplete = null;
     unawaited(speech.stop());
+    weather?.close();
     super.dispose();
   }
 }

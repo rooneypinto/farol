@@ -101,7 +101,9 @@ FarolAppState  (ChangeNotifier)
   feed categories plus six-language keyword sets for 17 shared topics, and
   title-similarity clustering restricted to the same language.
 - **Curated sources**: 60 public feeds across PT, EN, FR, ES, DE and LB, each
-  with a language group, default topics and licence note. See
+  with a language group, default topics, country code and licence note; the
+  country code is returned by `/v1/sources` and shown with source names in the
+  app. See
   [SOURCES.md](SOURCES.md) for the reviewed list and selection policy. Source
   selection is human curation, not a trust verdict.
 - **Storage**: SQLite tables `source_health`, `clusters`, `stories`. Canonical
@@ -238,12 +240,25 @@ sources. Respect publisher licensing: metadata only, always link to originals.
 - Dependency review and Dependabot are enabled in the repository.
 - See [PRIVACY.md](PRIVACY.md) for data mapping and the local-first stance.
 
+### Weather panel (v0.6)
+
+`OpenMeteoWeatherService` performs a city-level IP geolocation (with three
+fallback providers), then requests Open-Meteo forecast and air-quality data.
+It stores the parsed `WeatherReport` in `FarolAppState`; no coordinates are
+persisted. Air-quality/pollen values and a few derived event indicators are
+shown in a detail sheet opened from the sidebar card. The risk flags are
+explicitly labelled as forecast-derived, not official warnings; see
+[WEATHER.md](WEATHER.md). The service is injected into the app state, so all
+tests run against a deterministic fake.
+
 ## Testing strategy
 
-- **Flutter**: 33 tests — domain ranking, preferences JSON and migrations,
+- **Flutter**: 38 tests — domain ranking, preferences JSON and migrations,
   app state, language switch and localized demo/TTS, six-language
-  key/placeholder parity, shared 17-topic labels, voice selection and the inline article voice/speed picker, API
-  repository parsing/fallback, mobile reading path (feed → detail → TTS),
+  key/placeholder parity, shared 17-topic labels, voice selection and the
+  inline article voice/speed picker, weather service parsing and fallbacks,
+  weather sidebar/detail sheet, source-country labels, API repository
+  parsing/fallback, mobile reading path (feed → detail → TTS),
   briefing pause/stop, direct language menu, live API data hiding demo labels,
   and the desktop two-pane layout.
 - **API**: 20 pytest tests — URL canonicalisation, HTML cleaning, topic

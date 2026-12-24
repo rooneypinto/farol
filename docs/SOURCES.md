@@ -11,6 +11,14 @@ domains. The list is human-curated; "curated" is not a truth score and does
 not replace the app's neutral **"Não avaliado"** trust signal (M2 is still
 research).
 
+Each source also records its editorial country code (`country_code`, exposed as
+`countryCode` by the API). The app shows it next to the source name — for
+example “SIC Notícias - Portugal” and “G1 (Globo) - Brasil”. This is the
+publisher or language service's editorial home, not a guess based on the
+language of the feed or the country where a story happened; the
+Portuguese-language BBC Brasil is labelled Brazil while BBC News is labelled
+the United Kingdom.
+
 ## Selection principles
 
 - A recognised newsroom or public broadcaster with a public editorial identity,

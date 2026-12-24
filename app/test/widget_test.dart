@@ -40,6 +40,7 @@ void main() {
 
     expect(find.text('Em destaque'), findsOneWidget);
     expect(find.text('BRIEFING DIÁRIO'), findsOneWidget);
+    expect(find.textContaining('Jornal do Atlântico - Portugal'), findsWidgets);
 
     final firstTitle = state.stories.first.title;
     await tester.ensureVisible(find.text(firstTitle));
@@ -327,5 +328,53 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Fechar'), findsNothing);
     expect(find.text('Voz e velocidade · 1,25×'), findsOneWidget);
+  });
+
+  testWidgets('sidebar weather card opens the full weather sheet', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final weather = FakeWeatherService(sampleWeatherReport());
+    final state = FarolAppState(
+      repository: DemoBriefingRepository(),
+      store: _ptStore(),
+      speech: FakeSpeechService(),
+      weather: weather,
+    );
+
+    await tester.pumpWidget(FarolApp(state: state));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Luxemburgo'), findsOneWidget);
+    expect(find.text('18°C'), findsOneWidget);
+    expect(find.text('Ver previsão completa'), findsOneWidget);
+    expect(find.text('METEOROLOGIA'), findsOneWidget);
+
+    await tester.tap(find.text('Ver previsão completa'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Detalhes de agora'), findsOneWidget);
+    expect(find.text('Barómetro'), findsOneWidget);
+    expect(find.text('Qualidade do ar'), findsOneWidget);
+    expect(find.text('Pólen'), findsOneWidget);
+    expect(find.text('Risco de incêndio'), findsOneWidget);
+    expect(find.text('Riscos e eventos'), findsOneWidget);
+    expect(find.text('Trovoadas e tornado'), findsOneWidget);
+
+    await tester.tap(find.text('°F'));
+    await tester.pumpAndSettle();
+    expect(state.preferences.useFahrenheit, isTrue);
+    expect(find.text('65°F'), findsWidgets);
+
+    await tester.ensureVisible(find.text('Fechar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Fechar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Detalhes de agora'), findsNothing);
+    expect(find.text('65°F'), findsOneWidget);
   });
 }
