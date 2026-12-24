@@ -13,6 +13,7 @@ void main() {
       languageCode: 'fr',
       voiceName: 'Samantha',
       voiceLocale: 'en-GB',
+      useFahrenheit: true,
     );
 
     final decoded = UserPreferences.fromJson(preferences.toJson());
@@ -24,6 +25,7 @@ void main() {
     expect(decoded.languageCode, 'fr');
     expect(decoded.voiceName, 'Samantha');
     expect(decoded.voiceLocale, 'en-GB');
+    expect(decoded.useFahrenheit, isTrue);
   });
 
   test('falls back to defaults for malformed data', () {

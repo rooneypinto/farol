@@ -11,17 +11,17 @@
 > ES, DE and LB**.
 
 [![CI](https://github.com/rooneypinto/farol/actions/workflows/ci.yml/badge.svg)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
-[![Release v0.5.1](https://img.shields.io/badge/Release-v0.5.1-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
+[![Release v0.6.0](https://img.shields.io/badge/Release-v0.6.0-10b981.svg)](https://github.com/rooneypinto/farol/releases/latest)
 [![Website](https://img.shields.io/badge/Website-Interactive%20showcase-8b5cf6?logo=githubpages&logoColor=white)](https://rooneypinto.github.io/farol/)
 [![Platforms](https://img.shields.io/badge/Platforms-iOS%20%7C%20Android%20%7C%20macOS%20%7C%20Windows-5eead4.svg)](#quick-start)
 [![Languages](https://img.shields.io/badge/Languages-PT%20%7C%20EN%20%7C%20FR%20%7C%20ES%20%7C%20DE%20%7C%20LB-a78bfa.svg)](#languages)
 [![Flutter](https://img.shields.io/badge/Built%20with-Flutter-0D5C55?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Privacy: local-first](https://img.shields.io/badge/Privacy-local--first-34d399.svg)](docs/PRIVACY.md)
-[![Tests: 53](https://img.shields.io/badge/Tests-33%20Flutter%20%2B%2020%20API-0D5C55)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
+[![Tests: 58](https://img.shields.io/badge/Tests-38%20Flutter%20%2B%2020%20API-0D5C55)](https://github.com/rooneypinto/farol/actions/workflows/ci.yml)
 [![Stars](https://img.shields.io/github/stars/rooneypinto/farol?style=social)](https://github.com/rooneypinto/farol/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Install the app:** [`https://rooneypinto.github.io/farol/app/`](https://rooneypinto.github.io/farol/app/) · **Website:** [`https://rooneypinto.github.io/farol/`](https://rooneypinto.github.io/farol/) · **Source:** [`docs/index.html`](./docs/index.html) · **Português:** [`README.pt.md`](./README.pt.md) · **Documentation:** [Install guide](docs/INSTALL.md) · [Curated sources](docs/SOURCES.md) · [Product](docs/PRODUCT.md) · [Architecture](docs/ARCHITECTURE.md) · [Trust model](docs/TRUST_MODEL.md) · [Language guide](docs/LANGUAGE_GUIDE.md) · [Roadmap](ROADMAP.md)
+**Install the app:** [`https://rooneypinto.github.io/farol/app/`](https://rooneypinto.github.io/farol/app/) · **Website:** [`https://rooneypinto.github.io/farol/`](https://rooneypinto.github.io/farol/) · **Source:** [`docs/index.html`](./docs/index.html) · **Português:** [`README.pt.md`](./README.pt.md) · **Documentation:** [Install guide](docs/INSTALL.md) · [Curated sources](docs/SOURCES.md) · [Product](docs/PRODUCT.md) · [Architecture](docs/ARCHITECTURE.md) · [Trust model](docs/TRUST_MODEL.md) · [Language guide](docs/LANGUAGE_GUIDE.md) · [Weather](docs/WEATHER.md) · [Roadmap](ROADMAP.md)
 
 Farol is an open-source daily news briefing app: it selects a calm, personal
 briefing for the day, shows where each story comes from, explains the evidence
@@ -110,11 +110,13 @@ opaque score. Farol takes a different route:
 | Website in the same six languages: auto-detect, persisted picker, localized demo and docs copy, light/dark/system theme | ✅ |
 | Text-to-speech: briefing, article playback, pause/resume/stop, saved speed and best local voice choice; the article dock opens **Voz e velocidade** inline | ✅ native `flutter_tts` + web SpeechSynthesis service |
 | Bundled demo stories, outlets and fact-checks, clearly marked as fictional | ✅ |
+| Weather sidebar: current conditions, feels-like, today + four-day forecast, wind/gusts, barometer, humidity, air quality, pollen, fire risk and derived hazard indicators | ✅ Open-Meteo (see [WEATHER.md](docs/WEATHER.md)) |
+| Source country shown next to every source label (e.g. SIC Notícias - Portugal, G1 (Globo) - Brasil) | ✅ API `countryCode` |
 | Curated quality sources: 60 public feeds in PT, EN, FR, ES, DE and LB; language-specific source sets | ✅ [source list](docs/SOURCES.md) |
 | Live RSS ingestion, language-aware clustering, canonical-URL dedupe | ✅ reference API |
 | FastAPI service: ranked briefing, language routes, sources, source health, `unassessed` trust metadata | ✅ 20 API tests |
 | Flutter HTTP repository with automatic fallback to labelled demo content | ✅ (`--dart-define=FAROL_API_BASE_URL=…`) |
-| Automated Flutter tests (domain, state, API parsing, localization parity, mobile + desktop widget tests) | ✅ 33 tests |
+| Automated Flutter tests (domain, state, API parsing, localization parity, mobile + desktop widget tests) | ✅ 38 tests |
 | Installable web app (PWA) on GitHub Pages; static M1 briefing refreshed hourly | ✅ [Open app](https://rooneypinto.github.io/farol/app/) |
 | Unsigned direct downloads: Android APK, Windows x64 ZIP, macOS universal ZIP, SHA256SUMS | ✅ [Latest release](https://github.com/rooneypinto/farol/releases/latest) |
 | Branding: original icon, editorial typography, light/dark themes; app footer with licence, local-first note and AI attribution | ✅ |

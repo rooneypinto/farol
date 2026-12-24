@@ -5,6 +5,49 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] - 2026-12-24
+
+### Added
+
+- **Weather sidebar and detail sheet.** On wide layouts a compact weather card
+  sits above the language/footer block in the sidebar. It shows the current
+  temperature and condition, feels-like temperature, today's high/low and the
+  next four days. Tapping **Ver previsão completa** opens a scrollable sheet
+  with a five-day forecast, wind, gusts and direction, sea-level pressure and
+  three-hour trend, humidity, European AQI, pollen, fire-weather risk and
+  derived indicators for extreme heat, extreme cold, heavy snow, floods,
+  thunderstorms/tornado and strong wind.
+- **Weather is localised in all six languages**, with a persisted °C/°F toggle.
+  Day labels reuse the app's existing localized weekday names, and weather
+  sheet metrics use Celsius/Fahrenheit conversion at display time.
+- **Open-Meteo weather, air quality and CAMS pollen data**, plus city-level IP
+  geolocation through four key-free providers with automatic fallback. No GPS
+  permission is requested and the approximate location is session-only. If all
+  providers fail, the sidebar shows a retry state rather than invented weather.
+  From the forecast Farol also derives hazard indicators; they are explicitly
+  labelled as calculated indicators, not official warnings. Details and
+  thresholds are in [docs/WEATHER.md](docs/WEATHER.md).
+- **Publisher country beside source names.** The API now returns
+  `countryCode` for every curated source; the app displays it in story cards,
+  article headers, Preferences source lists, live evidence and TTS copy — for
+  example “SIC Notícias - Portugal” and “G1 (Globo) - Brasil”. The editorial
+  country is localized in all six languages. Demo sources carry the demo label
+  “Portugal”; older snapshots without a field degrade to the source name.
+- The sidebar risk disclaimer now reads **“O Farol ainda não calcula um sinal
+  de risco para notícias reais.”** (translated for the other five languages)
+  instead of “Sem avaliação de risco automática.” The value is still honest
+  about M1 while no longer suggesting that a manual assessment exists.
+
+### Changed
+
+- App version is `0.6.0+8`; API version is `0.6.0`; tests now total
+  **58: 38 Flutter + 20 API**. New tests cover the weather service parsing and
+  provider fallback, weather state/preferences, the sidebar/detail sheet UI,
+  source country parsing/response fields and localized country labels.
+- `docs/WEATHER.md` documents the providers, thresholds, limitations and
+  privacy posture; [docs/PRIVACY.md](docs/PRIVACY.md) and
+  [docs/SOURCES.md](docs/SOURCES.md) describe the new network and country data.
+
 ## [0.5.1] - 2026-12-24
 
 ### Added

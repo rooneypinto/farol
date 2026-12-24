@@ -24,11 +24,22 @@
   and GitHub Actions refreshes the snapshots hourly. There is no hosted application
   server, account or analytics service. If the fetch fails, the app shows
   labelled demo content.
+- **Weather is online and approximate.** Production builds request a
+  city-level location derived from the public IP address, then ask
+  Open-Meteo for the forecast, air quality and pollen. The app does not
+  request GPS or device-location permission, does not store the coordinates
+  or city, and keeps them only for the current session. The IP-location
+  providers (`ipapi.co`, `get.geojs.io`, `ipinfo.io`, `ipwho.is`) and
+  Open-Meteo receive the IP address or coordinates as part of that request.
+  The sidebar offers a retry if all providers fail; no weather values are
+  invented. The temperature-unit preference is stored locally with the other
+  preferences. See [WEATHER.md](WEATHER.md) for the indicators and limits.
 - Demo content is bundled offline when the app is built without an API URL.
   Opening a story link launches the system browser with an external URL; that
   browser has its own privacy policy.
-- The app does not request location, contacts, microphone or notifications in
-  this version.
+- The app does not request device-location permission, contacts, microphone
+  or notifications in this version. Weather uses an approximate IP-derived
+  city, as described above.
 
 To erase local data: clear the app's storage (mobile) or uninstall it, or
 remove the preferences key via a developer build.

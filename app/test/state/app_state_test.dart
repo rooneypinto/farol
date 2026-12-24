@@ -8,13 +8,17 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fakes.dart';
 
-Future<FarolAppState> _createState(FakeSpeechService speech) async {
+Future<FarolAppState> _createState(
+  FakeSpeechService speech, {
+  FakeWeatherService? weather,
+}) async {
   final state = FarolAppState(
     repository: DemoBriefingRepository(),
     store: MemoryPreferencesStore(
       UserPreferences.defaults().copyWith(languageCode: 'pt'),
     ),
     speech: speech,
+    weather: weather,
   );
   await state.init();
   return state;
@@ -124,6 +128,27 @@ void main() {
     await state.readBriefing();
     expect(speech.lastLanguageCode, 'en');
     expect(speech.lastText, contains('This is your Farol briefing'));
+  });
+
+  test('loads weather and persists the Fahrenheit preference', () async {
+    final weather = FakeWeatherService(sampleWeatherReport());
+    final state = await _createState(FakeSpeechService(), weather: weather);
+    addTearDown(state.dispose);
+
+    expect(state.weatherEnabled, isTrue);
+    expect(state.weatherReport?.location.city, 'Luxemburgo');
+    expect(weather.fetchCount, 1);
+    expect(state.weatherFailed, isFalse);
+
+    await state.setWeatherFahrenheit(true);
+    expect(state.preferences.useFahrenheit, isTrue);
+    expect((await state.store.load()).useFahrenheit, isTrue);
+
+    weather.fail = true;
+    await state.refreshWeather();
+    expect(state.weatherFailed, isTrue);
+    expect(state.weatherReport, isNotNull);
+    expect(state.isLoadingWeather, isFalse);
   });
 
   test(

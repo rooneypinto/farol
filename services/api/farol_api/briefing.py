@@ -29,6 +29,7 @@ def source_out(source: SourceConfig) -> SourceOut:
         id=source.id,
         name=source.name,
         domain=source.domain,
+        country_code=source.country_code,
         language=source.language,
         homepage=source.homepage,
         default_topics=list(source.default_topics),

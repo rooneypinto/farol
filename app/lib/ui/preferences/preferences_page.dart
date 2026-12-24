@@ -130,7 +130,7 @@ class PreferencesPage extends StatelessWidget {
                                                 CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                sources[i].name,
+                                                s.sourceLabel(sources[i]),
                                                 style: const TextStyle(
                                                   fontSize: 14,
                                                   fontWeight: FontWeight.w600,
@@ -149,7 +149,7 @@ class PreferencesPage extends StatelessWidget {
                                         const SizedBox(width: 8),
                                         Semantics(
                                           label: s.t('include_source', {
-                                            'name': sources[i].name,
+                                            'name': s.sourceLabel(sources[i]),
                                           }),
                                           child: Switch.adaptive(
                                             value: !preferences.mutedSourceIds

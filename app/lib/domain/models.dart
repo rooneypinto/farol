@@ -22,6 +22,7 @@ class NewsSource {
     required this.name,
     required this.domain,
     required this.reputation,
+    this.countryCode,
   });
 
   factory NewsSource.fromJson(Map<String, dynamic> json) {
@@ -30,6 +31,7 @@ class NewsSource {
       name: json['name'] as String,
       domain: json['domain'] as String,
       reputation: (json['reputation'] as num?)?.toInt(),
+      countryCode: json['countryCode'] as String?,
     );
   }
 
@@ -40,6 +42,10 @@ class NewsSource {
   /// Curated reputation score between 0 and 100 (0 unknown, 100 excellent).
   /// Null means the source has not been assessed yet (M1 live feeds).
   final int? reputation;
+
+  /// ISO 3166-1 alpha-2 country code for the publisher's editorial country.
+  /// Older snapshots and local test fixtures may omit it.
+  final String? countryCode;
 }
 
 /// A single traceable reason behind a [VerificationReport].

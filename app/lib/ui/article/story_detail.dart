@@ -34,7 +34,7 @@ List<EvidenceItem> _verificationEvidence(
     EvidenceItem(
       label: s.t('live_evidence_source'),
       detail: s.t('live_evidence_source_detail', {
-        'name': story.source.name,
+        'name': s.sourceLabel(story.source),
         'domain': story.source.domain,
       }),
     ),
@@ -134,7 +134,7 @@ class StoryDetail extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                story.source.name,
+                                s.sourceLabel(story.source),
                                 style: theme.textTheme.titleMedium,
                               ),
                               const SizedBox(height: 2),

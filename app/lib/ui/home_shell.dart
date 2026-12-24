@@ -4,6 +4,7 @@ import '../state/app_state.dart';
 import 'briefing/briefing_page.dart';
 import 'preferences/preferences_page.dart';
 import 'widgets/farol_widgets.dart';
+import 'widgets/weather_panel.dart';
 
 /// Responsive shell: bottom navigation on phones/tablets, a slim editorial
 /// sidebar on desktop widths.
@@ -57,6 +58,7 @@ class _HomeShellState extends State<HomeShell> {
                       isDemoMode: widget.state.isDemoMode,
                       languageCode: widget.state.languageCode,
                       onSelectLanguage: widget.state.setLanguage,
+                      state: widget.state,
                     ),
                     VerticalDivider(
                       width: 1,
@@ -101,6 +103,7 @@ class _SideNav extends StatelessWidget {
     required this.isDemoMode,
     required this.languageCode,
     required this.onSelectLanguage,
+    required this.state,
   });
 
   final int selectedIndex;
@@ -108,6 +111,7 @@ class _SideNav extends StatelessWidget {
   final bool isDemoMode;
   final String languageCode;
   final ValueChanged<String> onSelectLanguage;
+  final FarolAppState state;
 
   @override
   Widget build(BuildContext context) {
@@ -146,6 +150,10 @@ class _SideNav extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if (state.weatherEnabled) ...[
+                      WeatherSidebarCard(state: state),
+                      const SizedBox(height: 14),
+                    ],
                     LanguageMenuButton(
                       languageCode: languageCode,
                       onSelected: onSelectLanguage,

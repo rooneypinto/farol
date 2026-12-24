@@ -41,6 +41,7 @@ class SourceConfig:
     language: str
     homepage: str
     default_topics: tuple[str, ...]
+    country_code: str = ""
     license_notes: str = LICENSE_NOTE
 
     @property
@@ -58,6 +59,7 @@ _PT_SOURCES = (
         language="pt-PT",
         homepage="https://www.publico.pt/",
         default_topics=("Sociedade",),
+        country_code="PT",
     ),
     SourceConfig(
         id="expresso",
@@ -71,6 +73,7 @@ _PT_SOURCES = (
         language="pt-PT",
         homepage="https://expresso.pt/",
         default_topics=("Sociedade",),
+        country_code="PT",
     ),
     SourceConfig(
         id="observador",
@@ -80,6 +83,7 @@ _PT_SOURCES = (
         language="pt-PT",
         homepage="https://observador.pt/",
         default_topics=("Sociedade",),
+        country_code="PT",
     ),
     SourceConfig(
         id="rtp",
@@ -89,6 +93,7 @@ _PT_SOURCES = (
         language="pt-PT",
         homepage="https://www.rtp.pt/noticias/",
         default_topics=("Sociedade",),
+        country_code="PT",
     ),
     SourceConfig(
         id="eco",
@@ -98,6 +103,7 @@ _PT_SOURCES = (
         language="pt-PT",
         homepage="https://eco.sapo.pt/",
         default_topics=("Economia",),
+        country_code="PT",
     ),
     SourceConfig(
         id="negocios",
@@ -107,6 +113,7 @@ _PT_SOURCES = (
         language="pt-PT",
         homepage="https://www.jornaldenegocios.pt/",
         default_topics=("Economia",),
+        country_code="PT",
     ),
     SourceConfig(
         id="bbc_brasil",
@@ -116,6 +123,7 @@ _PT_SOURCES = (
         language="pt-BR",
         homepage="https://www.bbc.com/portuguese",
         default_topics=("Mundo",),
+        country_code="BR",
     ),
     SourceConfig(
         id="sic",
@@ -129,6 +137,7 @@ _PT_SOURCES = (
         language="pt-PT",
         homepage="https://sicnoticias.pt/",
         default_topics=("Sociedade",),
+        country_code="PT",
     ),
     SourceConfig(
         id="estadao",
@@ -138,6 +147,7 @@ _PT_SOURCES = (
         language="pt-BR",
         homepage="https://www.estadao.com.br/",
         default_topics=("Sociedade", "Política"),
+        country_code="BR",
     ),
     SourceConfig(
         id="g1",
@@ -147,6 +157,7 @@ _PT_SOURCES = (
         language="pt-BR",
         homepage="https://g1.globo.com/",
         default_topics=("Sociedade",),
+        country_code="BR",
     ),
     SourceConfig(
         id="folha",
@@ -156,6 +167,7 @@ _PT_SOURCES = (
         language="pt-BR",
         homepage="https://www.folha.uol.com.br/",
         default_topics=("Sociedade",),
+        country_code="BR",
     ),
     SourceConfig(
         id="cnnbrasil",
@@ -165,6 +177,7 @@ _PT_SOURCES = (
         language="pt-BR",
         homepage="https://www.cnnbrasil.com.br/",
         default_topics=("Sociedade",),
+        country_code="BR",
     ),
 )
 
@@ -177,6 +190,7 @@ _EN_SOURCES = (
         language="en-GB",
         homepage="https://www.theguardian.com/world",
         default_topics=("Mundo",),
+        country_code="GB",
     ),
     SourceConfig(
         id="bbc",
@@ -186,6 +200,7 @@ _EN_SOURCES = (
         language="en-GB",
         homepage="https://www.bbc.co.uk/news/world",
         default_topics=("Mundo",),
+        country_code="GB",
     ),
     SourceConfig(
         id="ft",
@@ -195,6 +210,7 @@ _EN_SOURCES = (
         language="en-GB",
         homepage="https://www.ft.com/",
         default_topics=("Economia", "Mundo"),
+        country_code="GB",
     ),
     SourceConfig(
         id="economist",
@@ -204,6 +220,7 @@ _EN_SOURCES = (
         language="en-GB",
         homepage="https://www.economist.com/latest",
         default_topics=("Mundo", "Política", "Economia"),
+        country_code="GB",
     ),
     SourceConfig(
         id="nytimes",
@@ -213,6 +230,7 @@ _EN_SOURCES = (
         language="en-US",
         homepage="https://www.nytimes.com/",
         default_topics=("Mundo", "Política"),
+        country_code="US",
     ),
     SourceConfig(
         id="washingtonpost",
@@ -222,6 +240,7 @@ _EN_SOURCES = (
         language="en-US",
         homepage="https://www.washingtonpost.com/world/",
         default_topics=("Mundo",),
+        country_code="US",
     ),
     SourceConfig(
         id="politico",
@@ -231,6 +250,7 @@ _EN_SOURCES = (
         language="en-US",
         homepage="https://www.politico.com/",
         default_topics=("Política",),
+        country_code="US",
     ),
     SourceConfig(
         id="atlantic",
@@ -240,6 +260,7 @@ _EN_SOURCES = (
         language="en-US",
         homepage="https://www.theatlantic.com/",
         default_topics=("Sociedade", "Cultura"),
+        country_code="US",
     ),
     SourceConfig(
         id="wired",
@@ -249,6 +270,7 @@ _EN_SOURCES = (
         language="en-US",
         homepage="https://www.wired.com/",
         default_topics=("Tecnologia", "Ciência"),
+        country_code="US",
     ),
     SourceConfig(
         id="nature",
@@ -258,6 +280,7 @@ _EN_SOURCES = (
         language="en-GB",
         homepage="https://www.nature.com/",
         default_topics=("Ciência",),
+        country_code="GB",
     ),
     SourceConfig(
         id="npr",
@@ -267,6 +290,7 @@ _EN_SOURCES = (
         language="en-US",
         homepage="https://www.npr.org/",
         default_topics=("Sociedade",),
+        country_code="US",
     ),
     SourceConfig(
         id="aljazeera",
@@ -276,6 +300,7 @@ _EN_SOURCES = (
         language="en-GB",
         homepage="https://www.aljazeera.com/",
         default_topics=("Mundo",),
+        country_code="QA",
     ),
     SourceConfig(
         id="cnbc",
@@ -285,6 +310,7 @@ _EN_SOURCES = (
         language="en-US",
         homepage="https://www.cnbc.com/",
         default_topics=("Economia",),
+        country_code="US",
     ),
 )
 
@@ -297,6 +323,7 @@ _FR_SOURCES = (
         language="fr-FR",
         homepage="https://www.lemonde.fr/",
         default_topics=("Mundo", "Política"),
+        country_code="FR",
     ),
     SourceConfig(
         id="lefigaro",
@@ -306,6 +333,7 @@ _FR_SOURCES = (
         language="fr-FR",
         homepage="https://www.lefigaro.fr/",
         default_topics=("Mundo", "Política"),
+        country_code="FR",
     ),
     SourceConfig(
         id="lepoint",
@@ -315,6 +343,7 @@ _FR_SOURCES = (
         language="fr-FR",
         homepage="https://www.lepoint.fr/",
         default_topics=("Mundo", "Política"),
+        country_code="FR",
     ),
     SourceConfig(
         id="france24",
@@ -324,6 +353,7 @@ _FR_SOURCES = (
         language="fr-FR",
         homepage="https://www.france24.com/fr/",
         default_topics=("Mundo",),
+        country_code="FR",
     ),
     SourceConfig(
         id="euronews_fr",
@@ -333,6 +363,7 @@ _FR_SOURCES = (
         language="fr-FR",
         homepage="https://fr.euronews.com/",
         default_topics=("Mundo",),
+        country_code="FR",
     ),
     SourceConfig(
         id="rfi",
@@ -342,6 +373,7 @@ _FR_SOURCES = (
         language="fr-FR",
         homepage="https://www.rfi.fr/fr/",
         default_topics=("Mundo",),
+        country_code="FR",
     ),
     SourceConfig(
         id="lexpress",
@@ -351,6 +383,7 @@ _FR_SOURCES = (
         language="fr-FR",
         homepage="https://www.lexpress.fr/",
         default_topics=("Mundo", "Política"),
+        country_code="FR",
     ),
     SourceConfig(
         id="mediapart",
@@ -360,6 +393,7 @@ _FR_SOURCES = (
         language="fr-FR",
         homepage="https://www.mediapart.fr/",
         default_topics=("Política", "Sociedade"),
+        country_code="FR",
     ),
     SourceConfig(
         id="courrier_international",
@@ -369,6 +403,7 @@ _FR_SOURCES = (
         language="fr-FR",
         homepage="https://www.courrierinternational.com/",
         default_topics=("Mundo",),
+        country_code="FR",
     ),
     SourceConfig(
         id="lessentiel",
@@ -378,6 +413,7 @@ _FR_SOURCES = (
         language="fr-FR",
         homepage="https://www.lessentiel.lu/fr",
         default_topics=("Sociedade",),
+        country_code="LU",
     ),
 )
 
@@ -390,6 +426,7 @@ _ES_SOURCES = (
         language="es-ES",
         homepage="https://elpais.com/",
         default_topics=("Mundo", "Política"),
+        country_code="ES",
     ),
     SourceConfig(
         id="elmundo",
@@ -399,6 +436,7 @@ _ES_SOURCES = (
         language="es-ES",
         homepage="https://www.elmundo.es/",
         default_topics=("Mundo", "Política"),
+        country_code="ES",
     ),
     SourceConfig(
         id="lavanguardia",
@@ -408,6 +446,7 @@ _ES_SOURCES = (
         language="es-ES",
         homepage="https://www.lavanguardia.com/",
         default_topics=("Mundo", "Política"),
+        country_code="ES",
     ),
     SourceConfig(
         id="eldiario",
@@ -417,6 +456,7 @@ _ES_SOURCES = (
         language="es-ES",
         homepage="https://www.eldiario.es/",
         default_topics=("Política", "Sociedade"),
+        country_code="ES",
     ),
     SourceConfig(
         id="abc",
@@ -426,6 +466,7 @@ _ES_SOURCES = (
         language="es-ES",
         homepage="https://www.abc.es/",
         default_topics=("Mundo", "Política"),
+        country_code="ES",
     ),
     SourceConfig(
         id="elconfidencial",
@@ -435,6 +476,7 @@ _ES_SOURCES = (
         language="es-ES",
         homepage="https://www.elconfidencial.com/",
         default_topics=("Sociedade",),
+        country_code="ES",
     ),
     SourceConfig(
         id="elespanol",
@@ -444,6 +486,7 @@ _ES_SOURCES = (
         language="es-ES",
         homepage="https://www.elespanol.com/",
         default_topics=("Política", "Sociedade"),
+        country_code="ES",
     ),
     SourceConfig(
         id="infolibre",
@@ -453,6 +496,7 @@ _ES_SOURCES = (
         language="es-ES",
         homepage="https://www.infolibre.es/",
         default_topics=("Política",),
+        country_code="ES",
     ),
 )
 
@@ -465,6 +509,7 @@ _DE_SOURCES = (
         language="de-DE",
         homepage="https://www.spiegel.de/",
         default_topics=("Mundo", "Política"),
+        country_code="DE",
     ),
     SourceConfig(
         id="zeit",
@@ -474,6 +519,7 @@ _DE_SOURCES = (
         language="de-DE",
         homepage="https://www.zeit.de/",
         default_topics=("Mundo", "Política"),
+        country_code="DE",
     ),
     SourceConfig(
         id="faz",
@@ -483,6 +529,7 @@ _DE_SOURCES = (
         language="de-DE",
         homepage="https://www.faz.net/aktuell/",
         default_topics=("Mundo", "Política", "Economia"),
+        country_code="DE",
     ),
     SourceConfig(
         id="sueddeutsche",
@@ -492,6 +539,7 @@ _DE_SOURCES = (
         language="de-DE",
         homepage="https://www.sueddeutsche.de/",
         default_topics=("Mundo", "Política"),
+        country_code="DE",
     ),
     SourceConfig(
         id="tagesschau",
@@ -501,6 +549,7 @@ _DE_SOURCES = (
         language="de-DE",
         homepage="https://www.tagesschau.de/",
         default_topics=("Mundo", "Política"),
+        country_code="DE",
     ),
     SourceConfig(
         id="welt",
@@ -510,6 +559,7 @@ _DE_SOURCES = (
         language="de-DE",
         homepage="https://www.welt.de/",
         default_topics=("Mundo", "Política"),
+        country_code="DE",
     ),
     SourceConfig(
         id="ntv",
@@ -519,6 +569,7 @@ _DE_SOURCES = (
         language="de-DE",
         homepage="https://www.n-tv.de/",
         default_topics=("Mundo", "Política"),
+        country_code="DE",
     ),
     SourceConfig(
         id="stern",
@@ -528,6 +579,7 @@ _DE_SOURCES = (
         language="de-DE",
         homepage="https://www.stern.de/",
         default_topics=("Sociedade",),
+        country_code="DE",
     ),
     SourceConfig(
         id="frankfurter_rundschau",
@@ -537,6 +589,7 @@ _DE_SOURCES = (
         language="de-DE",
         homepage="https://www.fr.de/",
         default_topics=("Política", "Sociedade"),
+        country_code="DE",
     ),
     SourceConfig(
         id="heise",
@@ -546,6 +599,7 @@ _DE_SOURCES = (
         language="de-DE",
         homepage="https://www.heise.de/",
         default_topics=("Tecnologia",),
+        country_code="DE",
     ),
     SourceConfig(
         id="tageblatt",
@@ -555,6 +609,7 @@ _DE_SOURCES = (
         language="de-DE",
         homepage="https://www.tageblatt.lu/",
         default_topics=("Sociedade",),
+        country_code="LU",
     ),
     SourceConfig(
         id="wort",
@@ -564,6 +619,7 @@ _DE_SOURCES = (
         language="de-DE",
         homepage="https://www.wort.lu/",
         default_topics=("Sociedade",),
+        country_code="LU",
     ),
     SourceConfig(
         id="reporter",
@@ -573,6 +629,7 @@ _DE_SOURCES = (
         language="de-DE",
         homepage="https://reporter.lu/",
         default_topics=("Política", "Sociedade"),
+        country_code="LU",
     ),
 )
 
@@ -586,6 +643,7 @@ _LB_SOURCES = (
         homepage="https://www.rtl.lu/",
         default_topics=("Sociedade",),
         license_notes=RTL_LICENSE_NOTE,
+        country_code="LU",
     ),
     SourceConfig(
         id="rtl_international",
@@ -596,6 +654,7 @@ _LB_SOURCES = (
         homepage="https://www.rtl.lu/",
         default_topics=("Mundo",),
         license_notes=RTL_LICENSE_NOTE,
+        country_code="LU",
     ),
     SourceConfig(
         id="rtl_headlines",
@@ -606,6 +665,7 @@ _LB_SOURCES = (
         homepage="https://www.rtl.lu/",
         default_topics=("Sociedade",),
         license_notes=RTL_LICENSE_NOTE,
+        country_code="LU",
     ),
     SourceConfig(
         id="rtl_sport",
@@ -616,6 +676,7 @@ _LB_SOURCES = (
         homepage="https://www.rtl.lu/sport",
         default_topics=("Desporto",),
         license_notes=RTL_LICENSE_NOTE,
+        country_code="LU",
     ),
 )
 

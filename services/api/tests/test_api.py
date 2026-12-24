@@ -235,6 +235,12 @@ def test_sources_and_health_endpoints(settings) -> None:
         assert all(
             set(source.default_topics) <= set(CANONICAL_TOPICS) for source in DEFAULT_SOURCES
         )
+        assert all(source.country_code for source in DEFAULT_SOURCES)
+        assert by_id["sic"]["countryCode"] == "PT"
+        assert by_id["g1"]["countryCode"] == "BR"
+        assert by_id["aljazeera"]["countryCode"] == "QA"
+        assert by_id["lessentiel"]["countryCode"] == "LU"
+        assert by_id["rtl_sport"]["countryCode"] == "LU"
         assert "pplware" not in by_id
         assert "dinheirovivo" not in by_id
 

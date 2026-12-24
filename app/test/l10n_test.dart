@@ -9,6 +9,14 @@ void main() {
     expect(FarolStrings.supportedCodes, ['pt', 'en', 'fr', 'es', 'de', 'lb']);
     expect(uiTranslations.keys.toSet(), FarolStrings.supportedCodes.toSet());
     expect(demoTranslations.keys.toSet(), FarolStrings.supportedCodes.toSet());
+    expect(FarolStrings('pt').countryName('BR'), 'Brasil');
+    expect(FarolStrings('en').countryName('GB'), 'United Kingdom');
+    expect(
+      FarolStrings('pt').t('side_live'),
+      'Fontes curadas · feeds RSS públicos.\n'
+      'O Farol ainda não calcula um sinal de risco para notícias reais.',
+    );
+    expect(FarolStrings('de').countryName('QA'), 'Katar');
     expect(
       FarolStrings('pt').t('app_footer'),
       '© 2026 Farol · Licença MIT · Voz e preferências no dispositivo - '

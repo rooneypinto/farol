@@ -24,42 +24,49 @@ class DemoBriefingRepository implements BriefingRepository {
       name: 'Jornal do Atlântico',
       domain: 'jornaldoatlantico.example',
       reputation: 88,
+      countryCode: 'PT',
     );
     const nexo = NewsSource(
       id: 'nexo',
       name: 'Nexo Tecnologia',
       domain: 'nexotec.example',
       reputation: 74,
+      countryCode: 'PT',
     );
     const eco = NewsSource(
       id: 'economia',
       name: 'Economia em Foco',
       domain: 'economiaemfoco.example',
       reputation: 82,
+      countryCode: 'PT',
     );
     const horizonte = NewsSource(
       id: 'horizonte',
       name: 'Rádio Horizonte',
       domain: 'radiohorizonte.example',
       reputation: 79,
+      countryCode: 'PT',
     );
     const ciencia = NewsSource(
       id: 'ciencia',
       name: 'Caderno Ciência',
       domain: 'cadernociencia.example',
       reputation: 81,
+      countryCode: 'PT',
     );
     const viral = NewsSource(
       id: 'viral',
       name: 'Voz Viral',
       domain: 'vozviral.example',
       reputation: 22,
+      countryCode: 'PT',
     );
     const gazeta = NewsSource(
       id: 'gazeta',
       name: 'Gazeta Cultural',
       domain: 'gazetacultural.example',
       reputation: 70,
+      countryCode: 'PT',
     );
 
     Iterable<EvidenceItem> evidence(String prefix) sync* {
