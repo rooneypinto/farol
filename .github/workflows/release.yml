@@ -45,7 +45,7 @@ jobs:
           cp app/build/app/outputs/flutter-apk/app-release.apk dist/Farol-android.apk
 
       - name: Upload Android artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: android
           path: dist/Farol-android.apk
@@ -81,7 +81,7 @@ jobs:
           Compress-Archive -Path app/build/windows/x64/runner/Release/* -DestinationPath dist/Farol-windows-x64.zip
 
       - name: Upload Windows artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows
           path: dist/Farol-windows-x64.zip
@@ -117,7 +117,7 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent "$APP" dist/Farol-macos-universal.zip
 
       - name: Upload macOS artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: macos
           path: dist/Farol-macos-universal.zip
